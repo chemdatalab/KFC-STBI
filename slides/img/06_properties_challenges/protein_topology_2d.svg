@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="820" height="240" fill="#ffffff"/>
+  <text x="410.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">PIN Auxin Transporter Transmembrane Topology (10 TM Helices)</text>
+<rect x="40" y="95" width="740" height="80" fill="#FEF3C7" stroke="#ED7D31" stroke-width="2" rx="6"/>
+<text x="410" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#44546A">Apoplast / Extracellular</text>
+<text x="410" y="205" text-anchor="middle" font-size="14" font-weight="bold" fill="#44546A">Cytoplasm (TM1–5 + hydrophilic loop + TM6–10 pseudosymmetric inverted repeat)</text>
+<rect x="75" y="102" width="260" height="66" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="205.0" y="129.72" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">Scaffold + Transporter TM1–5</text>
+<text x="205.0" y="149.51999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Conserved auxin-binding site</text>
+<rect x="365" y="180" width="110" height="40" rx="10" fill="#F5F8FA" stroke="#44546A" stroke-width="2"/>
+<text x="420.0" y="196.8" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#44546A">Loop</text>
+<text x="420.0" y="208.8" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Phosphorylation</text>
+<rect x="500" y="102" width="245" height="66" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="622.5" y="129.72" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Scaffold + Transporter TM6–10</text>
+<text x="622.5" y="149.51999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Dimer elevator mechanism</text>
+</svg>

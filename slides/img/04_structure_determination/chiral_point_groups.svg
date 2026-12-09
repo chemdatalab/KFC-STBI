@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="840" height="250" fill="#ffffff"/>
+  <text x="420.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Allowed Chiral Protein Point Groups (No Mirrors / Inversion)</text>
+<rect x="30" y="65" width="185" height="145" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="122.5" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">Cyclic (Cn)</text>
+<text x="122.5" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">C1, C2, C3, C4, C6 (rings &amp; monomers)</text>
+<rect x="230" y="65" width="185" height="145" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="322.5" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Dihedral (Dn / n22)</text>
+<text x="322.5" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">D2 (222), D3 (322), D4 (422), D6 (622)</text>
+<rect x="430" y="65" width="185" height="145" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="522.5" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Tetrahedral / Octahedral</text>
+<text x="522.5" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">23 (12 subunits) · 432 (24 subunits)</text>
+<rect x="630" y="65" width="185" height="145" rx="10" fill="#F5F8FA" stroke="#44546A" stroke-width="2"/>
+<text x="722.5" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#44546A">Icosahedral (532)</text>
+<text x="722.5" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">60 chiral copies (viral capsids)</text>
+</svg>

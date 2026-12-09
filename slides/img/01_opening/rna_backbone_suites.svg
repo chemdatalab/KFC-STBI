@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="820" height="260" fill="#ffffff"/>
+  <text x="410.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">RNA Backbone Torsion Angles (α–ζ, χ) &amp; Dinucleotide Suites</text>
+<rect x="35" y="70" width="750" height="85" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="410.0" y="105.69999999999999" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">5&#x27; — O3&#x27; — (ζ) — P — (α) — O5&#x27; — (β) — C5&#x27; — (γ) — C4&#x27; — (δ) — C3&#x27; — O3&#x27; — 3&#x27;</text>
+<text x="410.0" y="131.2" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">7 backbone torsions per nucleotide; sugar-to-sugar &#x27;suite&#x27; (δ_i-1, ε, ζ, α, β, γ, δ_i) clusters rotamers</text>
+<rect x="130" y="180" width="260" height="55" rx="10" fill="#F5F8FA" stroke="#44546A" stroke-width="2"/>
+<text x="260.0" y="203.1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#44546A">Nucleotide view (P → P)</text>
+<text x="260.0" y="219.6" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Traditional residue boundary</text>
+<rect x="430" y="180" width="260" height="55" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="560.0" y="203.1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Suite view (sugar → sugar)</text>
+<text x="560.0" y="219.6" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Conformer nomenclature (e.g. 1a A-RNA)</text>
+</svg>

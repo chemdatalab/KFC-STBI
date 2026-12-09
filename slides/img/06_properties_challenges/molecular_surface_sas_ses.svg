@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="760" height="280" fill="#ffffff"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Molecular Surface Definitions: vdW, SAS, and SES (Connolly)</text>
+<rect x="35" y="65" width="215" height="165" rx="10" fill="#F5F8FA" stroke="#44546A" stroke-width="2"/>
+<text x="142.5" y="134.3" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#44546A">van der Waals Surface</text>
+<text x="142.5" y="183.8" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Union of atomic spheres (R_vdW)</text>
+<rect x="275" y="65" width="215" height="165" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="382.5" y="134.3" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">SAS (Solvent Accessible)</text>
+<text x="382.5" y="183.8" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Center of rolling probe sphere (r = 1.4 Å)</text>
+<rect x="515" y="65" width="215" height="165" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="622.5" y="134.3" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">SES (Solvent Excluded)</text>
+<text x="622.5" y="183.8" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Inward-facing boundary of probe (contact + reentrant)</text>
+</svg>

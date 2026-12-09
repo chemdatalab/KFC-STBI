@@ -1,0 +1,1050 @@
+{
+  "kind": "multiple",
+  "metadata": {
+    "title": "GLP-1 Receptor Agonists — PDB-101 MotM #311",
+    "timestamp": "2026-12-08T19:39:30Z",
+    "version": "1"
+  },
+  "snapshots": [
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/6ln2.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "A"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Inactive GLP-1R (closed ECD)"
+                            }
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "inactive_6ln2",
+        "title": "1 · Inactive GLP-1R (PDB 6LN2)",
+        "description": "# Inactive GLP-1 Receptor (`6LN2`)\n\nBased on **RCSB PDB-101 Molecule of the Month #311** (*GLP-1 Receptor Agonists*, Nov 2025).\n\n- **Closed resting state:** Without an agonist, the extracellular domain (**ECD**) folds down onto the 7-transmembrane (**7TM**) bundle.\n- **Intracellular side is locked:** Tight contacts between transmembrane helices block G-protein binding.\n\n*Wu et al., Nat Commun 2020*",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/6x18.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#D81B60"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Native GLP-1"
+                            }
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "A"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#D49B2A"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Gαs"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "B"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "G"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "glp1_6x18",
+        "title": "2 · Native GLP-1 + Gs (PDB 6X18)",
+        "description": "# Native GLP-1 Activates GLP-1R (`6X18`)\n\n- **Two-domain bridge:** GLP-1 (pink) opens the **ECD** and inserts its N-terminus deep into the **7TM** core.\n- **Signal transduction:** TM6 swings outward on the intracellular face, recruiting the **Gs heterotrimer** (**Gαs** gold, **Gβγ** slate) to drive cAMP and insulin release.\n- **Why engineer a drug?** Native GLP-1 is cleaved by **DPP-4** and cleared within ~2 minutes.\n\n*Zhang et al., Mol Cell 2020*",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/7ki0.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "GLP-1R"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#C2185B"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Semaglutide"
+                            }
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "A"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#D49B2A"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Gαs"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "B"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "G"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "semaglutide_7ki0",
+        "title": "3 · Semaglutide Complex (PDB 7KI0)",
+        "description": "# Semaglutide–GLP-1R–Gs Complex (`7KI0`)\n\n**Semaglutide** (*Ozempic, Wegovy, Rybelsus*) shares **94% sequence identity** with human GLP-1 while extending half-life from ~2 minutes to **~1 week**.\n\n- **GLP-1R** (teal) adopts the same active open conformation.\n- **Semaglutide** (magenta) bridges the ECD and 7TM pockets.\n- **Gs trimer** (gold / slate) remains fully coupled.\n\n*Zhang et al., Cell Rep 2021*",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/7ki0.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.4
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#C2185B"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P",
+                            "beg_auth_seq_id": 8,
+                            "end_auth_seq_id": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "ball_and_stick"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#E69F00"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Aib8 (blocks DPP-4)"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P",
+                            "beg_auth_seq_id": 26,
+                            "end_auth_seq_id": 26
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "ball_and_stick"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#2C7A58"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Lys26 (C18 tether site)"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P",
+                            "label_comp_id": "WF1"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "ball_and_stick"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#2C7A58"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Spacer → C18 albumin tether"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P",
+                            "beg_auth_seq_id": 34,
+                            "end_auth_seq_id": 34
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "ball_and_stick"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#2B8CBE"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Arg34 (K34R)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "semaglutide_mods_7ki0",
+        "title": "4 · Semaglutide Engineering (PDB 7KI0)",
+        "description": "# Three Key Edits in Semaglutide (`7KI0`)\n\nReceptor shown at 40% opacity to reveal the engineered peptide:\n\n1. **Aib8** (amber): α-aminoisobutyric acid blocks **DPP-4** proteolytic cleavage.\n2. **Lys26 + Spacer (`WF1`)** (green): links a **C18 fatty diacid** that binds **serum albumin**, slowing renal clearance without clashing with GLP-1R.\n3. **Arg34 (`K34R`)** (blue): removes the competing lysine so acylation occurs selectively at Lys26.",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/7fim.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "P"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#7B4EA3"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Tirzepatide (dual agonist)"
+                            }
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "A"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#D49B2A"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "B"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "G"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.75
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "tirzepatide_7fim",
+        "title": "5 · Dual Agonist Tirzepatide (PDB 7FIM)",
+        "description": "# Dual GLP-1R / GIPR Agonist (`7FIM`)\n\n**Tirzepatide** (*Mounjaro, Zepbound*) blends sequence motifs of both **GLP-1** and **GIP** incretins.\n\n- **Conserved two-domain activation:** Stabilizes the same active GLP-1R–Gs state while also engaging **GIP receptors**.\n- Next-generation **triple agonists** (e.g. retatrutide, `8YW3`) extend interface tuning across GLP-1R, GIPR, and glucagon receptors.\n\n*Zhao et al., 2022 / PDB-101 MotM #311*",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download",
+            "params": {
+              "url": "https://www.ebi.ac.uk/pdbe/entry-files/6xox.bcif"
+            },
+            "children": [
+              {
+                "kind": "parse",
+                "params": {
+                  "format": "bcif"
+                },
+                "children": [
+                  {
+                    "kind": "structure",
+                    "params": {
+                      "type": "model"
+                    },
+                    "children": [
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#0F5563"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.6
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "R",
+                            "label_comp_id": "V6G"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "ball_and_stick"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#E65100"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "label",
+                            "params": {
+                              "text": "Orforglipron (small molecule)"
+                            }
+                          },
+                          {
+                            "kind": "focus",
+                            "params": {}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "A"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#D49B2A"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "B"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.65
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "component",
+                        "params": {
+                          "selector": {
+                            "auth_asym_id": "G"
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "representation",
+                            "params": {
+                              "type": "cartoon"
+                            },
+                            "children": [
+                              {
+                                "kind": "color",
+                                "params": {
+                                  "color": "#6F8494"
+                                }
+                              },
+                              {
+                                "kind": "opacity",
+                                "params": {
+                                  "opacity": 0.65
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "key": "orforglipron_6xox",
+        "title": "6 · Oral Small Molecule Orforglipron (PDB 6XOX)",
+        "description": "# Small-Molecule Oral Mimic (`6XOX`)\n\nPeptide drugs generally require injection (oral semaglutide has very low bioavailability).\n\n- **Orforglipron** (`V6G`, orange) binds high inside the **7TM helical bundle** — no ECD bridge required!\n- **Fewer contacts, distinct state:** Triggers Gs signalling through a smaller, druggable small-molecule pocket (also contrasted in PDB-101 with danuglipron `6X1A`).",
+        "linger_duration_ms": 8000,
+        "transition_duration_ms": 600
+      }
+    }
+  ]
+}

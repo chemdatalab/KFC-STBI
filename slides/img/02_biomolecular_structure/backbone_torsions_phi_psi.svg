@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="820" height="260" fill="#ffffff"/>
+  <text x="410.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Polypeptide Backbone &amp; Rotatable Torsion Angles (φ, ψ, ω)</text>
+<rect x="40" y="80" width="170" height="95" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="125.0" y="119.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Planar Amide (ω≈180°)</text>
+<text x="125.0" y="148.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">C_i-1 — N_i partial C=N</text>
+<line x1="210" y1="127" x2="260" y2="127" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="260" y="80" width="150" height="95" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="335.0" y="119.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">Cα_i (φ, ψ)</text>
+<text x="335.0" y="148.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">R side chain + Hα</text>
+<line x1="410" y1="127" x2="460" y2="127" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="460" y="80" width="170" height="95" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="545.0" y="119.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Planar Amide (ω≈180°)</text>
+<text x="545.0" y="148.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">C_i — N_i+1 partial C=N</text>
+<rect x="655" y="80" width="140" height="95" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="725.0" y="119.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">β-strand H-bonds</text>
+<text x="725.0" y="148.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Extended φ≈-120°, ψ≈+130°</text>
+<text x="235" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#006BAB">φ (N–Cα)</text>
+<text x="435" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#006BAB">ψ (Cα–C)</text>
+</svg>

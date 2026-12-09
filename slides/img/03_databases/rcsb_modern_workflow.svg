@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="860" height="240" fill="#ffffff"/>
+  <text x="430.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Modern RCSB PDB &amp; PDBe Data Retrieval Workflow</text>
+<rect x="30" y="75" width="185" height="100" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="122.5" y="117.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">1. Query / API</text>
+<text x="122.5" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">rcsb.org Search or REST/GraphQL</text>
+<line x1="215" y1="125" x2="255" y2="125" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="255" y="75" width="185" height="100" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="347.5" y="117.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">2. Results &amp; Clusters</text>
+<text x="347.5" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Filter resolution, organism, ligands</text>
+<line x1="440" y1="125" x2="480" y2="125" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="480" y="75" width="185" height="100" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="572.5" y="117.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">3. Structure Summary</text>
+<text x="572.5" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Assembly, Mol* 3D, SIFTS, Validation</text>
+<line x1="665" y1="125" x2="705" y2="125" stroke="#ED7D31" stroke-width="2.4" marker-end="url(#arrO)"/>
+<rect x="705" y="75" width="130" height="100" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="770.0" y="117.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">4. Download</text>
+<text x="770.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">mmCIF / BinaryCIF</text>
+</svg>

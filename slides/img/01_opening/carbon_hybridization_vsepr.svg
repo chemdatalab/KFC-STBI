@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="860" height="300" fill="#ffffff"/>
+  <text x="430.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Carbon Hybridization &amp; VSEPR Backbone Geometries</text>
+<rect x="30" y="55" width="250" height="210" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="155.0" y="143.2" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">sp³ — Tetrahedral (109.5°)</text>
+<text x="155.0" y="206.2" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">4 σ bonds (e.g. Cα, CH₄)</text>
+<rect x="305" y="55" width="250" height="210" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="430.0" y="143.2" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">sp² — Trigonal Planar (120°)</text>
+<text x="430.0" y="206.2" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">3 σ + 1 π (peptide C=O, N)</text>
+<rect x="580" y="55" width="250" height="210" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="705.0" y="143.2" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">sp — Linear (180°)</text>
+<text x="705.0" y="206.2" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">2 σ + 2 π (alkynes, nitriles)</text>
+<text x="155" y="235" text-anchor="middle" font-size="13" fill="#44546A">chiral centers (L-amino acids)</text>
+<text x="430" y="235" text-anchor="middle" font-size="13" fill="#44546A">planar amide peptide bond (ω ≈ 180°)</text>
+<text x="705" y="235" text-anchor="middle" font-size="13" fill="#44546A">minimal steric hindrance</text>
+</svg>

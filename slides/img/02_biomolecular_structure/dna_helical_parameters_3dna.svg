@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="860" height="310" fill="#ffffff"/>
+  <text x="430.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Nucleic Acid Base-Pair &amp; Step Helical Parameters (3DNA)</text>
+<rect x="30" y="65" width="385" height="200" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="222.5" y="149.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">Intra-base-pair parameters (6)</text>
+<text x="222.5" y="209.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Shear · Stretch · Stagger (translation) · Buckle · Propeller · Opening (rotation)</text>
+<rect x="445" y="65" width="385" height="200" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="637.5" y="149.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Base-pair step parameters (6)</text>
+<text x="637.5" y="209.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Shift · Slide · Rise (translation) · Tilt · Roll · Twist (rotation)</text>
+<text x="430" y="290" text-anchor="middle" font-size="14" fill="#44546A">Reference convention: Tsukuba standard frame (Lu & Olson, Nucleic Acids Res.)</text>
+</svg>

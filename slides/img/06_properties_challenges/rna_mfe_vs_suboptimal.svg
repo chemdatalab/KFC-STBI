@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="760" height="260" fill="#ffffff"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">RNA Secondary Structure: MFE vs. Suboptimal Conformations</text>
+<rect x="40" y="65" width="320" height="145" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="200.0" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Optimal MFE Fold (ΔG = −9.8 kcal/mol)</text>
+<text x="200.0" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Single canonical stem-loop minimum</text>
+<rect x="400" y="65" width="320" height="145" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="560.0" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Suboptimal Fold (ΔG = −9.5 kcal/mol)</text>
+<text x="560.0" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Alternative base pairing within k_B T</text>
+<text x="380" y="242" text-anchor="middle" font-size="14" fill="#44546A">Small ΔΔG means RNA molecules populate conformational ensembles in solution</text>
+</svg>

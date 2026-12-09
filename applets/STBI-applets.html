@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif;background:#fafafa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>Strukturní bioinformatika interaktivně</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#EDF1F2; --surface:#FFFFFF; --surface-2:#E2E8EA; --sunken:#F5F8F8;
+  --ink:#141E28; --ink-2:#3B4C5A; --muted:#63788A; --line:#D0D9DD;
+  --accent:#16687F; --accent-ink:#0E4E60; --accent-soft:#D6E8ED;
+  --helix:#BA4168; --sheet:#B37A0C; --coil:#4F7A99; --lefty:#7A5AA8;
+  --good:#2C7A58; --warn:#A66A05; --bad:#AC4238;
+  --good-soft:#DBEDE4; --warn-soft:#F5E7CE; --bad-soft:#F4DEDB;
+  --shadow:0 1px 2px rgba(20,30,40,.06), 0 8px 24px -12px rgba(20,30,40,.18);
+  --r:10px;
+  --display:"Chivo","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E151B; --surface:#161F27; --surface-2:#1E2932; --sunken:#121A21;
+  --ink:#E4ECF1; --ink-2:#BCCCD6; --muted:#8FA3B1; --line:#2A3945;
+  --accent:#4FB0C8; --accent-ink:#8BD0E0; --accent-soft:#1B3742;
+  --helix:#E36D92; --sheet:#DDA53E; --coil:#7CA5C4; --lefty:#A98FD6;
+  --good:#5BB98C; --warn:#DDA53E; --bad:#E0796F;
+  --good-soft:#17332A; --warn-soft:#33280F; --bad-soft:#35201D;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --surface:#161F27; --surface-2:#1E2932; --sunken:#121A21;
+  --ink:#E4ECF1; --ink-2:#BCCCD6; --muted:#8FA3B1; --line:#2A3945;
+  --accent:#4FB0C8; --accent-ink:#8BD0E0; --accent-soft:#1B3742;
+  --helix:#E36D92; --sheet:#DDA53E; --coil:#7CA5C4; --lefty:#A98FD6;
+  --good:#5BB98C; --warn:#DDA53E; --bad:#E0796F;
+  --good-soft:#17332A; --warn-soft:#33280F; --bad-soft:#35201D;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:18px;padding-block:0}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5.2vw,44px);letter-spacing:-.02em}
+h2{font-size:clamp(21px,3.4vw,27px);letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
+h4{font-size:14px;font-weight:600}
+p{margin:0}
+a{color:var(--accent-ink)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--surface);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;flex-direction:column;gap:12px;padding-block:26px 22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.chip.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.lead{color:var(--ink-2);max-width:62ch;font-size:17px}
+.theme-btn{margin-left:auto;font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:baseline;gap:7px;font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:8px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--surface-2)}
+.tab[aria-selected="true"]{color:var(--surface);background:var(--accent)}
+.tab .num{font-family:var(--mono);font-size:11px;opacity:.75}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- sections ---------- */
+main .wrap{padding-block:26px 60px;display:flex;flex-direction:column;gap:22px}
+.topic-head{display:flex;flex-direction:column;gap:8px}
+.topic-head .why{color:var(--ink-2);max-width:68ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:16px 18px 0}
+.panel-head .tag{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.panel-body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.hint{font-size:14px;color:var(--muted);max-width:70ch}
+.note{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:130px;flex:0 0 auto}
+.controls .ctl{flex:1 1 130px}
+.ctl label{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.ctl input[type=text],.ctl select{font-family:var(--mono);font-size:13px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--sunken);color:var(--ink);width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:7px}
+button.b{font-family:var(--body);font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--accent);color:var(--accent-ink)}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.b.primary:hover{color:#fff;filter:brightness(1.08)}
+button.b[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.readout{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ro{background:var(--sunken);padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.ro .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ro .v{font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v small{font-size:11px;color:var(--muted)}
+canvas{display:block;max-width:100%;touch-action:none}
+.canvas-box{background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.verdict{font-size:14px;border-radius:8px;padding:10px 12px;border:1px solid var(--line);background:var(--sunken);color:var(--ink-2)}
+.verdict.ok{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.verdict.mid{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.verdict.no{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.verdict b{color:var(--ink)}
+.scroll-x{overflow-x:auto;min-width:0;max-width:100%}
+.grid2>*,.split>*,.panel-body>*{min-width:0}
+
+/* ---------- ABCD ---------- */
+.q{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:9px}
+.q:first-child{border-top:0;padding-top:0}
+.q .stem{font-size:15px;color:var(--ink)}
+.q .stem code,code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;font-family:var(--body);font-size:14px;line-height:1.45;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunken);color:var(--ink-2);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt .k{font-family:var(--mono);font-weight:600;color:var(--muted)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opt .why{display:block;margin-top:4px;font-size:13px;color:var(--ink-2)}
+.qfoot{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qfoot .pill{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+
+/* ---------- projekt ---------- */
+.proj{display:flex;flex-direction:column;gap:12px}
+.proj ol,.proj ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;color:var(--ink-2);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.box h4{color:var(--ink)}
+table.rub{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+table.rub th,table.rub td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.rub th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+table.rub td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+
+/* ---------- plán hodiny ---------- */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl:first-child{border-top:0}
+.tl .t{font-family:var(--mono);font-size:12px;color:var(--accent-ink);padding-top:2px;font-variant-numeric:tabular-nums}
+.tl .d{display:flex;flex-direction:column;gap:3px}
+.tl .d b{font-size:15px}
+.tl .d span{font-size:14px;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:20px 30px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="badges">
+      <span class="chip">KFC/STBI</span>
+      <span class="chip ghost">přednáška + PC cvičení</span>
+      <button class="theme-btn" id="themeBtn" type="button">tmavý / světlý</button>
+    </div>
+    <h1>Strukturní bioinformatika interaktivně</h1>
+    <p class="lead">Pět appletů do přednášky, banka konceptových otázek pro kartičky ABCD a zadání mini-projektů na počítačové cvičení. Všechno běží offline v prohlížeči — stačí promítnout a nechat studenty hádat dřív, než pohnete posuvníkem.</p>
+  </div>
+</header>
+
+<div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
+
+<main><div class="wrap" id="sections"></div></main>
+
+<footer><div class="wrap">
+  <p>Applety pracují s idealizovanou geometrií a s modelovými daty — jsou stavěné tak, aby v nich šlo hýbat parametry a vidět důsledek, ne aby nahradily práci s reálnou strukturou. Tu dělají studenti v mini-projektech v PDB, AlphaFold DB a Mol*.</p>
+  <p>Připraveno pro KFC/STBI, Katedra fyzikální chemie PřF UP v Olomouci.</p>
+  <p>Materiál vznikl s využitím AI (Claude, Anthropic); obsah, výběr příkladů a odbornou správnost ověřuje vyučující.</p>
+</div></footer>
+
+<script>
+/* ============ theme ============ */
+(function(){
+  var b=document.getElementById('themeBtn');
+  b.addEventListener('click',function(){
+    var r=document.documentElement;
+    var cur=r.getAttribute('data-theme');
+    var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme',dark?'light':'dark');
+    window.dispatchEvent(new Event('stbi-theme'));
+  });
+})();
+function fx(v,d){return v.toFixed(d).replace('.',',');}
+function hex(h){h=h.trim();if(h[0]==='#')h=h.slice(1);
+  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(c1,c2,t){return [c1[0]+(c2[0]-c1[0])*t,c1[1]+(c2[1]-c1[1])*t,c1[2]+(c2[2]-c1[2])*t];}
+function rgbs(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';}
+function rgba(c,a){return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+a+')';}
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+
+/* ============ obsah ============ */
+var TOPICS=[
+{id:'plan',tab:'Scénář hodiny',num:'00',title:'Jak z přednášky udělat interaktivní hodinu',
+ why:'Applety samy o sobě interaktivitu neudělají — dělá ji to, že studenti musí veřejně odhadnout výsledek dřív, než ho ukážete. Níže je kostra 90 minut, která se opakuje u všech témat, takže si na ni skupina rychle zvykne.',
+ applet:'plan'},
+
+{id:'pdb',tab:'Struktury a PDB',num:'01',title:'Co vlastně je v souboru ze struktury',
+ why:'Studenti berou souřadnice jako fakt. Cílem hodiny je, aby je brali jako model, který někdo nafitoval do dat — s rozlišením, B-faktory, chybějícími kusy a s tím, že Ramachandranův graf je validační nástroj, ne jen obrázek z učebnice.',
+ lesson:'Applet promítněte hned po definici torzních úhlů: nechte třídu kartičkami hádat, jaká struktura vznikne z φ = −57°, ψ = −47°, a teprve pak táhněte bodem.',
+ applet:'rama',
+ qs:[
+  {stem:'Struktura má rozlišení <code>3,2 Å</code>. Co z toho plyne pro práci s ní?',
+   opts:[
+    {t:'Jednotlivé atomy jsou v mapě rozlišené, souřadnice jsou přesné na desetiny Å.',why:'Atomy začnou být samostatně rozlišené až zhruba pod 1,2 Å. Při 3,2 Å se do hustoty fituje celý hlavní řetězec jako celek.'},
+    {t:'Poloha hlavního řetězce a celkový fold jsou obvykle spolehlivé, ale orientace postranních řetězců je z velké části modelová.',ok:1,why:'Přesně tak se s takovou strukturou pracuje: fold ano, detail vazebného místa jen s velkou opatrností.'},
+    {t:'Struktura je nekvalitní a nemá se používat.',why:'Rozlišení není známka. Pro otázku „jaký je fold“ nebo „kde je doména“ je 3,2 Å zcela dostačující.'},
+    {t:'Vodíkové atomy jsou v mapě vidět, takže známe vodíkové vazby.',why:'Vodíky se v rentgenové hustotě objeví až u sub-ångströmových struktur; jinde je do modelu dopočítává software.'}],
+   note:'Navazující otázka do diskuse: na co byste takovou strukturu použili a na co ne?'},
+  {stem:'Smyčka má B-faktory kolem <code>90 Å²</code>, zbytek proteinu kolem 20 Å². Co to nejspíš znamená?',
+   opts:[
+    {t:'V té smyčce udělal krystalograf chybu.',why:'Vysoký B-faktor je popis dat, ne přiznání chyby — i dobře zpracovaná struktura má pohyblivé oblasti.'},
+    {t:'Atomy smyčky jsou rozmyté — pohybují se, nebo se v krystalu vyskytují ve více polohách.',ok:1,why:'B-faktor kombinuje tepelný pohyb, statickou neuspořádanost a částečnou obsazenost. Je to indicie flexibility, ne její důkaz.'},
+    {t:'Smyčka je nabitá, proto má větší B-faktory.',why:'Náboj sám o sobě B-faktor neurčuje; korelace s povrchovými nabitými zbytky je nepřímá (jsou pohyblivé, protože trčí do rozpouštědla).'},
+    {t:'Smyčka je v modelu jen dopočítaná, data k ní nejsou.',why:'To by odpovídalo úplně chybějícím zbytkům, ne vysokému B-faktoru.'}],
+   note:'Dobrý přechod k tomu, proč se flexibilita ověřuje jinými metodami (NMR relaxace, MD, HDX).'},
+  {stem:'V souboru chybí zbytky 45–58 a v sekvenci z UniProtu tam jsou. Co se stalo?',
+   opts:[
+    {t:'Autoři je zapomněli vložit.',why:'Tohle je v PDB velmi vzácné; depozice se validuje.'},
+    {t:'Tato část je neuspořádaná — hustota k ní není čitelná, takže se do modelu nedala.',ok:1,why:'Chybějící úsek je informace: obvykle jde o flexibilní smyčku nebo o proteolyticky citlivý úsek.'},
+    {t:'Tyto zbytky byly odštěpené a v krystalu fyzicky nejsou.',why:'Možné to je (proteolýza v krystalizaci), ale bez dalších dat to nerozlišíte — proto je to horší odpověď než B.'},
+    {t:'Jde o chybu při stahování souboru.',why:'Ne — mezery v číslování jsou standardní součást modelu.'}],
+   note:'Ukažte v souboru záznam REMARK 465 / kategorii <code>pdbx_unobs_or_zero_occ_residues</code>.'},
+  {stem:'Asymetrická jednotka obsahuje čtyři kopie řetězce A. Je protein tetramer?',
+   opts:[
+    {t:'Ano, počet kopií v souboru určuje oligomerní stav.',why:'Asymetrická jednotka je krystalografická, ne biologická veličina — může obsahovat víc kopií i jednu polovinu dimeru.'},
+    {t:'Ne, bez další informace to nevíte; biologickou jednotku je nutné ověřit (analýza rozhraní, SEC, SAXS, hmotnostní spektrometrie).',ok:1,why:'Přesně to je rozdíl mezi asymetrickou jednotkou a biologickou jednotkou uvedenou v záznamu.'},
+    {t:'Ne, protein je vždy monomer, ostatní kopie jsou krystalizační artefakt.',why:'Opačný extrém. Rozhraní v krystalu může, ale nemusí být biologicky relevantní.'},
+    {t:'Ano, pokud jsou všechny čtyři kopie identické.',why:'Identita kopií nevypovídá o tom, zda spolu v roztoku drží.'}],
+   note:'Ideální místo na ukázku „biological assembly“ v RCSB a na rozdíl mezi ASU a BU.'}],
+ project:{
+  title:'Posudek struktury',
+  time:'90 min u počítače, výstup 1 strana',
+  intro:'Každý student dostane jiný PDB kód (vyberte z jedné proteinové rodiny, ať jdou výsledky porovnat). Úkolem není strukturu popsat, ale napsat, na co se dá použít. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú1).',
+  steps:['Otevřete strukturu v RCSB a v Mol*; zapište metodu, rozlišení, R/R-free, rok, organismus a konstrukt.','Projděte validační zprávu (wwPDB validation report): outliery v Ramachandranově grafu, rotamery, clashscore, RSRZ. Kde přesně jsou v molekule?','Najděte chybějící zbytky a oblasti s nejvyššími B-faktory a zakreslete je do obrázku struktury.','Zjistěte, co je ligand a co je krystalizační aditivum (PEG, glycerol, sírany) — a rozhodněte podle obsazenosti a hustoty, čemu věříte.','Porovnejte asymetrickou a biologickou jednotku a dohledejte, čím je oligomerní stav podložený.'],
+  deliver:'Jedna strana: tři věty shrnutí, obrázek s vyznačenými problémovými místy, a závěr ve tvaru „tuto strukturu lze použít pro X, nelze pro Y, protože…“.',
+  rubric:[['Správné čtení metadat a validační zprávy','30 %'],['Rozlišení mezi ligandem a aditivem','20 %'],['Obrázek, ve kterém je vidět, co má být vidět','20 %'],['Závěr o použitelnosti s odůvodněním','30 %']]}},
+
+{id:'aln',tab:'Sekvence a zarovnání',num:'02',title:'Zarovnání není samozřejmost, je to výsledek skórování',
+ why:'Studenti používají BLAST jako černou skříňku. Jakmile jednou sami projdou dynamickou maticí a uvidí, jak se cesta změní se změnou penalty za mezeru, přestanou brát výstupní zarovnání jako danou pravdu.',
+ lesson:'Nechte třídu nejdřív zarovnat obě sekvence ručně na tabuli, pak pusťte applet a porovnejte. Rozdíl v jednom bloku bývá lepší diskuse než celá přednáška o afinních penaltách.',
+ applet:'aln',
+ qs:[
+  {stem:'Dva proteiny mají <code>22%</code> sekvenční identitu na celé délce. Co z toho plyne pro jejich strukturu?',
+   opts:[
+    {t:'Struktury budou skoro jistě podobné, identita nad 20 % je dostatečná.',why:'To platí spolehlivě až zhruba nad 30 %; 22 % je „twilight zone“.'},
+    {t:'Jsme v šedé zóně — podobnost může a nemusí být skutečná, je třeba citlivější metoda (profily, HMM, strukturní porovnání).',ok:1,why:'Přesně proto existují HHpred, profil-profil metody a dnes i porovnání předpovězených struktur.'},
+    {t:'Struktury budou určitě odlišné.',why:'Řada dobře doložených homologií má identitu pod 20 % (např. mnohé enzymové nadrodiny).'},
+    {t:'Záleží jen na délce sekvence, ne na identitě.',why:'Délka vstupuje do statistiky skóre (E-hodnota), ale sama o sobě otázku nerozhodne.'}],
+   note:'Dobré místo pro připomenutí, že E-hodnota závisí na velikosti databáze — stejné zarovnání má jinou E-hodnotu ve Swiss-Protu a v nr.'},
+  {stem:'V BLOSUM62 je <code>W↔W = 11</code>, ale <code>L↔L = 4</code>. Proč tak velký rozdíl?',
+   opts:[
+    {t:'Tryptofan je větší, takže má větší skóre.',why:'Matice neskóruje velikost, ale pozorovanou frekvenci záměn oproti náhodě.'},
+    {t:'Shoda vzácné aminokyseliny nese víc informace než shoda časté — skóre je log-odds poměr.',ok:1,why:'Tryptofan je vzácný, takže jeho shoda je mnohem méně pravděpodobná náhodou než shoda leucinu.'},
+    {t:'Tryptofan mutuje pomaleji, proto je konzervovaný.',why:'Částečná pravda o zachovávání, ale hodnota v matici vzniká z frekvencí, ne z rychlosti mutací.'},
+    {t:'Je to jen konvence normalizace matice.',why:'Normalizace ovlivní měřítko (půlbity), ne relativní rozdíl mezi W a L.'}],
+   note:'V appletu přepněte na jednotkovou matici a ukažte, jak se zarovnání rozpadne.'},
+  {stem:'Zvýšíte penaltu za otevření mezery z 6 na 12. Jak se typicky změní výsledné zarovnání?',
+   opts:[
+    {t:'Mezer bude víc a budou kratší.',why:'Opačně — dražší otevření vede k menšímu počtu mezer.'},
+    {t:'Mezer bude méně, ale ty zbylé budou delší, protože prodloužení je levnější než další otevření.',ok:1,why:'To je přesně smysl afinního modelu: otevření draho, prodloužení levně — odpovídá tomu, že inzerce vznikají naráz.'},
+    {t:'Zarovnání se nezmění, změní se jen výsledné skóre.',why:'Změní se cesta maticí, nejen její součet — v appletu je to hned vidět.'},
+    {t:'Zarovnání se rozpadne na lokální bloky.',why:'To by nastalo u lokálního algoritmu, ne kvůli samotné penaltě.'}],
+   note:'Kartičky sem fungují nejlíp: nechte hlasovat, pak posuňte posuvník a ukažte přepočítanou cestu.'},
+  {stem:'Kdy dá Smithův–Watermanův (lokální) algoritmus zásadně jiný výsledek než Needleman–Wunsch (globální)?',
+   opts:[
+    {t:'Když jsou sekvence stejně dlouhé.',why:'Stejná délka nic nezaručuje — rozhoduje, zda si odpovídají po celé délce.'},
+    {t:'Když spolu proteiny sdílejí jen jednu doménu a zbytek je nepříbuzný.',ok:1,why:'Globální algoritmus bude nesmyslně protahovat zarovnání i přes nepříbuzné úseky; lokální najde jen sdílený blok.'},
+    {t:'Když mají sekvence nízké složení (low complexity).',why:'To je jiný problém — ten se řeší maskováním, ne volbou algoritmu.'},
+    {t:'Když použijete jinou substituční matici.',why:'Matice ovlivní skóre, ale ne rozdíl mezi globální a lokální logikou.'}],
+   note:'Modulární proteiny (kinázy s SH2/SH3 doménami) jsou nejnázornější příklad.'}],
+ project:{
+  title:'Kde končí homologie',
+  time:'90 min u počítače, výstup 2 strany',
+  intro:'Cílem je najít hranici, za kterou už sekvenční zarovnání není důvěryhodné — a ověřit ji strukturou. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú2).',
+  steps:['Vyberte si protein s vyřešenou strukturou a spusťte BLASTP proti Swiss-Protu. Zapište si nejbližší zásah, zásah kolem 30 % identity a zásah pod 25 %.','Pro každý z nich si vytáhněte E-hodnotu, pokrytí a identitu. Co z toho by vás varovalo?','Pro zásah v šedé zóně zkuste citlivější hledání (HHpred nebo profil-profil metoda) a porovnejte, zda vztah potvrdí.','Superponujte skutečné (nebo předpovězené) struktury obou proteinů a najděte úseky, kde se strukturní zarovnání liší od sekvenčního.','Vyznačte alespoň jedno místo, kde by homologní model podle sekvenčního zarovnání udělal chybu.'],
+  deliver:'Tabulka tří zásahů s parametry, jeden obrázek superpozice a odstavec „kde a proč sekvenční zarovnání selhalo“.',
+  rubric:[['Správná interpretace E-hodnoty a pokrytí','25 %'],['Použití citlivější metody a její vyhodnocení','25 %'],['Nalezení konkrétního rozdílu mezi sekvenčním a strukturním zarovnáním','30 %'],['Formulace závěru pro modelování','20 %']]}},
+
+{id:'af',tab:'Predikce a AlphaFold',num:'03',title:'Model, jeho jistota a hranice toho, co říká',
+ why:'Největší didaktický problém AlphaFoldu není, jak funguje, ale co jeho výstup neznamená. pLDDT a PAE jsou dvě různé míry a studenti je běžně zaměňují — applet je postaví vedle sebe na jednom modelu.',
+ lesson:'Nejdřív nechte třídu kartičkami rozhodnout, zda se ze zobrazeného modelu smí tvrdit, že domény spolu takto sousedí. Pak teprve odkryjte PAE mapu.',
+ applet:'af',
+ qs:[
+  {stem:'Obě domény modelu mají pLDDT kolem <code>93</code>, ale PAE mezi nimi je <code>24 Å</code>. Co smíte tvrdit?',
+   opts:[
+    {t:'Celý model je spolehlivý, včetně vzájemné polohy domén.',why:'Vysoké pLDDT platí lokálně — uvnitř každé domény. O jejich vzájemné poloze nic neříká.'},
+    {t:'Každá doména je spolehlivá sama o sobě, ale jejich vzájemná orientace v modelu je prakticky libovolná.',ok:1,why:'Přesně k tomu PAE slouží: je to odhad chyby polohy zbytku i, když se model superponuje na okolí zbytku j.'},
+    {t:'Model je celkově nespolehlivý a nemá cenu ho používat.',why:'Domény samotné jsou použitelné třeba pro hledání vazebného místa nebo pro molekulární náhradu.'},
+    {t:'Vysoké PAE znamená, že domény jsou ve skutečnosti daleko od sebe.',why:'PAE není vzdálenost — je to nejistota. Domény mohou být těsně u sebe, jen to model neví.'}],
+   note:'Tohle je nejčastější chyba v bakalářských pracích: obrázek celého modelu prezentovaný jako doložená architektura.'},
+  {stem:'Souvislý úsek 40 zbytků má pLDDT kolem <code>35</code>. Co je nejpravděpodobnější vysvětlení?',
+   opts:[
+    {t:'Predikce v tom místě selhala kvůli málo homologům.',why:'Může se stát, ale u souvislého úseku s velmi nízkým pLDDT je mnohem častější vysvětlení jiné.'},
+    {t:'Úsek je vnitřně neuspořádaný — nízké pLDDT je v praxi dobrý prediktor neuspořádanosti.',ok:1,why:'Nízké pLDDT nad delším úsekem se běžně používá přímo jako predikce IDR.'},
+    {t:'Úsek je chybně očíslovaný.',why:'Číslování na jistotu predikce nemá vliv.'},
+    {t:'Úsek tvoří transmembránovou šroubovici.',why:'Transmembránové šroubovice mívají naopak vysoké pLDDT.'}],
+   note:'Navažte otázkou, co takový úsek dělá v buňce — vazba partnerů, fosforylace, fázová separace.'},
+  {stem:'Chcete studovat, jak enzym váže svůj substrát. Použijete model z AlphaFold DB. Co je zásadní omezení?',
+   opts:[
+    {t:'Model nemá správné délky vazeb.',why:'Geometrie páteře i postranních řetězců bývá velmi rozumná.'},
+    {t:'Model je „prázdný“ — bez ligandů, kofaktorů, iontů a vody, a postranní řetězce v místě jsou v apo-podobné konformaci.',ok:1,why:'To je hlavní praktický dopad: vazebné místo nemusí být otevřené a klíčové ionty chybí.'},
+    {t:'Model nelze použít pro dokování vůbec.',why:'Použít se dá, ale s vědomím výše uvedeného — proto se často doplňuje relaxací nebo použitím holo struktury homologa.'},
+    {t:'Model je vždy jen jedna konformace, protože protein je tuhý.',why:'Protein tuhý není; problém je, že model jednu konformaci vybere a neřekne vám, které další existují.'}],
+   note:'Dobrá příležitost zmínit novější metody, které ligandy predikují spolu s proteinem — a jejich vlastní meze.'},
+  {stem:'Zadáte do predikce sekvenci s jednou bodovou mutací, o které víte, že protein destabilizuje. Model vyjde prakticky stejný a s vysokým pLDDT. Proč?',
+   opts:[
+    {t:'Mutace ve skutečnosti protein nedestabilizuje.',why:'Experiment neopravíme tím, že ho model nezachytí.'},
+    {t:'Metoda předpovídá nejpravděpodobnější strukturu z evolučního kontextu; o stabilitě jedné varianty přímo nic neříká.',ok:1,why:'Změna ΔΔG není veličina, kterou by predikce struktury počítala — na to jsou jiné nástroje (a i ty s velkou nejistotou).'},
+    {t:'pLDDT je pro mutanty vždy nadhodnocené.',why:'Nadhodnocení není systematické pravidlo, problém je v tom, co metoda vůbec modeluje.'},
+    {t:'Mutace nebyla do predikce zahrnuta.',why:'Byla — jen se v predikované struktuře neprojeví.'}],
+   note:'Vhodné spojit se statistickou termodynamikou: stabilita je rozdíl volných energií dvou stavů, ne vlastnost jedné struktury.'}],
+ project:{
+  title:'Věř, nebo ověř',
+  time:'90 min u počítače, výstup 2 strany + 3 obrázky',
+  intro:'Každý student dostane protein, který má v AlphaFold DB model i experimentální strukturu (ideálně řešenou až po tréninkové sadě, pokud se povede najít). Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú3).',
+  steps:['Stáhněte model z AFDB a experimentální strukturu z PDB a superponujte je; spočítejte RMSD přes celý řetězec a zvlášť po doménách.','Obarvěte model podle pLDDT a vyznačte úseky pod 70. Co v experimentální struktuře těmto úsekům odpovídá?','Prohlédněte PAE mapu a rozhodněte, které vzájemné polohy částí modelu jsou podložené.','Najděte v experimentální struktuře ligand nebo iont a podívejte se, jak vypadá odpovídající místo v modelu.','Napište tři tvrzení o proteinu, která z modelu vyplývají, a tři, která by se z něj vyvozovat neměla.'],
+  deliver:'Tabulka RMSD po doménách, obrázek obarvený podle pLDDT, PAE mapa s vyznačenými bloky a šest tvrzení s odůvodněním.',
+  rubric:[['Korektní superpozice a rozklad RMSD po doménách','25 %'],['Interpretace pLDDT vs. PAE bez záměny','30 %'],['Srovnání vazebného místa model × experiment','20 %'],['Formulace tvrzení, která model neunese','25 %']]}},
+
+{id:'dock',tab:'Interakce a dokování',num:'04',title:'Skórovací funkce jako fyzikální model se švy',
+ why:'Dokování se dá učit jako návod ke kliknutí, nebo jako fyzikální model s jasně pojmenovanými aproximacemi. Applet ukazuje druhou variantu: váhy jednotlivých členů se dají měnit a je hned vidět, že „nejlepší póza“ je funkcí volby vah.',
+ lesson:'Ideální flipped classroom: studenti si doma projdou, co který člen skórovací funkce popisuje, a v hodině hledají ve skupinách u tabule pózu s nejlepším skóre — a pak jim změníte váhy.',
+ applet:'dock',
+ qs:[
+  {stem:'Dvě látky mají dokovací skóre <code>−9,5</code> a <code>−8,0</code> (v jednotkách programu). Co z toho vyvodíte?',
+   opts:[
+    {t:'První se váže zhruba desetkrát silněji.',why:'Přepočet skóre na afinitu takto nefunguje — skórovací funkce nejsou kalibrované volné energie.'},
+    {t:'Prakticky nic — rozdíl je hluboko pod chybou skórovacích funkcí; pořadí blízkých kandidátů je nespolehlivé.',ok:1,why:'Typická chyba skórování je v řádu jednotek kcal/mol, což je přesně velikost takového rozdílu.'},
+    {t:'První látka je aktivní, druhá neaktivní.',why:'Aktivita je experimentální veličina; skóre je heuristika pro třídění, ne pro rozhodnutí.'},
+    {t:'Rozdíl je významný, protože skóre je v kcal/mol.',why:'Jednotka jménem kcal/mol ze skóre nedělá volnou energii vazby.'}],
+   note:'Dobré ukázat reálné korelační grafy skóre × naměřené afinity — bývají tristní a studenty to spolehlivě vzbudí.'},
+  {stem:'Proč většina skórovacích funkcí přičítá penaltu za počet rotovatelných vazeb ligandu?',
+   opts:[
+    {t:'Aby potrestala velké molekuly.',why:'Velikost řeší jiné členy; tady jde o konkrétní fyzikální příspěvek.'},
+    {t:'Vazbou se ztrácí konformační volnost ligandu, což je nepříznivý entropický příspěvek k volné energii.',ok:1,why:'Je to hrubá náhrada za člen −TΔS, který se přímo nepočítá.'},
+    {t:'Rotovatelné vazby zvyšují vnitřní energii ligandu.',why:'Vnitřní energie konformace se řeší zvlášť torzním potenciálem.'},
+    {t:'Protože program neumí takové vazby vzorkovat.',why:'Vzorkovat je umí — právě proto je hledání dražší, ale to není důvod pro penaltu ve skóre.'}],
+   note:'Spojka na statistickou termodynamiku: ΔG = ΔH − TΔS a proč je právě entropie to, co modelům nejvíc chybí.'},
+  {stem:'Dokujete do tuhého receptoru. Jaká je nejzávažnější systematická chyba tohoto přiblížení?',
+   opts:[
+    {t:'Ztrácí se vliv rozpouštědla.',why:'Desolvatace je aproximovaná zvlášť a je to jiný problém.'},
+    {t:'Vazebné místo se při vazbě reálně přizpůsobuje (indukovaný fit), takže ligand, který by se do přeuspořádaného místa vešel, bude odmítnut.',ok:1,why:'Proto se dokuje do více konformací receptoru (ensemble docking) nebo se póza relaxuje.'},
+    {t:'Tuhý receptor vede k příliš nízkým skóre u všech ligandů.',why:'Efekt není uniformní posun, ale selektivní znevýhodnění některých ligandů.'},
+    {t:'Tuhý receptor znemožňuje výpočet elektrostatiky.',why:'Elektrostatika se počítá bez ohledu na pohyblivost.'}],
+   note:'V appletu jde tentýž bod ukázat tak, že kapsa má pevný tvar, a přesto se póza mění s vahami.'},
+  {stem:'Před dokováním je třeba rozhodnout o protonaci ligandu i vazebného místa. Proč to není detail?',
+   opts:[
+    {t:'Protonace mění molekulovou hmotnost, a tím skóre.',why:'Hmotnost do skóre nevstupuje.'},
+    {t:'Náboj a možnost tvořit donor/akceptor vodíkové vazby přímo určují elektrostatický a vodíkový člen — jiný protonační stav znamená jiné pořadí póz.',ok:1,why:'Typicky u histidinu, karboxylátů a aminů; pH vazebného místa navíc nemusí být pH roztoku.'},
+    {t:'Bez protonace program spadne.',why:'Většinou doplní vlastní odhad — což je právě ten tichý zdroj chyby.'},
+    {t:'Protonace ovlivňuje jen vizualizaci.',why:'Naopak, je to jeden z nejcitlivějších vstupů celého výpočtu.'}],
+   note:'Připomeňte, že ze struktury samotné protonační stav nevyčtete — viz poslední téma.'}],
+ project:{
+  title:'Redokování a jeho meze',
+  time:'2× 90 min u počítače, výstup protokol',
+  intro:'Klasická, ale funkční úloha: vrátit známý ligand do jeho vlastní struktury a zjistit, kdy to přestane fungovat. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú4).',
+  steps:['Vyberte komplex protein–ligand s dobrým rozlišením. Ligand vyjměte, připravte receptor (protonace, ionty, voda — a zdůvodněte, co jste nechali).','Dokujte ligand zpět a spočítejte RMSD nejlepší pózy vůči krystalové. Pod 2 Å je úspěch — povedlo se? (U komplexů protein–protein se místo prostého RMSD používá DockQ, viz téma 06.)','Zopakujte dokování do struktury stejného proteinu s jiným ligandem (cross-docking). Jak se výsledek změnil?','Dokujte tři další ligandy se známou afinitou (ChEMBL / BindingDB) a porovnejte pořadí podle skóre s pořadím podle experimentu.','Zopakujte jeden výpočet s jinak nastavenou protonací nebo s odstraněnou strukturní vodou a popište rozdíl.'],
+  deliver:'Protokol s tabulkou RMSD a skóre, obrázkem překryvu dokované a krystalové pózy a diskusí, kterému závěru by šlo věřit.',
+  rubric:[['Kvalita přípravy receptoru a její zdůvodnění','25 %'],['Správný výpočet a interpretace RMSD','20 %'],['Cross-docking a jeho vyhodnocení','25 %'],['Kritické srovnání skóre s experimentem','30 %']]}},
+
+{id:'claims',tab:'Co ze struktury vyčteš',num:'05',title:'Které tvrzení struktura unese',
+ why:'Tohle je téma, které drží celý předmět pohromadě: rozlišit, co plyne přímo ze souřadnic, co je podložená hypotéza a co ze struktury nezjistíte nikdy. Applet je zároveň hotová aktivita do hodiny — karty se dají vytisknout a třídit ve skupinách u tabule.',
+ lesson:'Promítněte kartu, nechte skupiny rozhodnout kartičkami ABCD (A = plyne přímo, B = hypotéza, C = nezjistíte) a teprve pak klikněte. Nejcennější jsou karty, kde se třída rozdělí.',
+ applet:'claims',
+ qs:[
+  {stem:'Ve vazebném místě je v modelu voda s obsazeností 1,0 při rozlišení 1,6 Å. Co z toho plyne?',
+   opts:[
+    {t:'Ta voda je tam trvale i v roztoku.',why:'Struktura je časový i prostorový průměr přes krystal — a je měřená při 100 K.'},
+    {t:'V krystalu je v tom místě uspořádaná elektronová hustota, kterou nejlépe vysvětluje voda; její role v roztoku je hypotéza.',ok:1,why:'Konzervovanost té vody napříč strukturami je silná indicie, ale pořád indicie.'},
+    {t:'Jde o artefakt, vody v modelu se ignorují.',why:'Naopak, strukturní vody bývají pro vazbu ligandu klíčové — proto se s nimi v dokování pracuje.'},
+    {t:'Voda může být stejně dobře iont sodný.',why:'Při 1,6 Å to rozliší koordinační geometrie a vzdálenosti — a to je přesně ta analýza, kterou má student udělat.'}],
+   note:'Navažte cvičením: podle vzdáleností rozhodněte, zda jde o vodu, Na⁺ nebo Mg²⁺.'},
+  {stem:'Struktura byla měřena při 100 K. Jak to omezuje závěry o konformaci?',
+   opts:[
+    {t:'Nijak, chlazení strukturu nemění.',why:'Zmrazení vybírá a zachycuje podmnožinu konformací — kryogenní struktury mají prokazatelně jinou distribuci rotamerů než struktury při pokojové teplotě.'},
+    {t:'Vidíme konformaci vybranou zmrazením; alternativní konformace obsazené za fyziologické teploty mohou chybět.',ok:1,why:'Proto se dnes dělá krystalografie za pokojové teploty a analýza vícenásobných konformací.'},
+    {t:'Znamená to, že struktura je nepoužitelná pro dokování.',why:'Použitelná je, jen je to jedna konformace z ansámblu.'},
+    {t:'Znamená to, že B-faktory jsou nulové.',why:'B-faktory jsou nižší, ale rozhodně ne nulové.'}],
+   note:'Spojka na statistickou termodynamiku: struktura je jeden mikrostav, vlastnost je průměr přes ansámbl.'},
+  {stem:'Ve struktuře je histidin 2,8 Å od karboxylátu aspartátu. Můžete tvrdit, že histidin je protonovaný?',
+   opts:[
+    {t:'Ano, taková vzdálenost dokazuje vodíkovou vazbu s nabitým histidinem.',why:'Vzdálenost je slučitelná s vodíkovou vazbou, ale neřekne vám, kde ten vodík je.'},
+    {t:'Ne — vodíky v běžné rentgenové struktuře nevidíte; protonační stav je hypotéza, kterou ověří neutronová difrakce, NMR nebo výpočet p<i>K</i><sub>a</sub>.',ok:1,why:'Přesně to je hranice mezi tím, co je v datech, a tím, co do nich vkládáme.'},
+    {t:'Ano, protože v blízkosti záporného náboje musí být histidin protonovaný.',why:'Elektrostatika p<i>K</i><sub>a</sub> posouvá, ale o výsledném stavu rozhoduje celé okolí.'},
+    {t:'Ne, protože histidin není nikdy protonovaný při fyziologickém pH.',why:'Jeho p<i>K</i><sub>a</sub> je blízko 6–7, takže obojí je běžné — a právě proto je otázka zajímavá.'}],
+   note:'Připomeňte, že tentýž problém se vrací při přípravě receptoru pro dokování.'},
+  {stem:'Kdy je krystalové rozhraní mezi dvěma řetězci pravděpodobně biologicky relevantní?',
+   opts:[
+    {t:'Když je pohřbená plocha malá a tvořená hlavně povrchovými polárními zbytky.',why:'To je typický popis krystalizačního kontaktu.'},
+    {t:'Když je pohřbená plocha velká, hydrofobní, evolučně konzervovaná a stejné rozhraní se opakuje v nezávislých strukturách.',ok:1,why:'Tohle je souhrn kritérií, které používají nástroje typu PISA — a ani ty nerozhodnou samy.'},
+    {t:'Vždy, rozhraní v krystalu odpovídá stavu v roztoku.',why:'Krystalových kontaktů je ve struktuře typicky víc než biologických.'},
+    {t:'Nikdy, o oligomerizaci rozhoduje jen experiment v roztoku.',why:'Experiment je rozhodčí, ale analýza rozhraní má reálnou výpovědní hodnotu.'}],
+   note:'Ideální navázání na projekt z prvního tématu.'}],
+ project:{
+  title:'Tvrzení pod drobnohledem',
+  time:'90 min + 5min prezentace',
+  intro:'Studenti dostanou článek se strukturou a jeho vlastní závěry. Úkolem je oddělit data od interpretace. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú6).',
+  steps:['Z abstraktu a závěru článku vypište 6–8 konkrétních tvrzení o proteinu.','Ke každému dohledejte, čím je v článku podložené: souřadnicemi, doplňujícím experimentem, nebo analogií s jinou strukturou.','Roztřiďte tvrzení do tří skupin: plyne přímo ze souřadnic / podložená hypotéza / vyžaduje další data.','U dvou tvrzení ze třetí skupiny navrhněte konkrétní experiment nebo výpočet, který by je rozhodl.','Připravte pětiminutovou prezentaci, ve které obhájíte jedno zařazení, o kterém se dá pochybovat.'],
+  deliver:'Tabulka tvrzení se zařazením a zdůvodněním, dva návrhy experimentu a krátká prezentace.',
+  rubric:[['Přesnost výpisu tvrzení z textu','20 %'],['Správné zařazení a jeho zdůvodnění','35 %'],['Návrhy ověřujících experimentů','25 %'],['Obhajoba v diskusi','20 %']]}},
+
+{id:'complex',tab:'Hodnocení komplexů',num:'06',title:'Když model není jeden řetězec: ipSAE a DockQ',
+ why:'U komplexů se studenti potkají se dvěma různými čísly, která se snadno zamění. ipTM a ipSAE jsou <i>predikované jistoty</i> — počítají se z modelu samotného, bez znalosti pravdy. DockQ je naopak <i>míra shody s referenční strukturou</i>. Obě čísla se hodnotí jinak a odpovídají na jinou otázku.',
+ lesson:'Nechte třídu nejdřív hádat, co udělá s ipTM přidání dlouhého neuspořádaného konce, který se rozhraní vůbec netýká. Většina skupiny řekne „nic“ — a pak pohněte posuvníkem.',
+ applets:['ipsae','dockq'],
+ qs:[
+  {stem:'Predikce komplexu vyšla s <code>ipTM = 0,34</code>, ale <code>ipSAE = 0,81</code>. Co je nejpravděpodobnější vysvětlení?',
+   opts:[
+    {t:'Jeden z těch dvou výpočtů je chybný.',why:'Obě čísla jsou spočítaná správně z téže PAE matice — liší se tím, přes co se průměruje.'},
+    {t:'Rozhraní je předpovězené dobře, ale ipTM je zředěné neuspořádanými úseky, které se rozhraní netýkají.',ok:1,why:'Přesně tento problém ipSAE řeší: průměruje jen přes páry zbytků s PAE pod prahem, takže neuspořádané konce do skóre nevstupují.'},
+    {t:'Komplex se ve skutečnosti netvoří, obě skóre jsou nízká.',why:'0,81 nízké skóre není — a nesrovnávejte ipSAE s prahy zvyklými pro ipTM.'},
+    {t:'Model má špatnou stechiometrii.',why:'Špatná stechiometrie se projeví jinak; tohle je typický otisk dlouhých neuspořádaných úseků.'}],
+   note:'V appletu to jde ukázat za pět vteřin: posuvník délky neuspořádaných konců mění ipTM, ipSAE skoro ne.'},
+  {stem:'Proč ipSAE počítá <code>d0</code> z počtu zbytků, které prošly prahem na PAE, a ne z délky celého komplexu?',
+   opts:[
+    {t:'Aby byl výpočet rychlejší.',why:'Rozdíl v ceně výpočtu je zanedbatelný.'},
+    {t:'Protože d0 určuje, jaká chyba se ještě považuje za malou — a ta má odpovídat velikosti skutečně predikované části, ne velikosti celého souboru.',ok:1,why:'d0 = 1,24·∛(L−15) − 1,8 roste s L. Kdyby se L bralo z celého komplexu, malé rozhraní by dostalo nezaslouženě mírné měřítko.'},
+    {t:'Protože délka komplexu není při predikci známá.',why:'Známá je; problém je v tom, co se jí normalizuje.'},
+    {t:'Aby se skóre vešlo do intervalu 0–1.',why:'Do intervalu 0–1 ho dostane samotná funkce 1/(1+(PAE/d0)²).'}],
+   note:'Dobré místo ukázat, že volba prahu (10 nebo 15 Å) skóre posouvá — proto se vždy uvádí, s jakým prahem bylo počítáno.'},
+  {stem:'Model komplexu má <code>DockQ = 0,45</code>. Co o něm platí?',
+   opts:[
+    {t:'Je to přesný model, chyba je pod 1 Å.',why:'To by odpovídalo DockQ nad 0,8 (třída „high“).'},
+    {t:'Je to podle klasifikace CAPRI model třídy „acceptable“ — rozhraní je zhruba správně, detaily kontaktů ne.',ok:1,why:'Hranice jsou 0,23 (acceptable), 0,49 (medium) a 0,80 (high); 0,45 je těsně pod medium.'},
+    {t:'Model je nesprávný, komplex se netvoří.',why:'Nesprávné modely mají DockQ pod 0,23 — a DockQ navíc nic neříká o tom, zda komplex v buňce existuje.'},
+    {t:'Polovina kontaktů je správně, protože 0,45 ≈ Fnat.',why:'DockQ je průměr tří složek; stejné číslo může vzniknout různými kombinacemi Fnat, iRMSD a LRMSD.'}],
+   note:'Nechte studenty v appletu najít dvě různé pózy se stejným DockQ, ale jinými složkami.'},
+  {stem:'V čem se zásadně liší role ipSAE a DockQ?',
+   opts:[
+    {t:'ipSAE je pro AlphaFold, DockQ pro dokovací programy — jinak měří totéž.',why:'Původ nástroje není ten rozdíl; jde o to, co vstupuje do výpočtu.'},
+    {t:'ipSAE je odhad jistoty ze samotného modelu (referenci nepotřebuje), DockQ měří shodu modelu s experimentální strukturou.',ok:1,why:'Proto se ipSAE dá použít v prospektivní predikci, zatímco DockQ jen tam, kde už pravdu znáte — typicky při benchmarku metody.'},
+    {t:'ipSAE se počítá z atomových souřadnic, DockQ z PAE matice.',why:'Je to obráceně: ipSAE z PAE, DockQ ze souřadnic.'},
+    {t:'DockQ lze použít i bez referenční struktury, jen s horší přesností.',why:'Bez reference nemá DockQ co porovnávat — Fnat ani RMSD nejsou definované.'}],
+   note:'Tuhle otázku dávejte až nakonec; shrnuje celé téma a bývá to ta, kde se třída rozdělí.'}],
+ project:{
+  title:'Predikoval jsem komplex — a co teď',
+  time:'2× 90 min u počítače, výstup protokol',
+  intro:'Cílem je projít celý řetězec od predikce k číslu, kterému se dá věřit, a poznat, kde každé z těch čísel selhává. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú5).',
+  steps:['Vyberte komplex protein–protein s vyřešenou strukturou a nechte ho predikovat (AlphaFold3 server, Boltz nebo ColabFold v multimerním režimu). Uložte si PAE matici i pLDDT.','Spočítejte ipTM, ipSAE, pDockQ a LIS skriptem <code>ipsae.py</code> z repozitáře Dunbrackovy skupiny a zapište, s jakým prahem na PAE jste počítali.','Spočítejte DockQ modelu vůči experimentální struktuře (balík DockQ, verze 2) a zapište Fnat, iRMSD a LRMSD zvlášť.','Porovnejte pořadí modelů podle ipSAE s pořadím podle DockQ. Souhlasí? Kde se rozcházejí?','Zopakujte celé hodnocení pro jeden komplex, u kterého jeden z partnerů obsahuje dlouhý neuspořádaný úsek, a popište, co to udělá s ipTM.','Pro jeden model, který vyšel špatně, se podívejte do PAE mapy a formulujte hypotézu proč.'],
+  deliver:'Tabulka skóre pro všechny modely, dva obrázky (superpozice s referencí a PAE mapa) a odstavec o tom, které skóre byste použili, kdybyste referenci neměli.',
+  rubric:[['Správně provedená predikce a uložená data','20 %'],['Výpočet ipSAE včetně uvedení prahů','25 %'],['Výpočet DockQ a rozklad na složky','25 %'],['Srovnání obou přístupů a závěr','30 %']]}},
+
+{id:'super',tab:'Porovnání: RMSD a TM-score',num:'07',title:'Strukturní porovnání: RMSD a TM-score',
+ why:'<b>RMSD</b> je první číslo, které studenti chtějí napsat do závěru — a zároveň číslo, které samo o sobě nic neznamená, dokud neřeknete, přes které zbytky jste fitovali: je to absolutní odchylka v ångströmech, neomezená shora a citlivá na jedinou pohyblivou část. <b>TM-score</b> je proti tomu normalizované délkou řetězce, leží mezi 0 a 1 a odlehlé zbytky ho nerozhodí. Applet je staví vedle sebe na jednom proteinu ve dvou konformacích, takže rozdíl mezi „jiná konformace“ a „jiný fold“ je vidět, ne jen vysvětlený.',
+ lesson:'Než pustíte applet, zeptejte se: když protein zavře kloub o 35°, jaké čekáte RMSD? Odhady bývají kolem 1 Å, skutečnost přes 5 — a přitom je to pořád týž protein se stejným foldem.',
+ applet:'super',
+ qs:[
+  {stem:'Dvě struktury mají po superpozici přes všechny zbytky <code>RMSD = 4,5 Å</code>, ale <code>TM-score = 0,72</code>. Co z toho plyne?',
+   opts:[
+    {t:'Struktury jsou si nepodobné, RMSD nad 4 Å je příliš.',why:'RMSD je průměr přes druhé mocniny — stačí jedna pohyblivá doména nebo rozviklaný konec a vyletí, i když je jádro totožné.'},
+    {t:'Jde o tentýž fold; velké RMSD dělá část molekuly, která se pohybuje nebo je špatně definovaná.',ok:1,why:'TM-score nad 0,5 se běžně bere jako hranice „stejný fold“, protože je normalizované délkou a odolné vůči odlehlým zbytkům.'},
+    {t:'Jedna ze struktur je chybně vyřešená.',why:'Rozdíl mezi konformacemi není chyba — právě proto se strukturní biologie dělá.'},
+    {t:'TM-score a RMSD si odporují, jedno z nich je spočítané špatně.',why:'Obě čísla jsou správná, jen měří něco jiného: RMSD absolutní odchylku, TM-score podíl zbytků, které padnou blízko.'}],
+   note:'Ukažte v appletu, jak se obě čísla mění s úhlem kloubu — RMSD roste skoro lineárně, TM-score klesá pomalu.'},
+  {stem:'Proč má TM-score ve jmenovateli <code>d₀ = 1,24·∛(L−15) − 1,8</code>, tedy veličinu závislou na délce řetězce?',
+   opts:[
+    {t:'Aby se TM-score vešlo do intervalu 0–1.',why:'Do intervalu 0–1 ho dostane už samotná funkce 1/(1+(d/d₀)²).'},
+    {t:'Aby skóre dvou náhodně vybraných struktur bylo stejné bez ohledu na jejich délku — jinak by delší proteiny vycházely podobnější.',ok:1,why:'Právě díky tomu má náhodná dvojice TM-score kolem 0,17 nezávisle na délce a hranice 0,5 má stejný význam pro protein o 80 i 800 zbytcích.'},
+    {t:'Protože delší proteiny mají větší rozlišení.',why:'Délka řetězce s rozlišením experimentu nesouvisí.'},
+    {t:'Kvůli kompatibilitě s RMSD.',why:'TM-score bylo navrženo právě proto, že RMSD takto normalizované není.'}],
+   note:'Je to tentýž vzorec pro d₀ jako u pTM a ipSAE z tématu 06 — stojí za to na to studenty upozornit.'},
+  {stem:'Strukturní zarovnání (DALI, US-align) najde jasnou podobnost mezi proteiny, které mají 12% sekvenční identitu. Co smíte tvrdit?',
+   opts:[
+    {t:'Proteiny jsou určitě homologní, struktura je důkaz společného původu.',why:'Struktura je konzervovanější než sekvence, ale stejný fold může vzniknout i konvergencí — u malých a častých foldů zvlášť.'},
+    {t:'Mají stejný fold; společný původ je pravděpodobný, ale musí ho podpořit další znaky — poloha aktivního místa, uspořádání domén, funkce.',ok:1,why:'Tohle je přesně ta opatrnost, kterou strukturní bioinformatika vyžaduje: fold je pozorování, homologie je interpretace.'},
+    {t:'Podobnost je náhodná, protože identita je hluboko pod 20 %.',why:'Pod 20 % identity je strukturní zarovnání naopak ten správný nástroj — proto se dělá.'},
+    {t:'Proteiny mají stejnou funkci.',why:'Stejný fold bývá u různých funkcí; TIM barel je učebnicový příklad.'}],
+   note:'Navažte na twilight zone z tématu 02 — je to tentýž problém viděný z druhé strany.'},
+  {stem:'Superponujete dvě konformace jen přes doménu A. Doména A sedne na 0,4 Å, doména B se rozejde o 9 Å. Které číslo patří do protokolu?',
+   opts:[
+    {t:'0,4 Å, protože je to nejlepší dosažená shoda.',why:'Vybrat si nejhezčí číslo a zamlčet, přes co se fitovalo, je nejčastější prohřešek v protokolech.'},
+    {t:'9 Å, protože je to nejhorší odchylka.',why:'Ani jeden extrém sám o sobě strukturní rozdíl nepopisuje.'},
+    {t:'Obě — spolu s informací, přes které zbytky se fitovalo; právě jejich rozdíl popisuje pohyb kloubu.',ok:1,why:'RMSD bez definice superponované množiny zbytků je nesdělitelné číslo. Dvojice hodnot je zároveň nejpřirozenější popis doménového pohybu.'},
+    {t:'Žádné, správný je jen RMSD přes celou molekulu.',why:'Globální RMSD by pohyb rozmazalo do průměru a domény by nesedly ani jedna.'}],
+   note:'Tady je dobré ukázat tlačítko „jen doména A“ a nechat studenty číst obě čísla naráz.'}],
+ project:{
+  title:'Kolik je to ještě týž protein',
+  time:'90 min u počítače, výstup 2 strany',
+  intro:'Cílem je postavit vedle sebe sekvenční a strukturní míru podobnosti a najít dvojice, kde si odporují. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú2).',
+  steps:['Vyberte si protein a sestavte sadu 6–8 struktur: různé konformace téhož proteinu, blízké homology a jeden vzdálený příbuzný.','Spočítejte matici TM-score (TM-align nebo US-align) a matici sekvenční identity pro tytéž dvojice.','Najděte dvojici s nízkou sekvenční identitou a vysokým TM-score a dvojici s totožnou sekvencí a nízkým TM-score. Čím jsou způsobené?','Pro dvojici s doménovým pohybem zkuste flexibilní zarovnání (FATCAT) a porovnejte s tuhou superpozicí.','Zakreslete obě matice jako tepelné mapy vedle sebe a okomentujte, kde se rozcházejí.'],
+  deliver:'Dvě tepelné mapy, obrázek superpozice nejzajímavější dvojice a odstavec o tom, kdy je RMSD zavádějící.',
+  rubric:[['Sestavení smysluplné sady struktur','20 %'],['Správný výpočet obou matic','25 %'],['Nalezení a vysvětlení rozporných dvojic','30 %'],['Kvalita obrázků a závěru','25 %']]}},
+
+{id:'db',tab:'Databáze a PDBe',num:'08',title:'Data nejsou jen v jednom okně prohlížeče',
+ why:'Studenti znají „PDB“ jako místo, odkud se stahuje soubor. Ekosystém kolem něj — PDBe-KB, UniProt, InterPro, EMDB, AlphaFold DB a programový přístup přes API — je přitom to, co z ručního klikání dělá reprodukovatelnou práci. Druhý applet ukazuje skutečné odpovědi PDBe REST API na struktuře adenylátkinázy.',
+ lesson:'Zadejte jednu otázku („kolik struktur má tenhle protein a jaké mají rozlišení?“) a nechte půlku skupiny ji řešit klikáním a druhou půlku přes API. Rozdíl v čase i v reprodukovatelnosti si pak vysvětlovat nemusíte.',
+ applets:['route','pdbeapi'],
+ qs:[
+  {stem:'Číslování zbytků v souboru z PDB nesouhlasí s číslováním v UniProtu. Co s tím?',
+   opts:[
+    {t:'Jde o chybu depozice, čísla se musí opravit ručně.',why:'Není to chyba: číslování v krystalografii vychází z konstruktu, ne z kanonické sekvence.'},
+    {t:'Použít mapování SIFTS, které PDBe udržuje a které je dostupné i přes API.',ok:1,why:'SIFTS je průběžně aktualizované mapování rezidua po rezidu mezi PDB, UniProtem, Pfamem, InterProem a dalšími — přesně na tenhle problém.'},
+    {t:'Přečíslovat podle sekvence pomocí zarovnání.',why:'Funguje to jako nouzovka, ale je to ruční krok, který SIFTS dělá přesněji a s ohledem na mutace a tagy.'},
+    {t:'Ignorovat to, rozdíl bývá konstantní.',why:'Nebývá — inzerce, chybějící úseky a tagy ho mění napříč řetězcem.'}],
+   note:'Ukažte odpověď endpointu <code>/mappings/uniprot/</code> v appletu: je tam přesně ten posun.'},
+  {stem:'V čem se liší stránka struktury v PDBe od agregované stránky v PDBe-KB?',
+   opts:[
+    {t:'PDBe-KB je jen jiný vzhled téhož záznamu.',why:'Liší se jednotka, o které mluví: záznam je jedna struktura, PDBe-KB je jeden protein.'},
+    {t:'PDBe popisuje jeden experiment (jeden záznam), PDBe-KB agreguje všechny struktury a anotace pro jeden protein podle UniProtu.',ok:1,why:'Proto v PDBe-KB uvidíte třeba všechna vazebná místa napříč desítkami struktur najednou, včetně predikovaných anotací.'},
+    {t:'PDBe-KB obsahuje jen predikované struktury.',why:'Obsahuje především agregaci experimentálních dat, doplněnou o anotace a predikce.'},
+    {t:'PDBe-KB je archiv, PDBe je prohlížeč.',why:'Archivem je wwPDB; PDBe je jeho evropské rozhraní.'}],
+   note:'Dobrá chvíle zmínit, že archiv je jeden (wwPDB) a rozhraní tři — PDBe, RCSB PDB a PDBj.'},
+  {stem:'Proč stahovat data přes API a ne klikáním, když výsledek je stejný?',
+   opts:[
+    {t:'Přes API jsou data přesnější.',why:'Data jsou tatáž — je to stejný archiv.'},
+    {t:'Protože dotaz jde zopakovat, zdokumentovat a pustit na stovkách záznamů; ruční výběr se nedá reprodukovat ani zkontrolovat.',ok:1,why:'Reprodukovatelnost je hlavní argument; rychlost je až druhá. Ke každé tabulce ve výsledcích pak existuje skript, který ji vyrobil.'},
+    {t:'Protože webové stránky nezobrazují všechna data.',why:'Zobrazují skoro všechno — problém je v tom, že výběr je ruční a neopakovatelný.'},
+    {t:'Protože API nemá omezení na počet dotazů.',why:'Omezení má; slušné chování vůči serveru je součást práce.'}],
+   note:'Zmiňte i verzování: uveďte datum stažení, archiv se mění (revision_date v odpovědi API).'},
+  {stem:'Potřebujete zjistit, které struktury obsahují konkrétní ligand a jaké mají rozlišení. Kam sáhnete nejdřív?',
+   opts:[
+    {t:'Do UniProtu, ligandy jsou u proteinu.',why:'UniProt popisuje protein a jeho anotace, ne obsah jednotlivých krystalů.'},
+    {t:'Do vyhledávání PDBe (nebo jeho API), kde jde ligand i rozlišení použít jako dotaz.',ok:1,why:'Chemické komponenty mají v archivu vlastní identifikátor (CCD) a dají se hledat napříč záznamy — ručně i dotazem přes API.'},
+    {t:'Do AlphaFold DB.',why:'Predikce ligandy neobsahuje.'},
+    {t:'Do InterPro.',why:'InterPro klasifikuje domény a rodiny, ne obsah krystalu.'}],
+   note:'V appletu je vidět, jak se ligand jmenuje v odpovědi API — trojznakový kód CCD, ne obecný název.'}],
+ project:{
+  title:'Dataset z PDBe bez klikání',
+  time:'90 min u počítače, výstup skript + tabulka',
+  intro:'Úkolem je vyrobit datovou sadu, kterou půjde zopakovat — a to je celé kritérium úspěchu. Konkrétní struktury a příkazy k tomuhle zadání jsou v praktiku (téma 09, Ú6).',
+  steps:['Vyberte si protein a najděte jeho UniProt identifikátor. Přes PDBe API zjistěte, které struktury na něj mapují.','Pro každou strukturu vytáhněte skriptem metodu, rozlišení, ligandy a pokrytí sekvence.','Sestavte tabulku a seřaďte struktury podle vhodnosti pro dokování (rozlišení, přítomnost ligandu, úplnost vazebného místa).','Doplňte ke každému záznamu odkaz na jeho agregovanou stránku v PDBe-KB a zkontrolujte, zda se vazebné místo shoduje napříč strukturami.','Uložte skript i datum stažení a napište, co by se stalo, kdyby dotaz někdo pustil za rok.'],
+  deliver:'Komentovaný skript (Python, requests), výsledná tabulka a tři věty o tom, kterou strukturu jste vybrali a proč.',
+  rubric:[['Funkční a čitelný skript','30 %'],['Správně vytažená a pojmenovaná pole','25 %'],['Zdůvodněný výběr struktury','25 %'],['Poznámka o reprodukovatelnosti a verzi dat','20 %']]}},
+
+{id:'lab',tab:'Praktikum: Mol* a PyMOL',num:'09',title:'Šest úloh na strukturách, které existují',
+ why:'Applety ukazují princip na modelu; tohle je ta druhá polovina, kde studenti sáhnou na skutečná data. Každá úloha má konkrétní záznamy z PDB, postup v Mol* i hotový skript do PyMOLu, jasný výstup a otázku, na kterou se v protokolu odpovídá. Páteří je adenylátkináza z <i>E. coli</i> — otevřená i zavřená konformace, predikce, ligand — takže se studenti celý semestr vracejí k jedné molekule a vidí ji pokaždé jinak.',
+ lesson:'Úlohy jsou stavěné na dvě hodiny cvičení každá. Nechte studenty pracovat ve dvojicích u jednoho počítače: ten, kdo nedrží myš, musí nahlas říct, co se má stát, než se to stane.',
+ applet:'lab'}
+];
+</script>
+
+<script>
+/* ============ render ============ */
+var APPLET_META={
+ plan:{h:'Kostra 90 minut',tag:'opakovatelný formát'},
+ rama:{h:'Od dvou úhlů ke konformaci páteře',tag:'táhněte bodem v grafu'},
+ aln:{h:'Dynamická matice zarovnání',tag:'klikněte do buňky'},
+ af:{h:'pLDDT a PAE na jednom modelu',tag:'vyberte úsek v mapě'},
+ dock:{h:'Skórovací funkce pod rukama',tag:'táhněte ligandem'},
+ claims:{h:'Karty tvrzení k roztřídění',tag:'aktivita do hodiny'},
+ ipsae:{h:'ipTM proti ipSAE na jednom komplexu',tag:'posuvníky mění model'},
+ dockq:{h:'DockQ a jeho tři složky',tag:'táhněte druhým řetězcem'},
+ super:{h:'Superpozice, RMSD a TM-score',tag:'kloub na posuvníku'},
+ route:{h:'Kam si pro to dojdu',tag:'aktivita do hodiny'},
+ pdbeapi:{h:'PDBe REST API na jednom záznamu',tag:'reálné odpovědi'},
+ lab:{h:'Šest úloh na reálných strukturách',tag:'Mol* a PyMOL'}
+};
+var PLAN=[
+ ['0–5 min','Otázka na vstup','Jedna konceptová otázka z minula na kartičky. Bez vysvětlování — jen rozdělení názorů a poznámka, k čemu se vrátíte.'],
+ ['5–25 min','Výklad v bloku','Souvislý výklad do prvního rozhodovacího místa. Konec bloku je vždy otázka, na kterou applet za chvíli odpoví.'],
+ ['25–35 min','Kartičky ABCD + peer instruction','Studenti hlasují sami, pak 2 minuty diskutují ve dvojicích a hlasují znovu. Teprve pak komentujete — a hlavně komentujete distraktory.'],
+ ['35–50 min','Applet na plátně','Posuvníkem ukážete důsledek. Vždy nejdřív predikce třídy, potom pohyb. Applet, který jen běží na pozadí, interaktivitu nedělá.'],
+ ['50–70 min','Práce u tabule ve skupinách','Tři čtyři skupiny dostanou tutéž úlohu s jinými parametry a jejich řešení se porovnávají. Vy chodíte mezi nimi a jen se ptáte.'],
+ ['70–85 min','Návrat k otevřené otázce','Původní otázka ze začátku hodiny, teď už s nástroji na její zodpovězení. Kdo změnil názor a proč?'],
+ ['85–90 min','Zadání na cvičení','Krátce: co mají studenti do cvičení připravit, aby se u počítače nezdržovali instalací a stahováním.']
+];
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+
+function renderQuestions(host,qs){
+  qs.forEach(function(q,qi){
+    var w=el('div','q');
+    w.appendChild(el('p','stem','<b>'+(qi+1)+'.</b> '+q.stem));
+    var ow=el('div','opts');
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');
+      b.type='button';b.className='opt';
+      b.innerHTML='<span class="k">'+'ABCD'[oi]+'</span><span>'+o.t+'<span class="why" hidden>'+o.why+'</span></span>';
+      b.addEventListener('click',function(){
+        var shown=b.classList.contains('right')||b.classList.contains('wrong');
+        if(shown){b.classList.remove('right','wrong');b.querySelector('.why').hidden=true;return;}
+        b.classList.add(o.ok?'right':'wrong');
+        b.querySelector('.why').hidden=false;
+      });
+      ow.appendChild(b);
+    });
+    w.appendChild(ow);
+    if(q.note)w.appendChild(el('p','qfoot','<span class="pill">pro vyučujícího</span> '+q.note));
+    host.appendChild(w);
+  });
+}
+function renderProject(host,p){
+  var w=el('div','proj');
+  w.appendChild(el('p','hint',p.intro));
+  var ol=document.createElement('ol');
+  p.steps.forEach(function(s){var li=document.createElement('li');li.innerHTML=s;ol.appendChild(li);});
+  w.appendChild(ol);
+  var g=el('div','grid2');
+  var b1=el('div','box');b1.appendChild(el('h4',null,'Co student odevzdá'));b1.appendChild(el('p','hint',p.deliver));
+  var b2=el('div','box');b2.appendChild(el('h4',null,'Hodnocení'));
+  var sx=el('div','scroll-x');
+  var tb='<table class="rub"><thead><tr><th>kritérium</th><th>váha</th></tr></thead><tbody>';
+  p.rubric.forEach(function(r){tb+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';});
+  sx.innerHTML=tb+'</tbody></table>';
+  b2.appendChild(sx);
+  g.appendChild(b1);g.appendChild(b2);
+  w.appendChild(g);
+  host.appendChild(w);
+}
+function panel(title,tag,id){
+  var p=el('div','panel');
+  var h=el('div','panel-head');
+  h.appendChild(el('h3',null,title));
+  if(tag)h.appendChild(el('span','tag',tag));
+  p.appendChild(h);
+  var b=el('div','panel-body');if(id)b.id=id;
+  p.appendChild(b);
+  return {panel:p,body:b};
+}
+(function(){
+  var tabs=document.getElementById('tabs'),secs=document.getElementById('sections');
+  TOPICS.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab-'+t.id;
+    b.setAttribute('aria-controls','sec-'+t.id);
+    b.setAttribute('aria-selected',i===0?'true':'false');
+    b.innerHTML='<span class="num">'+t.num+'</span>'+t.tab;
+    b.addEventListener('click',function(){select(i);});
+    tabs.appendChild(b);
+
+    var s=document.createElement('section');
+    s.id='sec-'+t.id;s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby','tab-'+t.id);
+    s.hidden=i!==0;
+    s.style.display='flex';s.style.flexDirection='column';s.style.gap='18px';
+    var head=el('div','topic-head');
+    head.appendChild(el('p','eyebrow',t.num+' · '+t.tab));
+    head.appendChild(el('h2',null,t.title));
+    head.appendChild(el('p','why',t.why));
+    s.appendChild(head);
+
+    (t.applets||[t.applet]).forEach(function(key){
+      var m=APPLET_META[key];
+      var ap=panel(m.h,m.tag,'app-'+key);
+      s.appendChild(ap.panel);
+    });
+    if(t.lesson)s.appendChild(el('p','note','<b>V hodině:</b> '+t.lesson));
+
+    if(t.qs){
+      var qp=panel('Kartičky ABCD','peer instruction · 4 otázky');
+      renderQuestions(qp.body,t.qs);
+      qp.body.insertBefore(el('p','hint','Klikněte na variantu a odkryje se rozbor — u špatných odpovědí je napsané, čemu student věří, když ji zvolí. Rozbor distraktorů je to, co z hlasování dělá výuku.'),qp.body.firstChild);
+      s.appendChild(qp.panel);
+    }
+    if(t.project){
+      var pp=panel('Mini-projekt: '+t.project.title,t.project.time);
+      renderProject(pp.body,t.project);
+      s.appendChild(pp.panel);
+    }
+    secs.appendChild(s);
+  });
+  function select(i){
+    TOPICS.forEach(function(t,j){
+      document.getElementById('tab-'+t.id).setAttribute('aria-selected',j===i?'true':'false');
+      document.getElementById('sec-'+t.id).hidden=j!==i;
+    });
+    window.dispatchEvent(new Event('stbi-shown'));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  /* plán hodiny */
+  var host=document.getElementById('app-plan');
+  host.appendChild(el('p','hint','Formát níž je stavěný tak, aby se dal odjet u každého ze čtyř témat beze změny — studenti pak nevěnují pozornost pravidlům, ale obsahu.'));
+  var tl=el('div','timeline');
+  PLAN.forEach(function(r){
+    var row=el('div','tl');
+    row.appendChild(el('div','t',r[0]));
+    var d=el('div','d');d.appendChild(el('b',null,r[1]));d.appendChild(el('span',null,r[2]));
+    row.appendChild(d);tl.appendChild(row);
+  });
+  host.appendChild(tl);
+  var g=el('div','grid2');
+  var b1=el('div','box');
+  b1.appendChild(el('h4',null,'Proč kartičky, a ne hlasovací aplikace'));
+  b1.appendChild(el('p','hint','Kartičky jsou vidět naráz a v celé místnosti — vy i studenti vidíte rozdělení názorů okamžitě a zadarmo. Druhé hlasování po diskusi ve dvojicích je ta část, která učí; bez něj je to jen kvíz.'));
+  var b2=el('div','box');
+  b2.appendChild(el('h4',null,'Jak připravit vlastní otázku'));
+  b2.appendChild(el('p','hint','Dobrá konceptová otázka má distraktory, které odpovídají konkrétní chybné představě (ne náhodné nesmysly), a dá se na ni odpovědět bez počítání. Když třídu rozdělí zhruba na poloviny, je ideální.'));
+  g.appendChild(b1);g.appendChild(b2);
+  host.appendChild(g);
+})();
+</script>
+
+<script>
+/* ============ applet 1: Ramachandran -> páteř ============ */
+(function(){
+var host=document.getElementById('app-rama');
+host.innerHTML=''+
+'<p class="hint">Vlevo je Ramachandranův graf, vpravo páteř osmnácti zbytků postavená z <i>opakované</i> dvojice úhlů φ a ψ (ω = 180°, idealizovaná geometrie vazeb). Táhněte bodem — nebo vyberte konformaci tlačítkem — a sledujte, co ze dvou čísel vznikne.</p>'+
+'<div class="btnrow" id="ramaPresets"></div>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="ramaC"></canvas></div>'+
+ '<div class="canvas-box"><canvas id="chainC"></canvas></div>'+
+'</div>'+
+'<div class="legend" id="ramaLeg"></div>'+
+'<div class="readouts">'+
+ '<div class="ro"><span class="k">φ / ψ</span><span class="v" id="roAng">—</span></div>'+
+ '<div class="ro"><span class="k">zbytků na otáčku</span><span class="v" id="roTurn">—</span></div>'+
+ '<div class="ro"><span class="k">stoupání na zbytek</span><span class="v" id="roRise">—</span></div>'+
+ '<div class="ro"><span class="k">délka 18 zbytků</span><span class="v" id="roLen">—</span></div>'+
+'</div>'+
+'<div class="verdict" id="ramaVerdict"></div>';
+
+var PRESETS=[
+ ['α-šroubovice',-57,-47],['3₁₀-šroubovice',-49,-26],['π-šroubovice',-57,-70],
+ ['β-list paralelní',-119,113],['β-list antiparalelní',-139,135],
+ ['polyprolin II',-75,145],['levotočivá α',57,47],['zakázaná oblast',-100,-140]
+];
+var REGIONS=[
+ {n:'α (pravotočivá)',cx:-63,cy:-43,rx:38,ry:32,c:'--helix'},
+ {n:'β / rozšířená',cx:-117,cy:127,rx:48,ry:42,c:'--sheet'},
+ {n:'polyprolin II',cx:-72,cy:148,rx:26,ry:26,c:'--coil'},
+ {n:'levotočivá α',cx:57,cy:45,rx:26,ry:24,c:'--lefty'}
+];
+document.getElementById('ramaLeg').innerHTML=REGIONS.map(function(r){
+ return '<span><i style="background:'+'var('+r.c+')'+'"></i>'+r.n+'</span>';}).join('')+
+ '<span><i style="background:var(--muted);opacity:.35"></i>ostatní (sterically napjaté)</span>';
+
+var phi=-57,psi=-47;
+var pc=document.getElementById('ramaC'),cc=document.getElementById('chainC');
+var pctx=pc.getContext('2d'),cctx=cc.getContext('2d');
+
+var pr=document.getElementById('ramaPresets');
+PRESETS.forEach(function(p){
+ var b=document.createElement('button');b.type='button';b.className='b';b.textContent=p[0];
+ b.addEventListener('click',function(){phi=p[1];psi=p[2];draw();});
+ pr.appendChild(b);
+});
+
+function fit(cv,ratio){
+  var w=Math.max(220,Math.min(cv.parentNode.clientWidth-16,460));
+  var h=Math.round(w*ratio);
+  var d=window.devicePixelRatio||1;
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  return {w:w,h:h};
+}
+function inRegion(f,p){
+  for(var i=0;i<REGIONS.length;i++){var r=REGIONS[i];
+    var dx=(f-r.cx)/r.rx,dy=(p-r.cy)/r.ry;
+    if(dx*dx+dy*dy<=1)return r;}
+  return null;
+}
+/* --- geometrie páteře (NeRF) --- */
+function place(a,b,c,R,ang,dih){
+  var bc=[c[0]-b[0],c[1]-b[1],c[2]-b[2]];
+  var L=Math.hypot(bc[0],bc[1],bc[2]);bc=[bc[0]/L,bc[1]/L,bc[2]/L];
+  var ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+  var n=[ab[1]*bc[2]-ab[2]*bc[1],ab[2]*bc[0]-ab[0]*bc[2],ab[0]*bc[1]-ab[1]*bc[0]];
+  var nl=Math.hypot(n[0],n[1],n[2]);n=[n[0]/nl,n[1]/nl,n[2]/nl];
+  var m=[n[1]*bc[2]-n[2]*bc[1],n[2]*bc[0]-n[0]*bc[2],n[0]*bc[1]-n[1]*bc[0]];
+  var t=ang*Math.PI/180,d=dih*Math.PI/180;
+  var d2=[-R*Math.cos(t),R*Math.sin(t)*Math.cos(d),R*Math.sin(t)*Math.sin(d)];
+  return [c[0]+bc[0]*d2[0]+m[0]*d2[1]+n[0]*d2[2],
+          c[1]+bc[1]*d2[0]+m[1]*d2[1]+n[1]*d2[2],
+          c[2]+bc[2]*d2[0]+m[2]*d2[1]+n[2]*d2[2]];
+}
+function buildChain(f,p,n){
+  var atoms=[],ca=[];
+  var N=[0,0,0],CA=[1.458,0,0];
+  var a=111.0*Math.PI/180;
+  var C=[CA[0]+1.525*Math.cos(Math.PI-a),1.525*Math.sin(Math.PI-a),0];
+  atoms.push(N,CA,C);ca.push(CA);
+  for(var i=1;i<n;i++){
+    var Nn=place(N,CA,C,1.329,116.2,p);
+    var CAn=place(CA,C,Nn,1.458,121.7,180);
+    var Cn=place(C,Nn,CAn,1.525,111.0,f);
+    atoms.push(Nn,CAn,Cn);ca.push(CAn);
+    N=Nn;CA=CAn;C=Cn;
+  }
+  return {atoms:atoms,ca:ca};
+}
+function principal(pts){
+  var c=[0,0,0],i,k;
+  for(i=0;i<pts.length;i++)for(k=0;k<3;k++)c[k]+=pts[i][k]/pts.length;
+  var M=[[0,0,0],[0,0,0],[0,0,0]];
+  for(i=0;i<pts.length;i++){var d=[pts[i][0]-c[0],pts[i][1]-c[1],pts[i][2]-c[2]];
+    for(var r=0;r<3;r++)for(k=0;k<3;k++)M[r][k]+=d[r]*d[k];}
+  function mul(m,v){return [m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],
+                            m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],
+                            m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]];}
+  function norm(v){var L=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/L,v[1]/L,v[2]/L];}
+  function power(m){var v=norm([0.31,0.57,0.76]);
+    for(var t=0;t<220;t++){v=norm(mul(m,v));}return v;}
+  var v1=power(M);
+  var M2=[[0,0,0],[0,0,0],[0,0,0]];
+  var lam=0;var Mv=mul(M,v1);lam=Mv[0]*v1[0]+Mv[1]*v1[1]+Mv[2]*v1[2];
+  for(var r2=0;r2<3;r2++)for(k=0;k<3;k++)M2[r2][k]=M[r2][k]-lam*v1[r2]*v1[k];
+  var v2=power(M2);
+  return {c:c,v1:v1,v2:v2};
+}
+function metrics(ch){
+  var ca=ch.ca,pcp=principal(ca);
+  var a=pcp.v1,c=pcp.c;
+  var last=ca[ca.length-1],first=ca[0];
+  var dir=(last[0]-first[0])*a[0]+(last[1]-first[1])*a[1]+(last[2]-first[2])*a[2];
+  if(dir<0)a=[-a[0],-a[1],-a[2]];
+  var rise=0,tw=0,nt=0,i;
+  for(i=0;i<ca.length-1;i++){
+    var d=[ca[i+1][0]-ca[i][0],ca[i+1][1]-ca[i][1],ca[i+1][2]-ca[i][2]];
+    rise+=d[0]*a[0]+d[1]*a[1]+d[2]*a[2];
+  }
+  rise/=(ca.length-1);
+  function perp(pt){var d=[pt[0]-c[0],pt[1]-c[1],pt[2]-c[2]];
+    var s=d[0]*a[0]+d[1]*a[1]+d[2]*a[2];
+    return [d[0]-s*a[0],d[1]-s*a[1],d[2]-s*a[2]];}
+  for(i=0;i<ca.length-1;i++){
+    var r1=perp(ca[i]),r2=perp(ca[i+1]);
+    var cr=[r1[1]*r2[2]-r1[2]*r2[1],r1[2]*r2[0]-r1[0]*r2[2],r1[0]*r2[1]-r1[1]*r2[0]];
+    var s=cr[0]*a[0]+cr[1]*a[1]+cr[2]*a[2];
+    var dp=r1[0]*r2[0]+r1[1]*r2[1]+r1[2]*r2[2];
+    var ang=Math.atan2(s,dp)*180/Math.PI;
+    if(Math.hypot(r1[0],r1[1],r1[2])>0.25&&Math.hypot(r2[0],r2[1],r2[2])>0.25){tw+=ang;nt++;}
+  }
+  tw=nt?tw/nt:0;
+  var ete=Math.hypot(last[0]-first[0],last[1]-first[1],last[2]-first[2]);
+  return {axis:a,cen:c,v2:pcp.v2,rise:rise,twist:tw,ete:ete};
+}
+function drawRama(){
+  var s=fit(pc,1);
+  var W=s.w,H=s.h,pad=34;
+  var x=function(v){return pad+(v+180)/360*(W-pad-8);};
+  var y=function(v){return H-pad-(v+180)/360*(H-pad-8);};
+  pctx.clearRect(0,0,W,H);
+  pctx.fillStyle=cssv('--sunken');pctx.fillRect(0,0,W,H);
+  /* mřížka */
+  pctx.strokeStyle=cssv('--line');pctx.lineWidth=1;
+  pctx.fillStyle=cssv('--muted');pctx.font='10px "IBM Plex Mono",monospace';
+  [-180,-90,0,90,180].forEach(function(v){
+    pctx.globalAlpha=v===0?1:.6;
+    pctx.beginPath();pctx.moveTo(x(v),y(-180));pctx.lineTo(x(v),y(180));pctx.stroke();
+    pctx.beginPath();pctx.moveTo(x(-180),y(v));pctx.lineTo(x(180),y(v));pctx.stroke();
+    pctx.globalAlpha=1;
+    pctx.textAlign='center';pctx.fillText(v,x(v),H-pad+14);
+    pctx.textAlign='right';pctx.fillText(v,pad-6,y(v)+3);
+  });
+  pctx.textAlign='center';pctx.fillStyle=cssv('--ink-2');
+  pctx.fillText('φ (°)',(W+pad)/2,H-8);
+  pctx.save();pctx.translate(11,(H-pad)/2);pctx.rotate(-Math.PI/2);pctx.fillText('ψ (°)',0,0);pctx.restore();
+  /* oblasti */
+  REGIONS.forEach(function(r){
+    var col=cssv(r.c);
+    [[1.45,.12],[1,.3]].forEach(function(t){
+      pctx.globalAlpha=t[1];pctx.fillStyle=col;
+      pctx.beginPath();
+      pctx.ellipse(x(r.cx),y(r.cy),r.rx*t[0]/360*(W-pad-8),r.ry*t[0]/360*(H-pad-8),0,0,Math.PI*2);
+      pctx.fill();
+    });
+    pctx.globalAlpha=1;
+  });
+  /* bod */
+  var px=x(phi),py=y(psi);
+  pctx.strokeStyle=cssv('--ink');pctx.globalAlpha=.25;pctx.setLineDash([3,3]);
+  pctx.beginPath();pctx.moveTo(pad,py);pctx.lineTo(px,py);pctx.moveTo(px,H-pad);pctx.lineTo(px,py);pctx.stroke();
+  pctx.setLineDash([]);pctx.globalAlpha=1;
+  pctx.beginPath();pctx.arc(px,py,8,0,Math.PI*2);
+  pctx.fillStyle=cssv('--surface');pctx.fill();
+  pctx.lineWidth=3;pctx.strokeStyle=cssv('--accent');pctx.stroke();
+}
+function drawChain(ch,mt){
+  var s=fit(cc,1);
+  var W=s.w,H=s.h;
+  cctx.clearRect(0,0,W,H);
+  cctx.fillStyle=cssv('--sunken');cctx.fillRect(0,0,W,H);
+  var a=mt.axis,v2=mt.v2,c=mt.cen;
+  var P=ch.atoms.map(function(p){
+    var d=[p[0]-c[0],p[1]-c[1],p[2]-c[2]];
+    return [d[0]*a[0]+d[1]*a[1]+d[2]*a[2], d[0]*v2[0]+d[1]*v2[1]+d[2]*v2[2]];
+  });
+  var xs=P.map(function(p){return p[0];}),ys=P.map(function(p){return p[1];});
+  var minx=Math.min.apply(null,xs),maxx=Math.max.apply(null,xs);
+  var miny=Math.min.apply(null,ys),maxy=Math.max.apply(null,ys);
+  var pad=26;
+  var k=Math.min((W-2*pad)/Math.max(maxx-minx,6),(H-2*pad)/Math.max(maxy-miny,6));
+  var ox=W/2-k*(minx+maxx)/2, oy=H/2+k*(miny+maxy)/2;
+  var X=function(p){return ox+k*p[0];},Y=function(p){return oy-k*p[1];};
+  cctx.lineWidth=2.4;cctx.strokeStyle=cssv('--muted');cctx.globalAlpha=.75;
+  cctx.beginPath();cctx.moveTo(X(P[0]),Y(P[0]));
+  for(var i=1;i<P.length;i++)cctx.lineTo(X(P[i]),Y(P[i]));
+  cctx.stroke();cctx.globalAlpha=1;
+  var reg=inRegion(phi,psi);
+  var col=reg?cssv(reg.c):cssv('--muted');
+  for(var j=1;j<P.length;j+=3){
+    cctx.beginPath();cctx.arc(X(P[j]),Y(P[j]),4.5,0,Math.PI*2);
+    cctx.fillStyle=col;cctx.fill();
+    cctx.lineWidth=1.5;cctx.strokeStyle=cssv('--sunken');cctx.stroke();
+  }
+  cctx.fillStyle=cssv('--muted');cctx.font='11px "IBM Plex Mono",monospace';
+  cctx.textAlign='left';cctx.fillText('N-konec',X(P[1])-14,Y(P[1])-12);
+  cctx.textAlign='right';cctx.fillText('C-konec',X(P[P.length-2])+14,Y(P[P.length-2])+18);
+  cctx.textAlign='left';cctx.fillStyle=cssv('--ink-2');
+  cctx.fillText('pohled kolmo na hlavní osu řetězce',10,H-10);
+}
+function verdict(mt){
+  var reg=inRegion(phi,psi);
+  var v=document.getElementById('ramaVerdict');
+  var turn=Math.abs(mt.twist)>1?360/Math.abs(mt.twist):0;
+  var hand=mt.twist>0?'pravotočivá':'levotočivá';
+  var t='';
+  if(reg&&reg.n==='α (pravotočivá)'){t='<b>Šroubovice.</b> Opakování těchto dvou úhlů dává '+hand+' šroubovici s '+fx(turn,1)+' zbytky na otáčku a stoupáním '+fx(mt.rise,2)+' Å. Vodíková vazba C=O(i)···H–N(i+4), kterou si studenti pamatují, je důsledek téhle geometrie, ne její příčina.';v.className='verdict ok';}
+  else if(reg&&reg.n==='β / rozšířená'){t='<b>Rozšířená konformace.</b> Řetězec je téměř natažený ('+fx(mt.rise,2)+' Å na zbytek, '+fx(turn,1)+' zbytku na otáčku znamená střídání stran). Postranní řetězce míří střídavě nahoru a dolů — proto se v β-listech střídají hydrofobní a polární zbytky.';v.className='verdict ok';}
+  else if(reg&&reg.n==='polyprolin II'){t='<b>Polyprolinová šroubovice II.</b> Levotočivá, velmi rozvolněná ('+fx(mt.rise,2)+' Å na zbytek). Tuhle konformaci zaujímá kolagen a hodně vnitřně neuspořádaných úseků — bez jediné vodíkové vazby uvnitř řetězce.';v.className='verdict ok';}
+  else if(reg&&reg.n==='levotočivá α'){t='<b>Levotočivá šroubovice.</b> Geometricky možná, ale pro L-aminokyseliny sterically nevýhodná — v reálných strukturách ji najdete hlavně u glycinu a v ostrých otáčkách. '+fx(turn,1)+' zbytku na otáčku.';v.className='verdict mid';}
+  else{t='<b>Mimo povolené oblasti.</b> Takovou kombinaci φ a ψ byste ve validované struktuře čekali jen u glycinu (nemá β-uhlík) nebo jako chybu modelu. Právě proto se Ramachandranův graf používá jako validační nástroj — outliery ukazují, kde byl model nafitován přes data.';v.className='verdict no';}
+  v.innerHTML=t;
+  document.getElementById('roAng').innerHTML=fx(phi,0)+'° / '+fx(psi,0)+'°';
+  document.getElementById('roTurn').innerHTML=turn?fx(turn,1):'—';
+  document.getElementById('roRise').innerHTML=fx(mt.rise,2)+' <small>Å</small>';
+  document.getElementById('roLen').innerHTML=fx(mt.ete,0)+' <small>Å</small>';
+}
+function draw(){
+  if(!pc.parentNode.clientWidth)return;
+  var ch=buildChain(phi,psi,18);
+  var mt=metrics(ch);
+  drawRama();drawChain(ch,mt);verdict(mt);
+}
+function fromEvent(e){
+  var r=pc.getBoundingClientRect();
+  var W=r.width,H=r.height,pad=34;
+  var f=(e.clientX-r.left-pad)/(W-pad-8)*360-180;
+  var p=180-(e.clientY-r.top-8)/(H-pad-8)*360;
+  phi=Math.max(-180,Math.min(180,f));psi=Math.max(-180,Math.min(180,p));
+  draw();
+}
+var dragging=false;
+pc.addEventListener('pointerdown',function(e){dragging=true;pc.setPointerCapture(e.pointerId);fromEvent(e);});
+pc.addEventListener('pointermove',function(e){if(dragging)fromEvent(e);});
+pc.addEventListener('pointerup',function(){dragging=false;});
+pc.addEventListener('pointercancel',function(){dragging=false;});
+window.addEventListener('resize',draw);
+window.addEventListener('stbi-shown',draw);
+window.addEventListener('stbi-theme',draw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+draw();
+})();
+</script>
+
+<script>
+/* ============ applet 2: dynamická matice zarovnání ============ */
+(function(){
+var host=document.getElementById('app-aln');
+host.innerHTML=''+
+'<p class="hint">Plná dynamická matice s afinními mezerami (Gotoh). Změňte penaltu, matici nebo algoritmus a sledujte, jak se přepočítá cesta. Kliknutím do buňky se ukáže, ze kterých tří možností se její hodnota vybrala.</p>'+
+'<div class="controls">'+
+ '<div class="ctl" style="flex:2 1 220px"><label for="alnA">sekvence A (svisle)</label><input type="text" id="alnA" maxlength="18" value="MQIFVKTLTGKTITL"></div>'+
+ '<div class="ctl" style="flex:2 1 220px"><label for="alnB">sekvence B (vodorovně)</label><input type="text" id="alnB" maxlength="18" value="MQIFVRTLGKTVTL"></div>'+
+ '<div class="ctl"><label for="alnMode">algoritmus</label><select id="alnMode"><option value="g">globální (Needleman–Wunsch)</option><option value="l">lokální (Smith–Waterman)</option></select></div>'+
+ '<div class="ctl"><label for="alnMat">skórovací matice</label><select id="alnMat"><option value="b">BLOSUM62</option><option value="i">jednotková (+1 / −1)</option></select></div>'+
+ '<div class="ctl"><label for="alnGo">otevření mezery <span id="alnGoV" class="readout">10</span></label><input type="range" id="alnGo" min="0" max="16" step="1" value="10"></div>'+
+ '<div class="ctl"><label for="alnGe">prodloužení <span id="alnGeV" class="readout">1</span></label><input type="range" id="alnGe" min="0" max="8" step="1" value="1"></div>'+
+'</div>'+
+'<div class="btnrow" id="alnPresets"></div>'+
+'<div class="scroll-x" id="alnMatrix"></div>'+
+'<div class="verdict" id="alnCell">Klikněte do buňky matice a uvidíte, jak její hodnota vznikla.</div>'+
+'<div class="readouts">'+
+ '<div class="ro"><span class="k">skóre</span><span class="v" id="alnScore">—</span></div>'+
+ '<div class="ro"><span class="k">identita</span><span class="v" id="alnId">—</span></div>'+
+ '<div class="ro"><span class="k">podobnost</span><span class="v" id="alnSim">—</span></div>'+
+ '<div class="ro"><span class="k">mezery</span><span class="v" id="alnGaps">—</span></div>'+
+'</div>'+
+'<div class="canvas-box" style="overflow-x:auto"><pre id="alnOut" style="margin:0;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--ink)"></pre></div>';
+
+var AA='ARNDCQEGHILKMFPSTWYV';
+var B62=[
+[4,-1,-2,-2,0,-1,-1,0,-2,-1,-1,-1,-1,-2,-1,1,0,-3,-2,0],
+[-1,5,0,-2,-3,1,0,-2,0,-3,-2,2,-1,-3,-2,-1,-1,-3,-2,-3],
+[-2,0,6,1,-3,0,0,0,1,-3,-3,0,-2,-3,-2,1,0,-4,-2,-3],
+[-2,-2,1,6,-3,0,2,-1,-1,-3,-4,-1,-3,-3,-1,0,-1,-4,-3,-3],
+[0,-3,-3,-3,9,-3,-4,-3,-3,-1,-1,-3,-1,-2,-3,-1,-1,-2,-2,-1],
+[-1,1,0,0,-3,5,2,-2,0,-3,-2,1,0,-3,-1,0,-1,-2,-1,-2],
+[-1,0,0,2,-4,2,5,-2,0,-3,-3,1,-2,-3,-1,0,-1,-3,-2,-2],
+[0,-2,0,-1,-3,-2,-2,6,-2,-4,-4,-2,-3,-3,-2,0,-2,-2,-3,-3],
+[-2,0,1,-1,-3,0,0,-2,8,-3,-3,-1,-2,-1,-2,-1,-2,-2,2,-3],
+[-1,-3,-3,-3,-1,-3,-3,-4,-3,4,2,-3,1,0,-3,-2,-1,-3,-1,3],
+[-1,-2,-3,-4,-1,-2,-3,-4,-3,2,4,-2,2,0,-3,-2,-1,-2,-1,1],
+[-1,2,0,-1,-3,1,1,-2,-1,-3,-2,5,-1,-3,-1,0,-1,-3,-2,-2],
+[-1,-1,-2,-3,-1,0,-2,-3,-2,1,2,-1,5,0,-2,-1,-1,-1,-1,1],
+[-2,-3,-3,-3,-2,-3,-3,-3,-1,0,0,-3,0,6,-4,-2,-2,1,3,-1],
+[-1,-2,-2,-1,-3,-1,-1,-2,-2,-3,-3,-1,-2,-4,7,-1,-1,-4,-3,-2],
+[1,-1,1,0,-1,0,0,0,-1,-2,-2,0,-1,-2,-1,4,1,-3,-2,-2],
+[0,-1,0,-1,-1,-1,-1,-2,-2,-1,-1,-1,-1,-2,-1,1,5,-2,-2,0],
+[-3,-3,-4,-4,-2,-2,-3,-2,-2,-3,-2,-3,-1,1,-4,-3,-2,11,2,-3],
+[-2,-2,-2,-3,-2,-1,-2,-3,2,-1,-1,-2,-1,3,-3,-2,-2,2,7,-1],
+[0,-3,-3,-3,-1,-2,-2,-3,-3,3,1,-2,1,-1,-2,-2,0,-3,-1,4]];
+function sc(a,b,mat){
+  if(mat==='i')return a===b?1:-1;
+  var i=AA.indexOf(a),j=AA.indexOf(b);
+  if(i<0||j<0)return a===b?1:-1;
+  return B62[i][j];
+}
+var NEG=-1e7;
+var PRE=[
+ ['ubikvitin × homolog','MQIFVKTLTGKTITL','MQIFVRTLGKTVTL'],
+ ['sdílená doména v jiném okolí','RRRACDEFGHIKMRR','PPACDEFGHIKMPPP'],
+ ['záměny podobné × nepodobné','KRHDEWWLIVAG','RKHEDFYLIVAG']
+];
+var pr=document.getElementById('alnPresets');
+PRE.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='b';b.textContent=p[0];
+  b.addEventListener('click',function(){
+    document.getElementById('alnA').value=p[1];document.getElementById('alnB').value=p[2];run();});
+  pr.appendChild(b);
+});
+function clean(s){return (s||'').toUpperCase().replace(/[^A-Z]/g,'').split('').filter(function(c){return AA.indexOf(c)>=0;}).join('').slice(0,18);}
+
+var state=null,sel=null;
+function compute(A,B,mode,mat,go,ge){
+  var n=A.length,m=B.length,i,j;
+  var M=[],X=[],Y=[],pM=[],pX=[],pY=[];
+  for(i=0;i<=n;i++){M.push(new Array(m+1).fill(NEG));X.push(new Array(m+1).fill(NEG));Y.push(new Array(m+1).fill(NEG));
+    pM.push(new Array(m+1).fill(0));pX.push(new Array(m+1).fill(0));pY.push(new Array(m+1).fill(0));}
+  M[0][0]=0;
+  if(mode==='g'){
+    for(i=1;i<=n;i++){X[i][0]=-(go+ge*i);pX[i][0]=i===1?0:1;}
+    for(j=1;j<=m;j++){Y[0][j]=-(go+ge*j);pY[0][j]=j===1?0:1;}
+  }
+  for(i=1;i<=n;i++)for(j=1;j<=m;j++){
+    var s=sc(A[i-1],B[j-1],mat);
+    var cand=[M[i-1][j-1],X[i-1][j-1],Y[i-1][j-1]];
+    var best=Math.max(cand[0],cand[1],cand[2]);
+    M[i][j]=best+s;pM[i][j]=cand.indexOf(best);
+    if(mode==='l'&&M[i][j]<0){M[i][j]=0;pM[i][j]=-1;}
+    var xo=M[i-1][j]-(go+ge),xe=X[i-1][j]-ge;
+    X[i][j]=Math.max(xo,xe);pX[i][j]=xo>=xe?0:1;
+    var yo=M[i][j-1]-(go+ge),ye=Y[i][j-1]-ge;
+    Y[i][j]=Math.max(yo,ye);pY[i][j]=yo>=ye?0:1;
+  }
+  var bi=n,bj=m,bm=0,bs;
+  if(mode==='g'){
+    bs=Math.max(M[n][m],X[n][m],Y[n][m]);
+    bm=[M[n][m],X[n][m],Y[n][m]].indexOf(bs);
+  }else{
+    bs=0;bi=0;bj=0;
+    for(i=1;i<=n;i++)for(j=1;j<=m;j++)if(M[i][j]>bs){bs=M[i][j];bi=i;bj=j;}
+  }
+  /* zpětný chod */
+  var aA='',aB='',path={},i2=bi,j2=bj,cur=bm,guard=0;
+  while(guard++<400){
+    if(mode==='l'&&cur===0&&(i2===0||j2===0||M[i2][j2]<=0))break;
+    if(mode==='l'&&cur!==0&&(i2===0||j2===0))break;
+    if(mode==='g'&&i2===0&&j2===0)break;
+    if(cur===0){
+      if(i2===0){cur=2;continue;} if(j2===0){cur=1;continue;}
+      path[i2+','+j2]=1;
+      aA=A[i2-1]+aA;aB=B[j2-1]+aB;
+      var p=pM[i2][j2];i2--;j2--;cur=p<0?0:p;
+    }else if(cur===1){
+      if(i2===0){cur=0;continue;}
+      aA=A[i2-1]+aA;aB='-'+aB;
+      var px=pX[i2][j2];i2--;cur=px===0?0:1;
+    }else{
+      if(j2===0){cur=0;continue;}
+      aA='-'+aA;aB=B[j2-1]+aB;
+      var py=pY[i2][j2];j2--;cur=py===0?0:2;
+    }
+  }
+  return {A:A,B:B,M:M,X:X,Y:Y,pM:pM,score:bs,aA:aA,aB:aB,path:path,mode:mode,mat:mat,go:go,ge:ge,bi:bi,bj:bj};
+}
+function best3(st,i,j){return Math.max(st.M[i][j],st.X[i][j],st.Y[i][j]);}
+function renderMatrix(st){
+  var A=st.A,B=st.B,n=A.length,m=B.length;
+  var vals=[];
+  for(var i=1;i<=n;i++)for(var j=1;j<=m;j++){var v=best3(st,i,j);if(v>NEG/2)vals.push(v);}
+  var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+  var h='<table style="border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums">';
+  h+='<tr><td></td><td></td>';
+  for(var j2=0;j2<m;j2++)h+='<td style="text-align:center;color:var(--muted);padding:2px 4px">'+B[j2]+'</td>';
+  h+='</tr>';
+  for(var i2=0;i2<=n;i2++){
+    h+='<tr>';
+    h+='<td style="color:var(--muted);padding:2px 5px">'+(i2?A[i2-1]:'')+'</td>';
+    for(var j3=0;j3<=m;j3++){
+      var v=(i2===0&&j3===0)?0:(i2===0||j3===0)?(st.mode==='l'?0:(i2?st.X[i2][0]:st.Y[0][j3])):best3(st,i2,j3);
+      var t=(v<=NEG/2)?'':Math.round(v);
+      var a=(hi>lo&&i2&&j3)?Math.max(0,(v-lo)/(hi-lo)):0;
+      var on=st.path[i2+','+j3];
+      h+='<td data-i="'+i2+'" data-j="'+j3+'" style="min-width:26px;text-align:center;padding:4px 5px;border-radius:5px;cursor:pointer;'+
+         'background:color-mix(in srgb,var(--accent) '+(a*72).toFixed(0)+'%, var(--sunken));'+
+         'color:'+(a>0.62?'#fff':'var(--ink)')+';'+
+         (on?'outline:2px solid var(--helix);font-weight:600;':'')+'">'+t+'</td>';
+    }
+    h+='</tr>';
+  }
+  h+='</table>';
+  var box=document.getElementById('alnMatrix');
+  box.innerHTML=h;
+  box.querySelectorAll('td[data-i]').forEach(function(td){
+    td.addEventListener('click',function(){explain(+td.dataset.i,+td.dataset.j);});
+  });
+}
+function explain(i,j){
+  var st=state,out=document.getElementById('alnCell');
+  if(!i||!j){out.className='verdict';out.innerHTML='Okrajová buňka: inicializace. V globálním zarovnání sem patří kumulovaná penalta za mezeru, v lokálním nula — a právě ta nula je celý rozdíl mezi oběma algoritmy.';return;}
+  var s=sc(st.A[i-1],st.B[j-1],st.mat);
+  var d=[st.M[i-1][j-1],st.X[i-1][j-1],st.Y[i-1][j-1]].map(function(v){return v<=NEG/2?'−∞':Math.round(v);});
+  var nm=['diagonála','svislá mezera','vodorovná mezera'];
+  out.className='verdict';
+  out.innerHTML='<b>Buňka ('+st.A[i-1]+i+', '+st.B[j-1]+j+')</b> · skóre záměny '+st.A[i-1]+'↔'+st.B[j-1]+' = <b>'+(s>0?'+':'')+s+'</b><br>'+
+   'z předchozích stavů (M, mezera v A, mezera v B) = ['+d.join(', ')+'] se bere maximum a přičte se skóre záměny → <b>'+Math.round(st.M[i][j])+'</b>'+
+   ' &nbsp;·&nbsp; nejlepší cesta sem přichází přes <b>'+nm[st.pM[i][j]<0?0:st.pM[i][j]]+'</b>.'+
+   '<br><span style="color:var(--muted)">Mezera v téže buňce by stála '+(st.go+st.ge)+' (otevření + prodloužení), další prodloužení '+st.ge+'.</span>';
+}
+function run(){
+  var A=clean(document.getElementById('alnA').value),B=clean(document.getElementById('alnB').value);
+  if(!A.length||!B.length){document.getElementById('alnMatrix').innerHTML='<p class="hint">Zadejte obě sekvence (jednopísmenné kódy aminokyselin).</p>';return;}
+  var mode=document.getElementById('alnMode').value,mat=document.getElementById('alnMat').value;
+  var go=+document.getElementById('alnGo').value,ge=+document.getElementById('alnGe').value;
+  document.getElementById('alnGoV').textContent=go;document.getElementById('alnGeV').textContent=ge;
+  state=compute(A,B,mode,mat,go,ge);
+  renderMatrix(state);
+  var id=0,sim=0,gaps=0,mid='';
+  for(var k=0;k<state.aA.length;k++){
+    var a=state.aA[k],b=state.aB[k];
+    if(a==='-'||b==='-'){gaps++;mid+=' ';}
+    else if(a===b){id++;sim++;mid+='|';}
+    else if(sc(a,b,'b')>0){sim++;mid+=':';}
+    else mid+=' ';
+  }
+  var L=state.aA.length||1;
+  document.getElementById('alnScore').textContent=Math.round(state.score);
+  document.getElementById('alnId').innerHTML=(100*id/L).toFixed(0)+' <small>%</small>';
+  document.getElementById('alnSim').innerHTML=(100*sim/L).toFixed(0)+' <small>%</small>';
+  document.getElementById('alnGaps').textContent=gaps;
+  document.getElementById('alnOut').textContent='A  '+state.aA+'\n   '+mid+'\nB  '+state.aB;
+}
+['alnA','alnB'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+['alnMode','alnMat'].forEach(function(id){document.getElementById(id).addEventListener('change',run);});
+['alnGo','alnGe'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+window.addEventListener('stbi-theme',function(){if(state)renderMatrix(state);});
+run();
+})();
+</script>
+
+<script>
+/* ============ applet 3: pLDDT a PAE ============ */
+(function(){
+var host=document.getElementById('app-af');
+host.innerHTML=''+
+'<p class="hint">Modelový výstup predikce dvoudoménového proteinu o 280 zbytcích (ilustrativní data, ne konkrétní záznam z AlphaFold DB). Nahoře jistota po zbytcích, dole odhad chyby vzájemné polohy. Vyberte tažením úsek — v obou grafech — a applet spočítá, co se o něm smí tvrdit.</p>'+
+'<div class="btnrow" id="afBtns"></div>'+
+'<div class="canvas-box"><canvas id="afProf"></canvas></div>'+
+'<div class="legend" id="afLegP"></div>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="afPae"></canvas></div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div class="readouts" style="grid-template-columns:1fr 1fr">'+
+   '<div class="ro"><span class="k">vybraný úsek</span><span class="v" id="afSel">—</span></div>'+
+   '<div class="ro"><span class="k">průměrné pLDDT</span><span class="v" id="afP">—</span></div>'+
+   '<div class="ro"><span class="k">PAE uvnitř úseku</span><span class="v" id="afIn">—</span></div>'+
+   '<div class="ro"><span class="k">PAE vůči zbytku</span><span class="v" id="afOut">—</span></div>'+
+  '</div>'+
+  '<div class="verdict" id="afVerdict"></div>'+
+  '<div id="afRamp"></div>'+
+ '</div>'+
+'</div>';
+
+var N=280;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var rnd=mulberry(20260919);
+var SEG=[[1,12,'tail'],[13,118,'A'],[119,150,'link'],[151,266,'B'],[267,280,'tail']];
+function segOf(i){for(var k=0;k<SEG.length;k++)if(i>=SEG[k][0]&&i<=SEG[k][1])return SEG[k][2];return 'tail';}
+var plddt=new Float32Array(N+1),w=0;
+for(var i=1;i<=N;i++){
+  var s=segOf(i),base=s==='A'?92:s==='B'?90:s==='link'?36:40;
+  if(s==='A'&&((i>52&&i<60)||(i>96&&i<103)))base=76;
+  if(s==='B'&&(i>196&&i<205))base=73;
+  w=0.75*w+0.25*(rnd()*2-1);
+  plddt[i]=Math.max(20,Math.min(98,base+w*9+(rnd()-0.5)*2.5));
+}
+var pae=new Float32Array((N+1)*(N+1));
+function P(i,j){return pae[i*(N+1)+j];}
+for(i=1;i<=N;i++)for(var j=i;j<=N;j++){
+  var a=segOf(i),b=segOf(j),d=Math.abs(i-j),v;
+  if(i===j)v=0.4;
+  else if(a===b&&(a==='A'||a==='B'))v=1.6+3.4*Math.min(1,d/70)+rnd()*1.3;
+  else if((a==='A'&&b==='B')||(a==='B'&&b==='A'))v=19+7*rnd();
+  else v=11+11*rnd()+7*Math.min(1,d/110);
+  v=Math.min(31.5,v);
+  pae[i*(N+1)+j]=v;pae[j*(N+1)+i]=v;
+}
+var sel={a:13,b:118};
+var PRESETS=[['doména A',13,118],['linker',119,150],['doména B',151,266],['obě domény',13,266],['N-konec',1,12]];
+var bw=document.getElementById('afBtns');
+PRESETS.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='b';b.textContent=p[0];
+  b.addEventListener('click',function(){sel={a:p[1],b:p[2]};draw();});
+  bw.appendChild(b);
+});
+document.getElementById('afLegP').innerHTML=
+ '<span><i style="background:var(--good)"></i>pLDDT > 90 — velmi vysoká</span>'+
+ '<span><i style="background:color-mix(in srgb,var(--good) 55%,var(--warn))"></i>70–90 — vysoká</span>'+
+ '<span><i style="background:var(--warn)"></i>50–70 — nízká</span>'+
+ '<span><i style="background:var(--bad)"></i>< 50 — velmi nízká, typicky neuspořádané</span>';
+
+function hex(h){h=h.trim();if(h[0]==='#')h=h.slice(1);
+  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(c1,c2,t){return [c1[0]+(c2[0]-c1[0])*t,c1[1]+(c2[1]-c1[1])*t,c1[2]+(c2[2]-c1[2])*t];}
+function rgbs(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';}
+function rgba(c,a){return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+a+')';}
+function plColor(v){
+  if(v>=90)return cssv('--good');
+  if(v>=70)return rgbs(mix(hex(cssv('--good')),hex(cssv('--warn')),0.45));
+  if(v>=50)return cssv('--warn');
+  return cssv('--bad');
+}
+function fit(cv,h){
+  var wpx=Math.max(220,cv.parentNode.clientWidth-16);
+  var d=window.devicePixelRatio||1;
+  cv.style.width=wpx+'px';cv.style.height=h+'px';
+  cv.width=Math.round(wpx*d);cv.height=Math.round(h*d);
+  cv.getContext('2d').setTransform(d,0,0,d,0,0);
+  return {w:wpx,h:h};
+}
+var prof=document.getElementById('afProf'),paeC=document.getElementById('afPae');
+function drawProfile(){
+  var s=fit(prof,170),c=prof.getContext('2d'),W=s.w,H=s.h,pad=34,padR=8,padT=10,padB=24;
+  c.clearRect(0,0,W,H);c.fillStyle=cssv('--sunken');c.fillRect(0,0,W,H);
+  var X=function(i){return pad+(i-1)/(N-1)*(W-pad-padR);};
+  var Y=function(v){return H-padB-(v/100)*(H-padT-padB);};
+  c.fillStyle=rgba(hex(cssv('--accent')),0.14);
+  c.fillRect(X(sel.a),padT,Math.max(2,X(sel.b)-X(sel.a)),H-padT-padB);
+  c.strokeStyle=cssv('--line');c.lineWidth=1;
+  c.fillStyle=cssv('--muted');c.font='10px "IBM Plex Mono",monospace';c.textAlign='right';
+  [0,50,70,90,100].forEach(function(v){
+    c.globalAlpha=(v===50||v===70||v===90)?.8:.45;
+    c.beginPath();c.moveTo(pad,Y(v));c.lineTo(W-padR,Y(v));c.stroke();
+    c.globalAlpha=1;c.fillText(v,pad-5,Y(v)+3);
+  });
+  for(var i=1;i<N;i++){
+    c.beginPath();c.moveTo(X(i),Y(plddt[i]));c.lineTo(X(i+1),Y(plddt[i+1]));
+    c.lineWidth=2;c.strokeStyle=plColor((plddt[i]+plddt[i+1])/2);c.stroke();
+  }
+  c.textAlign='center';c.fillStyle=cssv('--muted');
+  [1,70,140,210,280].forEach(function(i){c.fillText(i,X(i),H-8);});
+  c.textAlign='left';c.fillStyle=cssv('--ink-2');c.font='11px "IBM Plex Mono",monospace';
+  c.fillText('pLDDT',pad+4,padT+11);
+  c.textAlign='right';c.fillText('zbytek →',W-padR,padT+11);
+}
+var off=document.createElement('canvas');off.width=N;off.height=N;
+function paintPae(){
+  var c=off.getContext('2d'),img=c.createImageData(N,N);
+  var lo=hex(cssv('--sunken')),hi=hex(cssv('--accent-ink'));
+  for(var i=1;i<=N;i++)for(var j=1;j<=N;j++){
+    var t=1-Math.min(1,P(i,j)/31.5),col=mix(lo,hi,Math.pow(t,0.85));
+    var o=((i-1)*N+(j-1))*4;
+    img.data[o]=col[0];img.data[o+1]=col[1];img.data[o+2]=col[2];img.data[o+3]=255;
+  }
+  c.putImageData(img,0,0);
+}
+function drawPae(){
+  var wpx=Math.max(220,Math.min(paeC.parentNode.clientWidth-16,420));
+  var d=window.devicePixelRatio||1,pad=30,padR=8,padB=24;
+  var H=wpx;
+  paeC.style.width=wpx+'px';paeC.style.height=H+'px';
+  paeC.width=Math.round(wpx*d);paeC.height=Math.round(H*d);
+  var c=paeC.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  c.clearRect(0,0,wpx,H);c.fillStyle=cssv('--sunken');c.fillRect(0,0,wpx,H);
+  var S=Math.min(wpx-pad-padR,H-padB-8);
+  paintPae();
+  c.imageSmoothingEnabled=false;
+  c.drawImage(off,pad,8,S,S);
+  /* výběr */
+  var X=function(i){return pad+(i-1)/N*S;};
+  var Yc=function(i){return 8+(i-1)/N*S;};
+  var w1=Math.max(2,X(sel.b)-X(sel.a)),h1=Math.max(2,Yc(sel.b)-Yc(sel.a));
+  c.strokeStyle=cssv('--helix');c.lineWidth=2;
+  c.strokeRect(X(sel.a),Yc(sel.a),w1,h1);
+  c.strokeStyle=rgba(hex(cssv('--helix')),0.45);c.lineWidth=1;
+  c.strokeRect(X(sel.a),8,w1,S);
+  c.strokeRect(pad,Yc(sel.a),S,h1);
+  c.fillStyle=cssv('--muted');c.font='10px "IBM Plex Mono",monospace';
+  c.textAlign='center';
+  [1,70,140,210,280].forEach(function(i){c.fillText(i,X(i),8+S+14);});
+  c.textAlign='right';
+  [70,140,210,280].forEach(function(i){c.fillText(i,pad-4,Yc(i)+3);});
+  paeC._S=S;paeC._pad=pad;
+}
+function ramp(){
+  var host=document.getElementById('afRamp');
+  host.innerHTML='<div style="display:flex;flex-direction:column;gap:4px">'+
+   '<span class="eyebrow">odhad chyby polohy (PAE)</span>'+
+   '<div style="height:10px;border-radius:5px;border:1px solid var(--line);background:linear-gradient(90deg,'+cssv('--accent-ink')+','+cssv('--sunken')+')"></div>'+
+   '<div class="readout" style="display:flex;justify-content:space-between"><span>0 Å — poloha určená</span><span>31 Å — neurčená</span></div>'+
+   '<p class="hint" style="font-size:12px">Stejná konvence jako v AlphaFold DB: sytě zbarvené bloky = vzájemná poloha určená, bledá pole mezi nimi = model neví. Dva čtverce na diagonále jsou domény, bledý kříž mezi nimi je linker.</p></div>';
+}
+function stats(){
+  var a=Math.min(sel.a,sel.b),b=Math.max(sel.a,sel.b),i,j,n=0,sp=0,si=0,ci=0,so=0,co=0;
+  for(i=a;i<=b;i++){sp+=plddt[i];n++;}
+  for(i=a;i<=b;i++)for(j=a;j<=b;j++){si+=P(i,j);ci++;}
+  for(i=a;i<=b;i++)for(j=1;j<=N;j++){if(j>=a&&j<=b)continue;so+=P(i,j);co++;}
+  return {a:a,b:b,p:sp/n,inn:si/ci,out:co?so/co:0};
+}
+function verdict(){
+  var s=stats(),v=document.getElementById('afVerdict');
+  document.getElementById('afSel').textContent=s.a+'–'+s.b;
+  document.getElementById('afP').innerHTML=fx(s.p,0);
+  document.getElementById('afIn').innerHTML=fx(s.inn,1)+' <small>Å</small>';
+  document.getElementById('afOut').innerHTML=fx(s.out,1)+' <small>Å</small>';
+  var t,cls;
+  if(s.p<55){t='<b>Nízká jistota.</b> Průměrné pLDDT '+fx(s.p,0)+' napříč souvislým úsekem je v praxi predikce neuspořádanosti, ne selhání metody. Konformaci, kterou v modelu vidíte, neberte jako strukturu — ten úsek pravděpodobně strukturu bez partnera nemá.';cls='verdict no';}
+  else if(s.inn<8&&s.out>15){t='<b>Spolehlivá část, nespolehlivé umístění.</b> Uvnitř úseku je PAE '+fx(s.inn,1)+' Å — vnitřní uspořádání je určené. Vůči zbytku modelu je ale '+fx(s.out,1)+' Å, takže o vzájemné orientaci tenhle model nic neříká. Tvrzení typu „doména sedí u druhé domény takto“ by bylo nad rámec dat.';cls='verdict mid';}
+  else if(s.inn<8){t='<b>Určená struktura i poloha.</b> pLDDT '+fx(s.p,0)+' a PAE uvnitř '+fx(s.inn,1)+' Å: tuhle část modelu lze použít i pro vzájemné vztahy zbytků — třeba pro hledání vazebného místa nebo pro molekulární náhradu.';cls='verdict ok';}
+  else{t='<b>Vnitřně neurčitý výběr.</b> PAE uvnitř úseku je '+fx(s.inn,1)+' Å, což znamená, že vybrané části modelu nejsou navzájem ukotvené — vybrali jste dohromady kusy, které model umísťuje nezávisle. Zkuste vybrat jen jednu doménu a porovnejte.';cls='verdict mid';}
+  v.className=cls;v.innerHTML=t;
+}
+function draw(){if(!prof.parentNode.clientWidth)return;drawProfile();drawPae();ramp();verdict();}
+function pick(cv,e,axis){
+  var r=cv.getBoundingClientRect();
+  if(axis==='p'){
+    var pad=34,padR=8;
+    return Math.max(1,Math.min(N,Math.round(1+(e.clientX-r.left-pad)/(r.width-pad-padR)*(N-1))));
+  }
+  var S=cv._S,p=cv._pad;
+  return Math.max(1,Math.min(N,Math.round(1+(e.clientX-r.left-p)/S*N)));
+}
+function wire(cv,axis){
+  var down=false,start=0;
+  cv.addEventListener('pointerdown',function(e){down=true;cv.setPointerCapture(e.pointerId);start=pick(cv,e,axis);sel={a:start,b:start};draw();});
+  cv.addEventListener('pointermove',function(e){if(!down)return;var p=pick(cv,e,axis);sel={a:Math.min(start,p),b:Math.max(start,p)};draw();});
+  cv.addEventListener('pointerup',function(){down=false;if(Math.abs(sel.b-sel.a)<4){sel.a=Math.max(1,sel.a-8);sel.b=Math.min(N,sel.b+8);draw();}});
+  cv.addEventListener('pointercancel',function(){down=false;});
+}
+wire(prof,'p');wire(paeC,'m');
+window.addEventListener('resize',draw);
+window.addEventListener('stbi-shown',draw);
+window.addEventListener('stbi-theme',draw);
+draw();
+})();
+</script>
+
+<script>
+/* ============ applet 4: skórovací funkce a hledání pózy ============ */
+(function(){
+var host=document.getElementById('app-dock');
+host.innerHTML=''+
+'<p class="hint">Dvourozměrný model vazebného místa. Ligand je tuhý, kapsa také — táhněte ligandem a otáčejte jím, skóre se přepočítává po každém pohybu. Váhy jednotlivých členů si nastavte sami; smysl aktivity je vidět, že „nejlepší póza“ je funkcí těch vah, ne vlastnost molekuly.</p>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="dockC"></canvas></div>'+
+ '<div style="display:flex;flex-direction:column;gap:10px">'+
+  '<div class="ctl"><label for="dockRot">otočení ligandu <span class="readout" id="dockRotV">0°</span></label><input type="range" id="dockRot" min="0" max="355" step="5" value="0"></div>'+
+  '<div class="readouts" style="grid-template-columns:1fr 1fr">'+
+   '<div class="ro"><span class="k">celkové skóre</span><span class="v" id="dockTot">—</span></div>'+
+   '<div class="ro"><span class="k">nejlepší nalezené</span><span class="v" id="dockBest">—</span></div>'+
+  '</div>'+
+  '<div id="dockTerms"></div>'+
+  '<div class="btnrow">'+
+   '<button class="b primary" type="button" id="dockSearch">Prohledat (200 startů)</button>'+
+   '<button class="b" type="button" id="dockGo">Skočit na nejlepší pózu</button>'+
+   '<button class="b" type="button" id="dockReset">Vrátit na začátek</button>'+
+  '</div>'+
+ '</div>'+
+'</div>'+
+'<div class="legend" id="dockLeg"></div>'+
+'<div class="canvas-box"><canvas id="funnelC"></canvas></div>'+
+'<div class="verdict" id="dockVerdict">Kliknutím na „Prohledat“ se spustí 200 nezávislých startů s lokální optimalizací. Graf pak ukazuje skóre proti odchylce od nejlepší nalezené pózy — tvar, kterému se v dokování říká nálevka.</div>';
+
+/* typy: h hydrofobní, d donor, a akceptor, p kation, n anion */
+var TC={h:'--sheet',d:'--coil',a:'--helix',p:'--lefty',n:'--accent'};
+var TN={h:'hydrofobní',d:'donor H-vazby',a:'akceptor H-vazby',p:'kladný náboj',n:'záporný náboj'};
+document.getElementById('dockLeg').innerHTML=Object.keys(TC).map(function(k){
+ return '<span><i style="background:var('+TC[k]+')"></i>'+TN[k]+'</span>';}).join('');
+
+var REC=[];
+(function(){
+  /* kapsa jako oblouk: hydrofobní dno, polární okraj, jeden nabitý zbytek */
+  var arc=[[10,20,'h'],[12.4,16.6,'h'],[15.6,14.4,'h'],[19.2,13.6,'h'],[22.8,14.2,'h'],[26,16.2,'h'],[28.4,19.4,'h'],
+           [8.8,23.4,'d'],[29.6,23,'a'],[17.4,11.2,'n'],[24.6,11.6,'a'],[13.2,12.2,'d'],[21,10.6,'h'],
+           [6.6,26.6,'h'],[31.6,26.2,'h'],[4.8,30,'h'],[33.4,29.6,'h']];
+  arc.forEach(function(p){REC.push({x:p[0],y:p[1],t:p[2]});});
+})();
+var Q={h:0,d:0.2,a:-0.2,p:1,n:-1};
+/* ligand: tuhé jádro */
+var LIG=[[0,0,'h'],[2.6,1.4,'h'],[5.0,0.2,'p'],[1.2,-2.4,'a'],[-2.4,-1.2,'h']];
+var pose={x:19,y:19,r:0},best=null,startPose={x:19,y:33,r:0};
+var BOX={x0:8,x1:30,y0:12,y1:27};
+var TORS=0.6;
+var W={v:1,h:1,e:1,s:1};
+
+function ligAtoms(p){
+  var c=Math.cos(p.r*Math.PI/180),s=Math.sin(p.r*Math.PI/180);
+  return LIG.map(function(a){return {x:p.x+a[0]*c-a[1]*s,y:p.y+a[0]*s+a[1]*c,t:a[2]};});
+}
+function terms(p){
+  var A=ligAtoms(p),vd=0,hb=0,el=0,ds=0;
+  for(var i=0;i<A.length;i++){
+    var a=A[i],bur=0,partner=false;
+    for(var j=0;j<REC.length;j++){
+      var r=REC[j],d=Math.hypot(a.x-r.x,a.y-r.y);
+      if(d<0.6)d=0.6;
+      var eps=(a.t==='h'&&r.t==='h')?0.8:0.2;
+      var k=4.2/d,e=eps*(Math.pow(k,8)-2*Math.pow(k,4));
+      vd+=Math.min(60,e);
+      var pair=(a.t==='d'&&(r.t==='a'||r.t==='n'))||(a.t==='a'&&(r.t==='d'||r.t==='p'))||
+               (a.t==='p'&&(r.t==='a'||r.t==='n'))||(a.t==='n'&&(r.t==='d'||r.t==='p'));
+      if(pair){hb+=-3.5*Math.exp(-Math.pow(d-2.95,2)/(2*0.5*0.5));if(d<4.2)partner=true;}
+      el+=55*Q[a.t]*Q[r.t]/(d*d+4);
+      if(d<5.5)bur++;
+    }
+    if(a.t!=='h'&&!partner)ds+=0.22*bur;
+  }
+  return {vd:vd,hb:hb,el:el,ds:ds,tot:W.v*vd+W.h*hb+W.e*el+W.s*ds+TORS};
+}
+function rmsd(p,q){
+  var A=ligAtoms(p),B=ligAtoms(q),s=0;
+  for(var i=0;i<A.length;i++)s+=Math.pow(A[i].x-B[i].x,2)+Math.pow(A[i].y-B[i].y,2);
+  return Math.sqrt(s/A.length);
+}
+/* --- kreslení --- */
+var cv=document.getElementById('dockC'),fc=document.getElementById('funnelC');
+var WORLD={x0:0,x1:40,y0:6,y1:38};
+function fit(c,ratio,maxw){
+  var w=Math.max(220,Math.min(c.parentNode.clientWidth-16,maxw||520));
+  var h=Math.round(w*ratio),d=window.devicePixelRatio||1;
+  c.style.width=w+'px';c.style.height=h+'px';
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  c.getContext('2d').setTransform(d,0,0,d,0,0);
+  return {w:w,h:h};
+}
+function drawScene(){
+  var s=fit(cv,0.8),c=cv.getContext('2d'),W2=s.w,H2=s.h;
+  var k=Math.min(W2/(WORLD.x1-WORLD.x0),H2/(WORLD.y1-WORLD.y0));
+  var X=function(x){return (x-WORLD.x0)*k;},Y=function(y){return H2-(y-WORLD.y0)*k;};
+  c.clearRect(0,0,W2,H2);c.fillStyle=cssv('--sunken');c.fillRect(0,0,W2,H2);
+  REC.forEach(function(r){
+    c.beginPath();c.arc(X(r.x),Y(r.y),k*1.5,0,Math.PI*2);
+    c.fillStyle=cssv(TC[r.t]);c.globalAlpha=.85;c.fill();c.globalAlpha=1;
+  });
+  c.setLineDash([5,4]);c.lineWidth=1.5;c.strokeStyle=rgba(hex(cssv('--muted')),0.65);
+  c.strokeRect(X(BOX.x0),Y(BOX.y1),(BOX.x1-BOX.x0)*k,(BOX.y1-BOX.y0)*k);
+  c.setLineDash([]);
+  c.fillStyle=cssv('--muted');c.font='11px "IBM Plex Mono",monospace';
+  c.fillText('kapsa (tuhá)',8,H2-10);
+  c.fillText('prohledávaný box',X(BOX.x0)+4,Y(BOX.y1)-6);
+  var A=ligAtoms(pose);
+  c.strokeStyle=cssv('--ink');c.globalAlpha=.55;c.lineWidth=3;
+  c.beginPath();c.moveTo(X(A[0].x),Y(A[0].y));
+  [1,2].forEach(function(i){c.lineTo(X(A[i].x),Y(A[i].y));});
+  c.moveTo(X(A[0].x),Y(A[0].y));c.lineTo(X(A[3].x),Y(A[3].y));
+  c.moveTo(X(A[0].x),Y(A[0].y));c.lineTo(X(A[4].x),Y(A[4].y));
+  c.stroke();c.globalAlpha=1;
+  A.forEach(function(a){
+    c.beginPath();c.arc(X(a.x),Y(a.y),k*1.25,0,Math.PI*2);
+    c.fillStyle=cssv(TC[a.t]);c.fill();
+    c.lineWidth=2;c.strokeStyle=cssv('--surface');c.stroke();
+  });
+  /* naznačené vodíkové vazby */
+  A.forEach(function(a){
+    REC.forEach(function(r){
+      var d=Math.hypot(a.x-r.x,a.y-r.y);
+      var pair=(a.t==='d'&&(r.t==='a'||r.t==='n'))||(a.t==='a'&&(r.t==='d'||r.t==='p'))||
+               (a.t==='p'&&(r.t==='a'||r.t==='n'))||(a.t==='n'&&(r.t==='d'||r.t==='p'));
+      if(pair&&d<4.2){
+        c.setLineDash([3,3]);c.lineWidth=1.5;c.strokeStyle=cssv('--good');
+        c.beginPath();c.moveTo(X(a.x),Y(a.y));c.lineTo(X(r.x),Y(r.y));c.stroke();c.setLineDash([]);
+      }
+    });
+  });
+  cv._k=k;cv._X=X;cv._Y=Y;cv._H=H2;
+}
+var ROWS=[['van der Waals','v'],['vodíkové vazby a soli','h'],['elektrostatika','e'],['desolvatace','s'],['ztráta konformační volnosti',null]];
+(function buildTerms(){
+  var h='<div style="display:flex;flex-direction:column;gap:7px">';
+  ROWS.forEach(function(r,i){
+    h+='<div style="display:flex;flex-direction:column;gap:3px">'+
+      '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)"><span>'+r[0]+'</span>'+
+      '<span class="readout" id="tv_'+i+'">—</span></div>'+
+      '<div style="position:relative;height:9px;background:var(--surface-2);border-radius:4px">'+
+       '<div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)"></div>'+
+       '<div id="tb_'+i+'" style="position:absolute;top:0;bottom:0;border-radius:3px;left:50%;width:0"></div></div>';
+    if(r[1])h+='<input type="range" id="w_'+r[1]+'" min="0" max="2" step="0.1" value="'+W[r[1]]+'" style="width:100%;accent-color:var(--accent)" aria-label="váha členu '+r[0]+'">';
+    h+='</div>';
+  });
+  h+='<p class="hint" style="font-size:12px">Posuvník pod každým členem je jeho váha (0–2). Záporné hodnoty = příznivý příspěvek k vazbě.</p></div>';
+  document.getElementById('dockTerms').innerHTML=h;
+  ['v','h','e','s'].forEach(function(k){
+    var inp=document.getElementById('w_'+k);
+    inp.addEventListener('input',function(){W[k]=+inp.value;best=null;results=null;funnel(null);drawTerms();});
+  });
+})();
+function drawTerms(){
+  var t=terms(pose);
+  document.getElementById('dockTot').textContent=fx(t.tot,1);
+  document.getElementById('dockBest').textContent=best?fx(best.s,1):'—';
+  var vals=[t.vd,t.hb,t.el,t.ds,TORS];
+  var mx=Math.max(3,Math.max.apply(null,vals.map(Math.abs)));
+  vals.forEach(function(v,i){
+    document.getElementById('tv_'+i).textContent=(v>0?'+':'')+fx(v,2);
+    var bar=document.getElementById('tb_'+i),w=Math.min(50,Math.abs(v)/mx*50);
+    bar.style.background=v<0?'var(--good)':'var(--bad)';
+    if(v<0){bar.style.left='auto';bar.style.right='50%';}else{bar.style.right='auto';bar.style.left='50%';}
+    bar.style.width=w+'%';
+  });
+}
+var results=null;
+function search(){
+  var out=[],i,bestLocal=null;
+  for(i=0;i<200;i++){
+    var p={x:BOX.x0+Math.random()*(BOX.x1-BOX.x0),y:BOX.y0+Math.random()*(BOX.y1-BOX.y0),r:Math.random()*360};
+    var s=terms(p).tot,step=2.6;
+    for(var it=0;it<400;it++){
+      var q={x:p.x+(Math.random()*2-1)*step,y:p.y+(Math.random()*2-1)*step,r:p.r+(Math.random()*2-1)*step*18};
+      var sq=terms(q).tot;
+      if(sq<s){p=q;s=sq;}
+      step*=0.991;
+    }
+    out.push({p:p,s:s});
+    if(!bestLocal||s<bestLocal.s)bestLocal={p:p,s:s};
+  }
+  best=bestLocal;results=out;
+  out.forEach(function(o){o.rm=rmsd(o.p,best.p);});
+  funnel(out);drawTerms();
+  var near=out.filter(function(o){return o.rm<2;}).length;
+  var v=document.getElementById('dockVerdict');
+  v.className='verdict '+(near>25?'ok':'mid');
+  v.innerHTML='<b>'+near+' z 200 startů</b> skončilo do 2 Å od nejlepší nalezené pózy (skóre '+fx(best.s,1)+'). '+
+   (near>25?'Nálevka je výrazná — hledání je v tomhle případě spolehlivé a minimum se dá považovat za nalezené.'
+           :'Nálevka je mělká: hodně startů skončilo jinde a s podobným skóre. Přesně v takové situaci není pořadí póz podle skóre věrohodné.')+
+   ' Zkuste změnit váhy členů a hledání spustit znovu: u některých kombinací se minimum přesune jinam, aniž by se na molekulách cokoli změnilo.';
+}
+function funnel(data){
+  var s=fit(fc,0.42,1040),c=fc.getContext('2d'),W2=s.w,H2=s.h,pad=42,padB=30,padT=28,padR=10;
+  c.clearRect(0,0,W2,H2);c.fillStyle=cssv('--sunken');c.fillRect(0,0,W2,H2);
+  c.fillStyle=cssv('--muted');c.font='10px "IBM Plex Mono",monospace';
+  if(!data||!data.length){
+    c.textAlign='center';c.fillText('graf skóre × odchylka se vykreslí po prohledání',W2/2,H2/2);return;
+  }
+  var maxR=Math.max(2,Math.max.apply(null,data.map(function(o){return o.rm;})));
+  var ss=data.map(function(o){return o.s;}).sort(function(a,b){return a-b;});
+  var lo=ss[0],hi=ss[Math.floor(ss.length*0.92)];
+  if(hi-lo<4)hi=lo+4;
+  var X=function(r){return pad+r/maxR*(W2-pad-padR);};
+  var Y=function(v){return H2-padB-(v-lo)/(hi-lo)*(H2-padT-padB);};
+  c.strokeStyle=cssv('--line');c.lineWidth=1;c.textAlign='right';
+  for(var t=0;t<=4;t++){
+    var v=lo+(hi-lo)*t/4;
+    c.beginPath();c.moveTo(pad,Y(v));c.lineTo(W2-padR,Y(v));c.stroke();
+    c.fillText(fx(v,0),pad-5,Y(v)+3);
+  }
+  c.textAlign='center';
+  for(var q=0;q<=4;q++){var r=maxR*q/4;c.fillText(fx(r,1),X(r),H2-10);}
+  data.forEach(function(o){
+    var yy=Y(o.s),clip=yy<padT;
+    c.beginPath();c.arc(X(o.rm),clip?padT:yy,3.4,0,Math.PI*2);
+    c.fillStyle=cssv('--accent');c.globalAlpha=clip?.2:.45;c.fill();c.globalAlpha=1;
+  });
+  c.beginPath();c.arc(X(0),Y(best.s),6,0,Math.PI*2);
+  c.fillStyle=cssv('--helix');c.fill();
+  c.lineWidth=2;c.strokeStyle=cssv('--sunken');c.stroke();
+  c.fillStyle=cssv('--ink-2');c.font='11px "IBM Plex Mono",monospace';
+  c.textAlign='left';c.fillText('skóre (dole lepší)',pad+4,padT+10);
+  c.textAlign='right';c.fillText('odchylka od nejlepší pózy (Å) →',W2-padR,padT+10);
+}
+/* --- ovládání --- */
+var drag=false,off={x:0,y:0};
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect(),k=cv._k;
+  var wx=(e.clientX-r.left)/k+WORLD.x0, wy=(cv._H-(e.clientY-r.top))/k+WORLD.y0;
+  drag=true;cv.setPointerCapture(e.pointerId);off={x:pose.x-wx,y:pose.y-wy};
+});
+cv.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var r=cv.getBoundingClientRect(),k=cv._k;
+  var wx=(e.clientX-r.left)/k+WORLD.x0, wy=(cv._H-(e.clientY-r.top))/k+WORLD.y0;
+  pose.x=Math.max(2,Math.min(38,wx+off.x));pose.y=Math.max(8,Math.min(36,wy+off.y));
+  drawScene();drawTerms();
+});
+cv.addEventListener('pointerup',function(){drag=false;});
+cv.addEventListener('pointercancel',function(){drag=false;});
+document.getElementById('dockRot').addEventListener('input',function(e){
+  pose.r=+e.target.value;document.getElementById('dockRotV').textContent=pose.r+'°';drawScene();drawTerms();});
+document.getElementById('dockSearch').addEventListener('click',search);
+document.getElementById('dockGo').addEventListener('click',function(){
+  if(!best)return;pose={x:best.p.x,y:best.p.y,r:((best.p.r%360)+360)%360};
+  document.getElementById('dockRot').value=Math.round(pose.r/5)*5;
+  document.getElementById('dockRotV').textContent=Math.round(pose.r)+'°';
+  drawScene();drawTerms();});
+document.getElementById('dockReset').addEventListener('click',function(){
+  pose={x:startPose.x,y:startPose.y,r:0};document.getElementById('dockRot').value=0;
+  document.getElementById('dockRotV').textContent='0°';drawScene();drawTerms();});
+function redraw(){if(!cv.parentNode.clientWidth)return;drawScene();drawTerms();funnel(results);}
+window.addEventListener('resize',redraw);
+window.addEventListener('stbi-shown',redraw);
+window.addEventListener('stbi-theme',redraw);
+pose={x:startPose.x,y:startPose.y,r:0};
+redraw();
+})();
+</script>
+
+<script>
+/* ============ applet 5: karty tvrzení ============ */
+(function(){
+var host=document.getElementById('app-claims');
+var BINS=[['A','plyne přímo ze souřadnic'],['B','podložená hypotéza'],['C','vyžaduje další data']];
+var CARDS=[
+ {t:'Vzdálenost mezi Cα zbytků 45 a 78 je 8,3 Å.',k:0,w:'Čistě geometrické čtení modelu. Jediná výhrada je přesnost souřadnic při daném rozlišení — u 1,5 Å je desetina Å v pořádku, u 3,5 Å už ne.'},
+ {t:'Model obsahuje 342 zbytků, dva ionty hořčíku a 187 molekul vody.',k:0,w:'To je obsah souboru. Pozor: je to tvrzení o modelu, ne o proteinu v buňce.'},
+ {t:'Kapsu lemují výhradně nepolární postranní řetězce, je tedy hydrofobní.',k:0,w:'Složení kapsy je z modelu přímo čitelné; slovo „hydrofobní“ je tu popis, ne mechanismus.'},
+ {t:'Met210 je modelován ve dvou konformacích s obsazeností 0,6 a 0,4.',k:0,w:'Také popis modelu a dat — v krystalu je ten zbytek v obou polohách, protože jinak by hustotu nešlo vysvětlit.'},
+ {t:'Smyčka 210–220 je v proteinu flexibilní.',k:1,w:'Vysoké B-faktory nebo chybějící hustota jsou silná indicie, ale neodliší pohyb od statické neuspořádanosti v krystalu. Potvrdí to NMR relaxace, HDX nebo simulace.'},
+ {t:'Lys120 tvoří s Asp45 solný můstek.',k:1,w:'Vzdálenost odpovídá, ale vodíky nevidíte a o protonaci rozhoduje okolí. Geometrie je podklad, tvrzení je interpretace.'},
+ {t:'Záměna Gly88 za valin protein destabilizuje, protože je v hustě balené oblasti jádra.',k:1,w:'Ze struktury vidíte, že tam místo není — to je dobrý důvod k hypotéze. Číslo ΔΔG ale struktura nedává; na to je potřeba experiment nebo výpočet.'},
+ {t:'Protein je v roztoku dimer, protože v asymetrické jednotce jsou dva řetězce.',k:2,w:'Počet řetězců v asymetrické jednotce je krystalografický fakt bez biologického významu. Oligomerní stav rozhodne SEC-MALS, SAXS, nativní MS — analýza rozhraní dá jen pravděpodobnost.'},
+ {t:'His57 je při katalýze protonovaný.',k:2,w:'V běžné rentgenové struktuře vodíky nevidíte, natož ve stavu během reakce. Odpoví neutronová difrakce, NMR, měření p<i>K</i><sub>a</sub> nebo výpočet.'},
+ {t:'Tato molekula vody zprostředkovává vazbu ligandu i za fyziologické teploty.',k:2,w:'Struktura při 100 K říká, že v tom místě je uspořádaná hustota. Chování za fyziologických podmínek ověří krystalografie za pokojové teploty, simulace nebo termodynamika vazby.'},
+ {t:'Reakce probíhá nukleofilním atakem Ser195 na karbonylový uhlík substrátu.',k:2,w:'Mechanismus je posloupnost stavů v čase; struktura je jeden statický snímek, obvykle bez substrátu. Potřebujete kinetiku, mutanty, struktury meziproduktů.'},
+ {t:'Dvě domény spolu v modelu svírají úhel 40°.',k:0,w:'Jde o změření modelu — pozor ale na to, že u predikce je to jen tolik, kolik dovolí PAE, a u krystalu to může být poloha vynucená balením.'}
+];
+host.innerHTML='<p class="hint">Karty se promítají po jedné. Studenti hlasují kartičkami A/B/C, teprve pak klikněte na odpověď — rozbor se odkryje i u chybných voleb. Tisknutelná verze: karty jsou i v textu níže.</p>'+
+ '<div class="readouts" style="grid-template-columns:repeat(3,1fr)">'+
+  '<div class="ro"><span class="k">karta</span><span class="v" id="clN">1 / '+CARDS.length+'</span></div>'+
+  '<div class="ro"><span class="k">správně</span><span class="v" id="clOk">0</span></div>'+
+  '<div class="ro"><span class="k">pokusů</span><span class="v" id="clTry">0</span></div>'+
+ '</div>'+
+ '<div class="box" style="min-height:120px;justify-content:center"><p id="clText" style="font-size:18px;color:var(--ink);font-family:var(--display);font-weight:600;line-height:1.35"></p></div>'+
+ '<div class="btnrow" id="clBins"></div>'+
+ '<div class="verdict" id="clFb" hidden></div>'+
+ '<div class="btnrow"><button class="b" type="button" id="clPrev">← předchozí</button><button class="b primary" type="button" id="clNext">další karta →</button></div>';
+var idx=0,ok=0,tries=0,answered={};
+var bw=document.getElementById('clBins');
+BINS.forEach(function(b,i){
+  var btn=document.createElement('button');btn.type='button';btn.className='b';
+  btn.innerHTML='<b>'+b[0]+'</b> · '+b[1];
+  btn.addEventListener('click',function(){answer(i);});
+  bw.appendChild(btn);
+});
+function show(){
+  var c=CARDS[idx];
+  document.getElementById('clText').textContent=c.t;
+  document.getElementById('clN').textContent=(idx+1)+' / '+CARDS.length;
+  var fb=document.getElementById('clFb');
+  if(answered[idx]!=null)reveal(answered[idx]);else{fb.hidden=true;
+    bw.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+}
+function reveal(choice){
+  var c=CARDS[idx],fb=document.getElementById('clFb');
+  fb.hidden=false;
+  fb.className='verdict '+(choice===c.k?'ok':'no');
+  fb.innerHTML='<b>Správně '+BINS[c.k][0]+' — '+BINS[c.k][1]+'.</b> '+c.w;
+  bw.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===c.k?'true':'false');});
+}
+function answer(i){
+  if(answered[idx]!=null)return;
+  answered[idx]=i;tries++;if(i===CARDS[idx].k)ok++;
+  document.getElementById('clOk').textContent=ok;
+  document.getElementById('clTry').textContent=tries;
+  reveal(i);
+}
+document.getElementById('clNext').addEventListener('click',function(){idx=(idx+1)%CARDS.length;show();});
+document.getElementById('clPrev').addEventListener('click',function(){idx=(idx-1+CARDS.length)%CARDS.length;show();});
+show();
+var list=document.createElement('details');
+list.style.marginTop='4px';
+var sum=document.createElement('summary');
+sum.style.cursor='pointer';sum.style.color='var(--accent-ink)';sum.style.fontSize='14px';
+sum.textContent='Všech '+CARDS.length+' karet i se zařazením (pro tisk a pro skupinovou práci u tabule)';
+list.appendChild(sum);
+var ul=document.createElement('ul');ul.style.cssText='margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--ink-2)';
+CARDS.forEach(function(c){
+  var li=document.createElement('li');
+  li.innerHTML='<b style="color:var(--ink)">'+BINS[c.k][0]+'</b> — '+c.t+' <span style="color:var(--muted)">'+c.w+'</span>';
+  ul.appendChild(li);
+});
+list.appendChild(ul);host.appendChild(list);
+})();
+</script>
+
+<script>
+/* ============ applet 6a: ipTM vs ipSAE ============ */
+(function(){
+var host=document.getElementById('app-ipsae');
+if(!host)return;
+host.innerHTML=''+
+'<p class="hint">Modelový komplex: řetězec A (180 zbytků) a řetězec B (140 zbytků) s rozhraním uprostřed. Posuvníky mění jen dvě věci — jak dobře je predikované rozhraní a kolik zbytků připadá na neuspořádané konce, které se rozhraní vůbec netýkají. Obě skóre se počítají z téže PAE matice.</p>'+
+'<div class="btnrow" id="isPresets"></div>'+
+'<div class="controls">'+
+ '<div class="ctl"><label for="isQ">PAE na rozhraní <span class="readout" id="isQV">2 Å</span></label><input type="range" id="isQ" min="1" max="24" step="1" value="2"></div>'+
+ '<div class="ctl"><label for="isT">neuspořádané konce <span class="readout" id="isTV">0 %</span></label><input type="range" id="isT" min="0" max="70" step="5" value="0"></div>'+
+ '<div class="ctl"><label for="isC">práh na PAE pro ipSAE</label><select id="isC"><option value="10">10 Å (AF3, Boltz)</option><option value="15" selected>15 Å (AF2)</option><option value="20">20 Å</option></select></div>'+
+'</div>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="isPae"></canvas></div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div id="isBars"></div>'+
+  '<div class="readouts" style="grid-template-columns:1fr 1fr">'+
+   '<div class="ro"><span class="k">d₀ pro ipTM</span><span class="v" id="isD0t">—</span></div>'+
+   '<div class="ro"><span class="k">d₀ pro ipSAE</span><span class="v" id="isD0s">—</span></div>'+
+   '<div class="ro"><span class="k">zbytků pod prahem</span><span class="v" id="isNres">—</span></div>'+
+   '<div class="ro"><span class="k">podíl druhého řetězce</span><span class="v" id="isFrac">—</span></div>'+
+  '</div>'+
+  '<div class="verdict" id="isVerdict"></div>'+
+ '</div>'+
+'</div>'+
+'<div class="box"><h4>Co se přesně počítá</h4>'+
+ '<p class="hint">Obě skóre používají tutéž funkci <code>f(PAE) = 1 / (1 + (PAE/d₀)²)</code> a tutéž definici <code>d₀ = 1,24·∛(L−15) − 1,8</code> (pro L &lt; 27 je d₀ = 1). Liší se jen v tom, co je L a přes které páry se průměruje:</p>'+
+ '<p class="hint"><b>ipTM</b> bere pro každý zbytek i průměr přes <i>všechny</i> zbytky druhého řetězce a L je délka celého komplexu. <b>ipSAE</b> (Dunbrackova skupina, 2025) bere pro každý i jen ty zbytky j druhého řetězce, které mají PAE pod prahem, a L je jejich počet; výsledek je maximum přes i a přes oba směry A→B a B→A. Právě to je celý rozdíl.</p></div>';
+
+var nA=180,nB=140,N=nA+nB;
+function noise(i,j){var x=Math.sin(i*12.9898+j*78.233)*43758.5453;return x-Math.floor(x);}
+var q=2,tail=0,cut=15,tA=0,tB=0;
+function isTail(i){ if(i<=nA)return i>nA-tA; return (i-nA)<=tB; }
+function pae(i,j){
+  if(i===j)return 0.4;
+  if(isTail(i)||isTail(j))return Math.min(31.5,10+21*noise(i,j));
+  var same=(i<=nA)===(j<=nA);
+  if(same)return 1.4+3.2*Math.min(1,Math.abs(i-j)/70)+1.1*noise(i,j);
+  return Math.min(31.5,q*(0.8+0.4*noise(i,j))+0.3);
+}
+function d0(L){return L>=27?1.24*Math.cbrt(L-15)-1.8:1;}
+function f(p,d){return 1/(1+(p/d)*(p/d));}
+function scores(){
+  var dT=d0(N),ipTM=0,i,j,s,n;
+  for(i=1;i<=nA;i++){s=0;for(j=nA+1;j<=N;j++)s+=f(pae(i,j),dT);s/=nB;if(s>ipTM)ipTM=s;}
+  for(i=nA+1;i<=N;i++){s=0;for(j=1;j<=nA;j++)s+=f(pae(i,j),dT);s/=nA;if(s>ipTM)ipTM=s;}
+  var bestS=0,bestN=0,bestD=0;
+  function dir(from0,from1,to0,to1){
+    for(var a=from0;a<=from1;a++){
+      var list=[],b;
+      for(b=to0;b<=to1;b++){var p=pae(a,b);if(p<cut)list.push(p);}
+      if(!list.length)continue;
+      var L=list.length,d=d0(L),acc=0;
+      for(b=0;b<L;b++)acc+=f(list[b],d);
+      acc/=L;
+      if(acc>bestS){bestS=acc;bestN=L;bestD=d;}
+    }
+  }
+  dir(1,nA,nA+1,N);dir(nA+1,N,1,nA);
+  return {ipTM:ipTM,ipSAE:bestS,d0t:dT,d0s:bestD,n:bestN};
+}
+var off=document.createElement('canvas');off.width=N;off.height=N;
+var cv=document.getElementById('isPae');
+function paint(){
+  var c=off.getContext('2d'),img=c.createImageData(N,N);
+  var lo=hex(cssv('--sunken')),hi=hex(cssv('--accent-ink'));
+  for(var i=1;i<=N;i++)for(var j=1;j<=N;j++){
+    var t=1-Math.min(1,pae(i,j)/31.5),col=mix(lo,hi,Math.pow(t,0.85));
+    var o=((i-1)*N+(j-1))*4;
+    img.data[o]=col[0];img.data[o+1]=col[1];img.data[o+2]=col[2];img.data[o+3]=255;
+  }
+  c.putImageData(img,0,0);
+}
+function drawMap(){
+  var w=Math.max(220,Math.min(cv.parentNode.clientWidth-16,420)),d=window.devicePixelRatio||1;
+  cv.style.width=w+'px';cv.style.height=w+'px';
+  cv.width=Math.round(w*d);cv.height=Math.round(w*d);
+  var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  c.clearRect(0,0,w,w);c.fillStyle=cssv('--sunken');c.fillRect(0,0,w,w);
+  var pad=26,S=w-pad-10;
+  paint();c.imageSmoothingEnabled=false;c.drawImage(off,pad,6,S,S);
+  var X=function(i){return pad+(i-1)/N*S;},Y=function(i){return 6+(i-1)/N*S;};
+  c.strokeStyle=cssv('--ink');c.globalAlpha=.45;c.lineWidth=1;
+  c.beginPath();c.moveTo(X(nA),6);c.lineTo(X(nA),6+S);c.moveTo(pad,Y(nA));c.lineTo(pad+S,Y(nA));c.stroke();
+  c.globalAlpha=1;
+  c.fillStyle=cssv('--muted');c.font='11px "IBM Plex Mono",monospace';
+  c.textAlign='center';c.fillText('řetězec A',X(nA/2),6+S+16);c.fillText('řetězec B',X(nA+nB/2),6+S+16);
+  c.save();c.translate(pad-8,Y(nA/2));c.rotate(-Math.PI/2);c.fillText('A',0,0);c.restore();
+  c.save();c.translate(pad-8,Y(nA+nB/2));c.rotate(-Math.PI/2);c.fillText('B',0,0);c.restore();
+}
+function bar(label,v,col){
+  return '<div style="display:flex;flex-direction:column;gap:3px">'+
+   '<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)"><span>'+label+'</span><span class="readout" style="font-size:15px;color:var(--ink)">'+fx(v,2)+'</span></div>'+
+   '<div style="position:relative;height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden">'+
+    '<div style="position:absolute;inset:0 auto 0 0;width:'+(v*100).toFixed(1)+'%;background:'+col+';border-radius:6px"></div>'+
+    '<div style="position:absolute;left:55%;top:0;bottom:0;width:1px;background:var(--line)"></div></div></div>';
+}
+function update(){
+  q=+document.getElementById('isQ').value;
+  tail=+document.getElementById('isT').value;
+  cut=+document.getElementById('isC').value;
+  tA=Math.round(nA*tail/100);tB=Math.round(nB*tail/100);
+  document.getElementById('isQV').textContent=q+' Å';
+  document.getElementById('isTV').textContent=tail+' % ('+tA+' + '+tB+' zbytků)';
+  var s=scores();
+  document.getElementById('isBars').innerHTML=
+    bar('ipTM (přes všechny mezichainové páry)',s.ipTM,cssv('--coil'))+
+    '<div style="height:10px"></div>'+
+    bar('ipSAE (jen páry s PAE < '+cut+' Å)',s.ipSAE,cssv('--accent'));
+  document.getElementById('isD0t').textContent=fx(s.d0t,2);
+  document.getElementById('isD0s').textContent=fx(s.d0s,2);
+  document.getElementById('isNres').textContent=s.n;
+  document.getElementById('isFrac').innerHTML=Math.round(100*s.n/nB)+' <small>%</small>';
+  var v=document.getElementById('isVerdict'),t;
+  var gap=s.ipSAE-s.ipTM;
+  if(s.ipSAE>0.5&&gap>0.06){t='<b>Přesně ten případ, kvůli kterému ipSAE vzniklo.</b> Rozhraní je predikované stejně dobře jako předtím (ipSAE '+fx(s.ipSAE,2)+'), ale ipTM kleslo na '+fx(s.ipTM,2)+', protože průměruje i přes '+(tA+tB)+' zbytků neuspořádaných konců, které s rozhraním nemají nic společného. Podle ipTM byste model zahodili.';v.className='verdict mid';}
+  else if(s.ipSAE>0.6){t='<b>Dobře predikované rozhraní.</b> ipSAE '+fx(s.ipSAE,2)+' a ipTM '+fx(s.ipTM,2)+' se shodují — u komplexu bez dlouhých neuspořádaných úseků dávají obě skóre podobný obrázek a rozdíl mezi nimi není podstatný.';v.className='verdict ok';}
+  else if(s.ipSAE>0.35){t='<b>Nejisté rozhraní.</b> ipSAE '+fx(s.ipSAE,2)+' je v šedé zóně: model něco tvrdí, ale PAE na rozhraní ('+q+' Å) je příliš velké na to, aby se z něj daly číst konkrétní kontakty. Ověřte mutagenezí, síťováním nebo nezávislou predikcí.';v.className='verdict mid';}
+  else{t='<b>Rozhraní není predikované.</b> Při PAE '+q+' Å na rozhraní klesá ipSAE na '+fx(s.ipSAE,2)+'. Nízké skóre ale neznamená, že se komplex netvoří — znamená, že o něm model nic neví.';v.className='verdict no';}
+  v.innerHTML=t;
+  drawMap();
+}
+[['dobré rozhraní, bez konců',2,0],['dobré rozhraní + dlouhé konce',2,55],['rozvolněné rozhraní',8,20],['žádné rozhraní',20,10]].forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='b';b.textContent=p[0];
+  b.addEventListener('click',function(){
+    document.getElementById('isQ').value=p[1];document.getElementById('isT').value=p[2];update();});
+  document.getElementById('isPresets').appendChild(b);
+});
+['isQ','isT'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+document.getElementById('isC').addEventListener('change',update);
+window.addEventListener('resize',update);
+window.addEventListener('stbi-shown',update);
+window.addEventListener('stbi-theme',update);
+update();
+})();
+</script>
+
+<script>
+/* ============ applet 6b: DockQ ============ */
+(function(){
+var host=document.getElementById('app-dockq');
+if(!host)return;
+host.innerHTML=''+
+'<p class="hint">Dvourozměrný model komplexu: šedý řetězec je receptor, barevný je partner. Bledý obrys je referenční (experimentální) poloha, plný tvar je váš model — táhněte jím a otáčejte. Tři složky DockQ se počítají tak, jak je definuje původní práce (Basu &amp; Wallner, 2016), jen kontakty se tu berou mezi pseudo-zbytky do 5 Å.</p>'+
+'<div class="btnrow" id="dqPresets"></div>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="dqC"></canvas></div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div class="ctl"><label for="dqRot">otočení modelu <span class="readout" id="dqRotV">0°</span></label><input type="range" id="dqRot" min="-180" max="180" step="5" value="0"></div>'+
+  '<div class="readouts" style="grid-template-columns:1fr 1fr">'+
+   '<div class="ro"><span class="k">F<sub>nat</sub></span><span class="v" id="dqF">—</span></div>'+
+   '<div class="ro"><span class="k">iRMSD</span><span class="v" id="dqI">—</span></div>'+
+   '<div class="ro"><span class="k">LRMSD</span><span class="v" id="dqL">—</span></div>'+
+   '<div class="ro"><span class="k">DockQ</span><span class="v" id="dqQ">—</span></div>'+
+  '</div>'+
+  '<div id="dqBand"></div>'+
+  '<div class="verdict" id="dqV"></div>'+
+ '</div>'+
+'</div>'+
+'<div class="box"><h4>Vzorec a hranice CAPRI</h4>'+
+ '<p class="hint"><code>DockQ = ( F<sub>nat</sub> + 1/(1+(LRMSD/8,5)²) + 1/(1+(iRMSD/1,5)²) ) / 3</code></p>'+
+ '<p class="hint">F<sub>nat</sub> je podíl referenčních kontaktů, které model zachoval; iRMSD se počítá po superpozici zbytků rozhraní; LRMSD je odchylka kratšího řetězce po superpozici delšího. Hranice tříd: <b>&lt; 0,23</b> nesprávný · <b>0,23–0,49</b> acceptable · <b>0,49–0,80</b> medium · <b>≥ 0,80</b> high.</p></div>';
+
+var REC=[],LREF=[];
+for(var x=6;x<=34;x+=2)REC.push([x,14+0.045*(x-20)*(x-20)]);
+for(var x2=11;x2<=29;x2+=2)LREF.push([x2,14+0.045*(x2-20)*(x2-20)+4.3]);
+var cen=[0,0];LREF.forEach(function(p){cen[0]+=p[0]/LREF.length;cen[1]+=p[1]/LREF.length;});
+var pose={dx:0,dy:0,rot:0};
+function model(){
+  var a=pose.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  return LREF.map(function(p){
+    var u=p[0]-cen[0],v=p[1]-cen[1];
+    return [cen[0]+u*c-v*s+pose.dx, cen[1]+u*s+v*c+pose.dy];
+  });
+}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
+function contacts(L,cutoff){
+  var out={};
+  for(var i=0;i<REC.length;i++)for(var j=0;j<L.length;j++)
+    if(dist(REC[i],L[j])<cutoff)out[i+'_'+j]=1;
+  return out;
+}
+var NAT=contacts(LREF,5),NATK=Object.keys(NAT);
+var IR={},IL={};
+(function(){
+  for(var i=0;i<REC.length;i++)for(var j=0;j<LREF.length;j++)
+    if(dist(REC[i],LREF[j])<10){IR[i]=1;IL[j]=1;}
+})();
+function kabschRMSD(P,Q){
+  var n=P.length,i,cp=[0,0],cq=[0,0];
+  for(i=0;i<n;i++){cp[0]+=P[i][0]/n;cp[1]+=P[i][1]/n;cq[0]+=Q[i][0]/n;cq[1]+=Q[i][1]/n;}
+  var sxy=0,sxx=0;
+  for(i=0;i<n;i++){
+    var px=P[i][0]-cp[0],py=P[i][1]-cp[1],qx=Q[i][0]-cq[0],qy=Q[i][1]-cq[1];
+    sxy+=qx*py-qy*px; sxx+=qx*px+qy*py;
+  }
+  var th=Math.atan2(sxy,sxx),c=Math.cos(th),s=Math.sin(th),acc=0;
+  for(i=0;i<n;i++){
+    var qx2=Q[i][0]-cq[0],qy2=Q[i][1]-cq[1];
+    var rx=qx2*c-qy2*s+cp[0],ry=qx2*s+qy2*c+cp[1];
+    acc+=Math.pow(rx-P[i][0],2)+Math.pow(ry-P[i][1],2);
+  }
+  return Math.sqrt(acc/n);
+}
+function metrics(){
+  var M=model(),cm=contacts(M,5),shared=0;
+  NATK.forEach(function(k){if(cm[k])shared++;});
+  var fnat=NATK.length?shared/NATK.length:0;
+  var acc=0;
+  for(var j=0;j<M.length;j++)acc+=Math.pow(M[j][0]-LREF[j][0],2)+Math.pow(M[j][1]-LREF[j][1],2);
+  var lrms=Math.sqrt(acc/M.length);
+  var P=[],Q=[];
+  Object.keys(IR).forEach(function(i){P.push(REC[+i]);Q.push(REC[+i]);});
+  Object.keys(IL).forEach(function(j){P.push(LREF[+j]);Q.push(M[+j]);});
+  var irms=kabschRMSD(P,Q);
+  var dq=(fnat+1/(1+Math.pow(lrms/8.5,2))+1/(1+Math.pow(irms/1.5,2)))/3;
+  return {fnat:fnat,lrms:lrms,irms:irms,dq:dq,M:M,cm:cm,shared:shared};
+}
+var cv=document.getElementById('dqC');
+function draw(m){
+  var w=Math.max(220,Math.min(cv.parentNode.clientWidth-16,520)),h=Math.round(w*0.72);
+  var d=window.devicePixelRatio||1;
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  c.clearRect(0,0,w,h);c.fillStyle=cssv('--sunken');c.fillRect(0,0,w,h);
+  var k=Math.min(w/42,h/20),yMin=11.5,span=18*k,ox=(w-40*k)/2,oy=h-(h-span)/2;
+  var X=function(p){return ox+(p[0]-1)*k;},Y=function(p){return oy-(p[1]-yMin)*k;};
+  /* nativní kontakty */
+  NATK.forEach(function(key){
+    var pr=key.split('_'),r=REC[+pr[0]],l=m.M[+pr[1]];
+    var keep=m.cm[key];
+    c.setLineDash(keep?[]:[3,3]);
+    c.lineWidth=keep?1.6:1;
+    c.strokeStyle=keep?cssv('--good'):rgba(hex(cssv('--muted')),0.35);
+    c.beginPath();c.moveTo(X(r),Y(r));c.lineTo(X(keep?l:LREF[+pr[1]]),Y(keep?l:LREF[+pr[1]]));c.stroke();
+  });
+  c.setLineDash([]);
+  /* receptor */
+  c.lineWidth=3;c.strokeStyle=rgba(hex(cssv('--muted')),0.5);
+  c.beginPath();REC.forEach(function(p,i){i?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p));});c.stroke();
+  REC.forEach(function(p){c.beginPath();c.arc(X(p),Y(p),k*0.55,0,Math.PI*2);c.fillStyle=cssv('--muted');c.fill();});
+  /* referenční póza */
+  c.setLineDash([4,3]);c.lineWidth=2;c.strokeStyle=rgba(hex(cssv('--helix')),0.55);
+  c.beginPath();LREF.forEach(function(p,i){i?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p));});c.stroke();
+  c.setLineDash([]);
+  LREF.forEach(function(p){c.beginPath();c.arc(X(p),Y(p),k*0.45,0,Math.PI*2);
+    c.fillStyle=rgba(hex(cssv('--helix')),0.25);c.fill();});
+  /* model */
+  c.lineWidth=3;c.strokeStyle=cssv('--accent');
+  c.beginPath();m.M.forEach(function(p,i){i?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p));});c.stroke();
+  m.M.forEach(function(p,i){c.beginPath();c.arc(X(p),Y(p),k*0.55,0,Math.PI*2);
+    c.fillStyle=i===0?cssv('--sheet'):cssv('--accent');c.fill();
+    c.lineWidth=1.5;c.strokeStyle=cssv('--sunken');c.stroke();});
+  c.fillStyle=cssv('--muted');c.font='11px "IBM Plex Mono",monospace';c.textAlign='left';
+  c.fillText('receptor (pevný)',10,h-10);
+  c.textAlign='right';c.fillText('bledě = reference',w-10,16);
+  c.fillText('žlutý bod = N-konec partnera',w-10,32);
+  cv._k=k;cv._ox=ox;cv._oy=oy;cv._yMin=yMin;
+}
+function bandOf(q){
+  if(q>=0.8)return ['high','var(--good)','Model odpovídá referenci v detailech kontaktů.'];
+  if(q>=0.49)return ['medium','var(--good)','Rozhraní i orientace sedí, jednotlivé kontakty se liší.'];
+  if(q>=0.23)return ['acceptable','var(--warn)','Správná oblast rozhraní, ale detaily jsou jinde — na mechanismus to nestačí.'];
+  return ['incorrect','var(--bad)','Model míjí rozhraní; DockQ pod 0,23 se v CAPRI nepočítá jako zásah.'];
+}
+function update(){
+  var m=metrics();
+  document.getElementById('dqF').textContent=fx(m.fnat,2);
+  document.getElementById('dqI').innerHTML=fx(m.irms,2)+' <small>Å</small>';
+  document.getElementById('dqL').innerHTML=fx(m.lrms,2)+' <small>Å</small>';
+  document.getElementById('dqQ').textContent=fx(m.dq,2);
+  var b=bandOf(m.dq);
+  document.getElementById('dqBand').innerHTML=
+   '<div style="display:flex;align-items:center;gap:9px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+b[1]+'"></span>'+
+   '<b style="font-family:var(--mono);font-size:13px">'+b[0]+'</b>'+
+   '<span style="font-size:13px;color:var(--muted)">'+m.shared+' z '+NATK.length+' referenčních kontaktů</span></div>';
+  var v=document.getElementById('dqV');
+  v.className='verdict '+(m.dq>=0.49?'ok':m.dq>=0.23?'mid':'no');
+  v.innerHTML='<b>'+b[2]+'</b> Všimněte si, že tři složky nejdou dolů společně: '+
+   (m.fnat<0.3&&m.irms<2.5?'rozhraní je geometricky skoro správně, ale kontakty jsou mezi jinými zbytky — proto klesá hlavně F<sub>nat</sub>.'
+    :m.lrms>8&&m.irms<3?'zbytky rozhraní sedí, ale celý řetězec je posunutý jinam, takže LRMSD roste rychleji než iRMSD.'
+    :'zkuste najít pózu, která má stejné DockQ, ale jiné rozložení složek.');
+  draw(m);
+}
+[['referenční póza',0,0,0],['posun 1,5 Å',1.4,0.5,0],['posun 4 Å a 10°',3.6,1.6,10],['otočeno o 180°',0,0,180],['jinde na povrchu',-10.5,2.5,-20]].forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='b';b.textContent=p[0];
+  b.addEventListener('click',function(){
+    pose={dx:p[1],dy:p[2],rot:p[3]};
+    document.getElementById('dqRot').value=p[3];
+    document.getElementById('dqRotV').textContent=p[3]+'°';
+    update();});
+  document.getElementById('dqPresets').appendChild(b);
+});
+var drag=false,off2={x:0,y:0};
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect(),k=cv._k;
+  var wx=(e.clientX-r.left-cv._ox)/k+1, wy=(cv._oy-(e.clientY-r.top))/k+cv._yMin;
+  drag=true;cv.setPointerCapture(e.pointerId);
+  off2={x:pose.dx-wx,y:pose.dy-wy};
+});
+cv.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var r=cv.getBoundingClientRect(),k=cv._k;
+  var wx=(e.clientX-r.left-cv._ox)/k+1, wy=(cv._oy-(e.clientY-r.top))/k+cv._yMin;
+  pose.dx=Math.max(-16,Math.min(16,wx+off2.x));
+  pose.dy=Math.max(-6,Math.min(12,wy+off2.y));
+  update();
+});
+cv.addEventListener('pointerup',function(){drag=false;});
+cv.addEventListener('pointercancel',function(){drag=false;});
+document.getElementById('dqRot').addEventListener('input',function(e){
+  pose.rot=+e.target.value;document.getElementById('dqRotV').textContent=pose.rot+'°';update();});
+window.addEventListener('resize',update);
+window.addEventListener('stbi-shown',update);
+window.addEventListener('stbi-theme',update);
+update();
+})();
+</script>
+
+<script>
+/* ============ applet 7: superpozice, RMSD a TM-score ============ */
+(function(){
+var host=document.getElementById('app-super');
+if(!host)return;
+host.innerHTML=''+
+'<p class="hint">Modelový dvoudoménový protein ve dvou konformacích: referenční (šedá) a druhá (barevná), která má otočený kloub mezi doménami. Přepněte, přes které zbytky se superponuje, a sledujte, co to udělá s RMSD a co s TM-scorem.</p>'+
+'<div class="controls">'+
+ '<div class="ctl"><label for="spAng">úhel kloubu <span class="readout" id="spAngV">35°</span></label><input type="range" id="spAng" min="0" max="90" step="5" value="35"></div>'+
+ '<div class="ctl"><label for="spNoise">šum v souřadnicích <span class="readout" id="spNoiseV">0,4 Å</span></label><input type="range" id="spNoise" min="0" max="30" step="1" value="4"></div>'+
+ '<div class="ctl"><label for="spLen">délka řetězce <span class="readout" id="spLenV">140 zbytků</span></label><input type="range" id="spLen" min="60" max="280" step="10" value="140"></div>'+
+'</div>'+
+'<div class="btnrow" id="spModes"></div>'+
+'<div class="split">'+
+ '<div class="canvas-box"><canvas id="spC"></canvas></div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div class="readouts" style="grid-template-columns:1fr 1fr">'+
+   '<div class="ro"><span class="k">RMSD fitované části</span><span class="v" id="spR1">—</span></div>'+
+   '<div class="ro"><span class="k">RMSD všech zbytků</span><span class="v" id="spR2">—</span></div>'+
+   '<div class="ro"><span class="k">TM-score</span><span class="v" id="spTM">—</span></div>'+
+   '<div class="ro"><span class="k">zbytků do 5 Å</span><span class="v" id="spCov">—</span></div>'+
+  '</div>'+
+  '<div class="verdict" id="spV"></div>'+
+  '<div class="legend">'+
+   '<span><i style="background:var(--muted)"></i>referenční konformace</span>'+
+   '<span><i style="background:var(--accent)"></i>doména A druhé konformace</span>'+
+   '<span><i style="background:var(--helix)"></i>doména B druhé konformace</span></div>'+
+ '</div>'+
+'</div>'+
+'<div class="canvas-box"><canvas id="spProf"></canvas></div>'+
+'<div class="box"><h4>Vzorec TM-score</h4>'+
+ '<p class="hint"><code>TM = (1/L) · Σᵢ 1/(1 + (dᵢ/d₀)²)</code>, kde <code>d₀ = 1,24·∛(L−15) − 1,8</code> a dᵢ je vzdálenost i-tého páru zbytků po superpozici. Je to týž vzorec jako u pTM a ipSAE v tématu 06 — jen vzdálenosti jsou tu skutečné, ne predikované. Hranice: <b>TM &lt; 0,17</b> náhodná dvojice · <b>&gt; 0,5</b> zpravidla týž fold.</p>'+
+ '<p class="hint">Skutečné programy (TM-align, US-align) navíc hledají zarovnání i superpozici tak, aby TM-score vyšlo co nejvyšší; applet počítá TM pro superpozici, kterou zvolíte vy.</p></div>';
+
+var mode='all';
+function noise(i,k){var x=Math.sin(i*37.7+k*91.3)*43758.5453;return (x-Math.floor(x))*2-1;}
+function makeDomain(n,x0,y0,dir){
+  var pts=[],x=x0,y=y0,d=dir,c=0;
+  for(var i=0;i<n;i++){
+    pts.push([x,y]);c++;
+    if(c%9===0){y+=4.6;d=-d;}else x+=d*3.8;
+  }
+  return pts;
+}
+function rot(p,c,a){
+  var s=Math.sin(a),co=Math.cos(a),u=p[0]-c[0],v=p[1]-c[1];
+  return [c[0]+u*co-v*s, c[1]+u*s+v*co];
+}
+function build(L,hingeDeg,noiseAmp){
+  var nA=Math.round(L*0.45),nB=L-nA-4;
+  var A=makeDomain(nA,0,0,1);
+  var end=A[A.length-1],link=[];
+  for(var i=1;i<=4;i++)link.push([end[0]+i*2.4,end[1]+i*2.9]);
+  var start=link[link.length-1];
+  var B=makeDomain(nB,start[0]+2.4,start[1]+2.9,1);
+  var hinge=start;
+  var Bref=B.map(function(p){return rot(p,hinge,-0.7);});
+  var ref=A.concat(link,Bref);
+  var Bmod=B.map(function(p){return rot(p,hinge,-0.7+hingeDeg*Math.PI/180);});
+  var mod=A.concat(link,Bmod).map(function(p,i){
+    return [p[0]+noise(i,1)*noiseAmp, p[1]+noise(i,2)*noiseAmp];
+  });
+  return {ref:ref,mod:mod,nA:nA,nL:4,nB:nB,hinge:hinge,L:ref.length};
+}
+function kabsch(P,Q){
+  var n=P.length,i,cp=[0,0],cq=[0,0];
+  for(i=0;i<n;i++){cp[0]+=P[i][0]/n;cp[1]+=P[i][1]/n;cq[0]+=Q[i][0]/n;cq[1]+=Q[i][1]/n;}
+  var sxy=0,sxx=0;
+  for(i=0;i<n;i++){
+    var px=P[i][0]-cp[0],py=P[i][1]-cp[1],qx=Q[i][0]-cq[0],qy=Q[i][1]-cq[1];
+    sxy+=qx*py-qy*px;sxx+=qx*px+qy*py;
+  }
+  var th=Math.atan2(sxy,sxx);
+  return {th:th,cp:cp,cq:cq};
+}
+function applyT(t,p){
+  var c=Math.cos(t.th),s=Math.sin(t.th),u=p[0]-t.cq[0],v=p[1]-t.cq[1];
+  return [u*c-v*s+t.cp[0], u*s+v*c+t.cp[1]];
+}
+function analyse(st){
+  var idx=[],i;
+  if(mode==='all')for(i=0;i<st.L;i++)idx.push(i);
+  else if(mode==='A')for(i=0;i<st.nA;i++)idx.push(i);
+  else for(i=st.nA+st.nL;i<st.L;i++)idx.push(i);
+  var P=idx.map(function(i){return st.ref[i];}),Q=idx.map(function(i){return st.mod[i];});
+  var t=kabsch(P,Q);
+  var fitted=st.mod.map(function(p){return applyT(t,p);});
+  var d=fitted.map(function(p,i){return Math.hypot(p[0]-st.ref[i][0],p[1]-st.ref[i][1]);});
+  var s1=0;idx.forEach(function(i){s1+=d[i]*d[i];});
+  var rms1=Math.sqrt(s1/idx.length);
+  var s2=0;d.forEach(function(v){s2+=v*v;});
+  var rms2=Math.sqrt(s2/d.length);
+  var d0=st.L>=27?1.24*Math.cbrt(st.L-15)-1.8:1;
+  var tm=0;d.forEach(function(v){tm+=1/(1+(v/d0)*(v/d0));});tm/=st.L;
+  var cov=d.filter(function(v){return v<5;}).length;
+  return {fitted:fitted,d:d,rms1:rms1,rms2:rms2,tm:tm,cov:cov,d0:d0};
+}
+var cv=document.getElementById('spC'),pf=document.getElementById('spProf');
+function fit(c,ratio,maxw){
+  var w=Math.max(220,Math.min(c.parentNode.clientWidth-16,maxw||520));
+  var h=Math.round(w*ratio),d=window.devicePixelRatio||1;
+  c.style.width=w+'px';c.style.height=h+'px';
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  c.getContext('2d').setTransform(d,0,0,d,0,0);
+  return {w:w,h:h};
+}
+function drawScene(st,an){
+  var s=fit(cv,0.85),c=cv.getContext('2d'),W=s.w,H=s.h,pad=18;
+  c.clearRect(0,0,W,H);c.fillStyle=cssv('--sunken');c.fillRect(0,0,W,H);
+  var all=st.ref.concat(an.fitted);
+  var xs=all.map(function(p){return p[0];}),ys=all.map(function(p){return p[1];});
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs);
+  var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  var k=Math.min((W-2*pad)/Math.max(x1-x0,10),(H-2*pad)/Math.max(y1-y0,10));
+  var ox=(W-(x1-x0)*k)/2-x0*k, oy=H-((H-(y1-y0)*k)/2-y0*k);
+  var X=function(p){return ox+p[0]*k;},Y=function(p){return oy-p[1]*k;};
+  function trace(pts,col,wid,alpha){
+    c.globalAlpha=alpha;c.lineWidth=wid;c.strokeStyle=col;
+    c.beginPath();pts.forEach(function(p,i){i?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p));});
+    c.stroke();c.globalAlpha=1;
+  }
+  trace(st.ref,cssv('--muted'),3.4,0.65);
+  trace(an.fitted.slice(0,st.nA+st.nL),cssv('--accent'),2.6,1);
+  trace(an.fitted.slice(st.nA+st.nL-1),cssv('--helix'),2.6,1);
+  var h=an.fitted[st.nA+st.nL-1];
+  c.beginPath();c.arc(X(h),Y(h),5,0,Math.PI*2);
+  c.fillStyle=cssv('--sheet');c.fill();c.lineWidth=1.5;c.strokeStyle=cssv('--sunken');c.stroke();
+  c.fillStyle=cssv('--muted');c.font='11px "IBM Plex Mono",monospace';c.textAlign='left';
+  c.fillText('žlutě: kloub',10,H-10);
+  c.textAlign='right';
+  c.fillText(mode==='all'?'fit přes celý řetězec':mode==='A'?'fit jen přes doménu A':'fit jen přes doménu B',W-10,H-10);
+}
+function drawProfile(st,an){
+  var s=fit(pf,0.3,1040),c=pf.getContext('2d'),W=s.w,H=s.h,pad=38,padR=12,padT=16,padB=26;
+  c.clearRect(0,0,W,H);c.fillStyle=cssv('--sunken');c.fillRect(0,0,W,H);
+  var mx=Math.max(6,Math.max.apply(null,an.d));
+  var X=function(i){return pad+i/(st.L-1)*(W-pad-padR);};
+  var Y=function(v){return H-padB-v/mx*(H-padT-padB);};
+  c.strokeStyle=cssv('--line');c.lineWidth=1;c.fillStyle=cssv('--muted');
+  c.font='10px "IBM Plex Mono",monospace';c.textAlign='right';
+  [0,5,10,15,20].forEach(function(v){
+    if(v>mx)return;
+    c.beginPath();c.moveTo(pad,Y(v));c.lineTo(W-padR,Y(v));c.stroke();
+    c.fillText(v,pad-5,Y(v)+3);
+  });
+  /* pás domén */
+  c.fillStyle=rgba(hex(cssv('--accent')),0.13);
+  c.fillRect(X(0),padT,X(st.nA-1)-X(0),H-padT-padB);
+  c.fillStyle=rgba(hex(cssv('--helix')),0.13);
+  c.fillRect(X(st.nA+st.nL),padT,X(st.L-1)-X(st.nA+st.nL),H-padT-padB);
+  c.strokeStyle=cssv('--good');c.setLineDash([4,3]);c.lineWidth=1.4;
+  c.beginPath();c.moveTo(pad,Y(an.d0));c.lineTo(W-padR,Y(an.d0));c.stroke();c.setLineDash([]);
+  c.lineWidth=2;c.strokeStyle=cssv('--ink-2');
+  c.beginPath();an.d.forEach(function(v,i){i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v));});c.stroke();
+  c.fillStyle=cssv('--ink-2');c.textAlign='left';c.font='11px "IBM Plex Mono",monospace';
+  c.fillText('odchylka po superpozici (Å)',pad+4,padT-2);
+  c.textAlign='right';c.fillText('d₀ = '+fx(an.d0,1)+' Å',W-padR,Y(an.d0)-4);
+  c.fillStyle=cssv('--muted');c.textAlign='center';
+  c.fillText('doména A',(X(0)+X(st.nA-1))/2,H-9);
+  c.fillText('doména B',(X(st.nA+st.nL)+X(st.L-1))/2,H-9);
+}
+function update(){
+  var ang=+document.getElementById('spAng').value;
+  var nz=+document.getElementById('spNoise').value/10;
+  var L=+document.getElementById('spLen').value;
+  document.getElementById('spAngV').textContent=ang+'°';
+  document.getElementById('spNoiseV').textContent=fx(nz,1)+' Å';
+  document.getElementById('spLenV').textContent=L+' zbytků';
+  var st=build(L,ang,nz),an=analyse(st);
+  document.getElementById('spR1').innerHTML=fx(an.rms1,2)+' <small>Å</small>';
+  document.getElementById('spR2').innerHTML=fx(an.rms2,2)+' <small>Å</small>';
+  document.getElementById('spTM').textContent=fx(an.tm,2);
+  document.getElementById('spCov').innerHTML=an.cov+' <small>z '+st.L+'</small>';
+  var v=document.getElementById('spV'),t;
+  if(an.tm>0.85&&an.rms2<1.5){t='<b>Prakticky táž struktura.</b> RMSD '+fx(an.rms2,2)+' Å a TM-score '+fx(an.tm,2)+': rozdíl je na úrovni šumu v souřadnicích. Tohle je situace, kdy RMSD a TM-score říkají totéž.';v.className='verdict ok';}
+  else if(an.tm>0.5){t='<b>Týž fold, jiná konformace.</b> TM-score '+fx(an.tm,2)+' je nad hranicí 0,5, ale RMSD přes celý řetězec je '+fx(an.rms2,2)+' Å. Kdybyste do protokolu napsali jen to RMSD, čtenář by čekal jiný protein'+(mode==='A'?' — a přitom doména A sedí na '+fx(an.rms1,2)+' Å.':'.');v.className='verdict mid';}
+  else{t='<b>Superpozice už nedává smysl.</b> TM-score '+fx(an.tm,2)+' je pod hranicí 0,5; při takovém pohybu kloubu nelze obě konformace rozumně proložit jednou tuhou transformací. Na tohle jsou flexibilní zarovnání (FATCAT) nebo porovnání po doménách.';v.className='verdict no';}
+  v.innerHTML=t;
+  drawScene(st,an);drawProfile(st,an);
+}
+[['fit přes celý řetězec','all'],['jen doména A','A'],['jen doména B','B']].forEach(function(m){
+  var b=document.createElement('button');b.type='button';b.className='b';b.textContent=m[0];
+  b.setAttribute('aria-pressed',m[1]===mode?'true':'false');
+  b.addEventListener('click',function(){
+    mode=m[1];
+    document.querySelectorAll('#spModes button').forEach(function(x,i){
+      x.setAttribute('aria-pressed',['all','A','B'][i]===mode?'true':'false');});
+    update();});
+  document.getElementById('spModes').appendChild(b);
+});
+['spAng','spNoise','spLen'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+window.addEventListener('resize',update);
+window.addEventListener('stbi-shown',update);
+window.addEventListener('stbi-theme',update);
+update();
+})();
+</script>
+
+<script>
+/* ============ applet 8a: kam pro data ============ */
+(function(){
+var host=document.getElementById('app-route');
+if(!host)return;
+var BINS=[
+ ['PDBe','jeden experimentální záznam: souřadnice, metadata, validace, ligandy'],
+ ['PDBe-KB','agregace přes jeden protein: všechny jeho struktury a anotace pohromadě'],
+ ['UniProt','protein jako sekvence a funkce: anotace, varianty, literatura'],
+ ['InterPro','domény a rodiny: do čeho protein patří'],
+ ['AlphaFold DB','predikované modely tam, kde experiment chybí'],
+ ['EMDB','mapy z kryoelektronové mikroskopie, ne modely']
+];
+var CARDS=[
+ {t:'Potřebuji vědět, kterému zbytku v UniProtu odpovídá Asp84 z mé krystalové struktury.',k:0,w:'Mapování SIFTS udržuje PDBe a je i v API (<code>/mappings/uniprot/</code>). Číslování v souboru vychází z konstruktu, ne z kanonické sekvence.'},
+ {t:'Chci vidět všechna vazebná místa daného proteinu najednou, napříč jeho čtyřiceti strukturami.',k:1,w:'Tohle je přesně jednotka, se kterou pracuje PDBe-KB: jeden protein podle UniProtu, ne jeden experiment.'},
+ {t:'Mám kód EMD-12345 a potřebuji samotnou hustotní mapu.',k:5,w:'Modely postavené do map jsou v PDB, mapy samotné v EMDB. Obojí provozuje EBI a odkazují na sebe.'},
+ {t:'Můj protein nemá žádnou vyřešenou strukturu a potřebuji aspoň model.',k:4,w:'AlphaFold DB pokrývá celé proteomy. Pozor na pLDDT a na to, že model je bez ligandů (viz téma 03).'},
+ {t:'Chci zjistit, jestli protein obsahuje vazebný motiv pro ATP a jaké má domény.',k:3,w:'InterPro integruje Pfam, PROSITE, SMART a další — klasifikace domén a rodin, ne struktura.'},
+ {t:'Potřebuji R-free, rozlišení a validační percentily konkrétní struktury.',k:0,w:'Validační zpráva wwPDB je součástí záznamu; PDBe ji zobrazuje i vrací přes API.'},
+ {t:'Chci seznam všech struktur, které obsahují ligand s kódem AP5.',k:0,w:'Chemické komponenty mají v archivu vlastní trojznakový kód (CCD) a dají se použít jako dotaz ve vyhledávání PDBe.'},
+ {t:'Zajímá mě, jestli je daná záměna aminokyseliny popsaná jako patogenní varianta.',k:2,w:'Anotace variant, posttranslačních modifikací a funkce drží UniProt; PDBe-KB je na struktury promítá.'},
+ {t:'Chci porovnat, které části proteinu jsou pokryté experimentálními strukturami a které jen predikcí.',k:1,w:'Agregovaná stránka v PDBe-KB ukazuje pokrytí sekvence strukturami i modely na jedné ose.'},
+ {t:'Potřebuji stáhnout metadata ke třem stům záznamů a udělat z nich tabulku.',k:0,w:'REST API PDBe vrací JSON pro každý endpoint; tohle je práce pro skript, ne pro klikání (druhý applet níž).'},
+ {t:'Chci vědět, do jaké nadrodiny fold mého proteinu patří a jestli má evolučně příbuzné rodiny.',k:3,w:'Klasifikace domén je v InterPro (a ve specializovaných CATH a SCOP, na které InterPro odkazuje).'},
+ {t:'Mám sekvenci z hmotnostní spektrometrie a potřebuji zjistit, co je to za protein a co dělá.',k:2,w:'UniProt je výchozí bod pro identitu a funkci; teprve pak se jde na struktury.'}
+];
+host.innerHTML='<p class="hint">Dvanáct situací z praxe. Studenti hlasují kartičkami (šest možností, takže spíš prsty než ABCD), pak se odkryje odpověď. Smyslem není naučit se seznam adres, ale rozlišit, jaká jednotka dat kterému zdroji odpovídá: jeden experiment, jeden protein, jedna rodina.</p>'+
+ '<div class="readouts" style="grid-template-columns:repeat(3,1fr)">'+
+  '<div class="ro"><span class="k">situace</span><span class="v" id="rtN">1 / '+CARDS.length+'</span></div>'+
+  '<div class="ro"><span class="k">správně</span><span class="v" id="rtOk">0</span></div>'+
+  '<div class="ro"><span class="k">pokusů</span><span class="v" id="rtTry">0</span></div></div>'+
+ '<div class="box" style="min-height:96px;justify-content:center"><p id="rtText" style="font-size:17px;color:var(--ink);font-family:var(--display);font-weight:600;line-height:1.35"></p></div>'+
+ '<div class="btnrow" id="rtBins"></div>'+
+ '<div class="verdict" id="rtFb" hidden></div>'+
+ '<div class="btnrow"><button class="b" type="button" id="rtPrev">← předchozí</button><button class="b primary" type="button" id="rtNext">další situace →</button></div>';
+var idx=0,ok=0,tries=0,ans={};
+var bw=document.getElementById('rtBins');
+BINS.forEach(function(b,i){
+  var btn=document.createElement('button');btn.type='button';btn.className='b';btn.textContent=b[0];
+  btn.title=b[1];
+  btn.addEventListener('click',function(){answer(i);});
+  bw.appendChild(btn);
+});
+function show(){
+  document.getElementById('rtText').textContent=CARDS[idx].t;
+  document.getElementById('rtN').textContent=(idx+1)+' / '+CARDS.length;
+  if(ans[idx]!=null)reveal();else{
+    document.getElementById('rtFb').hidden=true;
+    bw.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+}
+function reveal(){
+  var c=CARDS[idx],fb=document.getElementById('rtFb');
+  fb.hidden=false;fb.className='verdict '+(ans[idx]===c.k?'ok':'no');
+  fb.innerHTML='<b>'+BINS[c.k][0]+'</b> — '+BINS[c.k][1]+'.<br>'+c.w;
+  bw.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===c.k?'true':'false');});
+}
+function answer(i){
+  if(ans[idx]!=null)return;
+  ans[idx]=i;tries++;if(i===CARDS[idx].k)ok++;
+  document.getElementById('rtOk').textContent=ok;
+  document.getElementById('rtTry').textContent=tries;
+  reveal();
+}
+document.getElementById('rtNext').addEventListener('click',function(){idx=(idx+1)%CARDS.length;show();});
+document.getElementById('rtPrev').addEventListener('click',function(){idx=(idx-1+CARDS.length)%CARDS.length;show();});
+show();
+var det=document.createElement('details');
+var sum=document.createElement('summary');
+sum.style.cssText='cursor:pointer;color:var(--accent-ink);font-size:14px';
+sum.textContent='Všech '+CARDS.length+' situací se správným zařazením (pro tisk)';
+det.appendChild(sum);
+var ul=document.createElement('ul');
+ul.style.cssText='margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--ink-2)';
+CARDS.forEach(function(c){
+  var li=document.createElement('li');
+  li.innerHTML='<b style="color:var(--ink)">'+BINS[c.k][0]+'</b> — '+c.t+' <span style="color:var(--muted)">'+c.w+'</span>';
+  ul.appendChild(li);
+});
+det.appendChild(ul);host.appendChild(det);
+})();
+</script>
+
+<script>
+/* ============ applet 8b: PDBe REST API ============ */
+(function(){
+var host=document.getElementById('app-pdbeapi');
+if(!host)return;
+var BASE='https://www.ebi.ac.uk/pdbe/api';
+var ENTRY='1ake';
+var EP=[
+ {p:'/pdb/entry/summary/1ake',t:'Co to je za záznam',
+  q:'Přečtěte z odpovědi: jakou metodou byla struktura řešena, kolik obsahuje ligandů a kdy byla naposledy revidovaná. Proč je revision_date jiné než release_date?',
+  d:{"1ake":[{"title":"STRUCTURE OF THE COMPLEX BETWEEN ADENYLATE KINASE FROM ESCHERICHIA COLI AND THE INHIBITOR AP5A REFINED AT 1.9 ANGSTROMS RESOLUTION: A MODEL FOR A CATALYTIC TRANSITION STATE","processing_site":"BNL","deposition_site":null,"deposition_date":"19911108","release_date":"19940131","revision_date":"20241225","experimental_method_class":["x-ray"],"experimental_method":["X-ray diffraction"],"entry_authors":["Mueller, C.W.","Schulz, G.E."],"number_of_entities":{"water":1,"polypeptide":1,"dna":0,"rna":0,"sugar":0,"ligand":1},"assemblies":[{"assembly_id":"1","name":"monomer","form":"homo","preferred":true},{"assembly_id":"2","name":"monomer","form":"homo","preferred":false}]}]}},
+ {p:'/pdb/entry/ligand_monomers/1ake',t:'Co je v kapse',
+  q:'Ligand tu není pojmenovaný slovně, ale trojznakovým kódem CCD. Najděte ho — a všimněte si, že jeden ze dvou řetězců má pro ligand dvě alternativní konformace.',
+  d:{"1ake":[{"chain_id":"A","author_residue_number":215,"chem_comp_id":"AP5","alternate_conformers":2,"entity_id":2,"struct_asym_id":"C","residue_number":1,"chem_comp_name":"BIS(ADENOSINE)-5'-PENTAPHOSPHATE","weight":916.367,"bm_id":"bm1"},{"chain_id":"B","author_residue_number":215,"chem_comp_id":"AP5","alternate_conformers":0,"entity_id":2,"struct_asym_id":"D","residue_number":1,"chem_comp_name":"BIS(ADENOSINE)-5'-PENTAPHOSPHATE","weight":916.367,"bm_id":null}]}},
+ {p:'/pdb/entry/experiment/1ake',t:'Jak dobře je změřená',
+  q:'Stáhněte si odpověď a najděte rozlišení, R-faktor, R-free a prostorovou grupu. Kolik je rozdíl mezi R a R-free a co by znamenalo, kdyby byl velký?'},
+ {p:'/mappings/uniprot/1ake',t:'Čemu odpovídá v UniProtu',
+  q:'Najděte identifikátor UniProtu a rozsahy, které se mapují na řetězce A a B. Sedí číslování v souboru s číslováním v UniProtu?'},
+ {p:'/validation/global-percentiles/entry/1ake',t:'Jak si stojí proti ostatním',
+  q:'Percentily porovnávají strukturu s celým archivem a se strukturami podobného rozlišení. Který ukazatel je nejhorší a co konkrétně v modelu za ním stojí?'},
+ {p:'/pdb/entry/polymer_coverage/1ake',t:'Které zbytky vůbec vidíme',
+  q:'Porovnejte pozorované úseky s délkou sekvence. Chybí něco na koncích nebo uprostřed — a je to u obou řetězců stejné?'}
+];
+host.innerHTML=''+
+'<p class="hint">Jeden záznam — adenylátkináza z <i>E. coli</i> s inhibitorem AP5A (<code>1AKE</code>) — a šest endpointů, které o něm vrací různé části téhož archivu. První dvě odpovědi jsou tu předvyplněné tak, jak je API vrátilo; zbylé čtyři jsou zadání: otevřete odkaz a odpovězte na otázku pod ním.</p>'+
+'<div class="btnrow" id="apBtns"></div>'+
+'<div class="box"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline">'+
+ '<h4 id="apTitle">—</h4><span class="readout" style="margin-left:auto"><a id="apLink" href="#" target="_blank" rel="noopener">otevřít endpoint ↗</a></span></div>'+
+ '<code id="apUrl" style="display:block;overflow-x:auto;white-space:nowrap;font-size:12px;padding:7px 9px"></code>'+
+ '<div id="apBody"></div>'+
+ '<p class="hint" id="apQ"></p></div>'+
+'<div class="box"><h4>Totéž ve skriptu</h4>'+
+ '<pre style="margin:0;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--ink)">'+
+ 'import requests\n\nBASE = "https://www.ebi.ac.uk/pdbe/api"\n\ndef entry(endpoint, pdb_id):\n    r = requests.get(f"{BASE}/{endpoint}/{pdb_id}", timeout=20)\n    r.raise_for_status()\n    return r.json()[pdb_id.lower()]\n\nfor pdb_id in ["1ake", "4ake"]:\n    exp = entry("pdb/entry/experiment", pdb_id)[0]\n    print(pdb_id, exp["resolution"], exp["r_free"])</pre>'+
+ '<p class="hint">Klíč v odpovědi je vždy malými písmeny a hodnota je seznam — i když je v něm jediná položka. To je první věc, o kterou se studentský skript rozbije.</p></div>';
+var bw=document.getElementById('apBtns'),cur=0;
+EP.forEach(function(e,i){
+  var b=document.createElement('button');b.type='button';b.className='b';
+  b.innerHTML=e.t+(e.d?'':' <span style="opacity:.6">· úkol</span>');
+  b.addEventListener('click',function(){cur=i;show();});
+  bw.appendChild(b);
+});
+function show(){
+  var e=EP[cur];
+  document.getElementById('apTitle').textContent=e.t;
+  document.getElementById('apUrl').textContent='GET '+BASE+e.p;
+  var a=document.getElementById('apLink');a.href=BASE+e.p;
+  bw.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
+  var body=document.getElementById('apBody');
+  if(e.d){
+    body.innerHTML='<pre style="margin:8px 0 0;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-2);max-height:320px">'+
+      JSON.stringify(e.d,null,1).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>'+
+      '<p class="hint" style="font-size:12px">Odpověď PDBe API, staženo 19. 9. 2026 (zkráceno o pole, která nejsou pro výklad podstatná).</p>';
+  }else{
+    body.innerHTML='<p class="hint" style="margin-top:8px">Odpověď tu schválně není — otevřete odkaz výš a podívejte se na ni sami. V prohlížeči to je jeden klik, ve skriptu jeden řádek.</p>';
+  }
+  document.getElementById('apQ').innerHTML='<b>Otázka do hodiny:</b> '+e.q;
+}
+show();
+})();
+</script>
+
+<script>
+/* ============ applet 9: praktikum Mol* + PyMOL ============ */
+(function(){
+var host=document.getElementById('app-lab');
+if(!host)return;
+var LAB=[
+{n:'Ú1',t:'Posudek struktury: co model unese',topic:'k tématu 01',time:'90 min',
+ pdb:'1AKE, 4AKE',
+ goal:'Z jednoho záznamu vytáhnout všechno, co rozhoduje o tom, na co se dá použít: rozlišení, R/R-free, chybějící zbytky, B-faktory, ligand versus krystalizační aditivum.',
+ steps:[
+  'Otevřete <code>1AKE</code> na stránce PDBe a projděte validační zprávu wwPDB. Zapište rozlišení, R, R-free a tři nejhorší ukazatele z percentilů.',
+  'Najděte v souboru chybějící zbytky (kategorie <code>pdbx_unobs_or_zero_occ_residues</code>, na stránce jako „unobserved residues“). Kde v molekule leží?',
+  'Obarvěte model podle B-faktorů a najděte tři nejpohyblivější úseky. Porovnejte je s chybějícími zbytky — překrývají se?',
+  'Rozhodněte, co ve struktuře je biologicky relevantní ligand a co aditivum. U každého se podívejte na obsazenost a na to, čím je v kapse držený.',
+  'Totéž zopakujte pro <code>4AKE</code> a napište, která ze struktur je vhodnější pro studium vazebného místa a proč.'],
+ pymol:'fetch 1ake, async=0\nremove solvent\nhide everything\nshow cartoon\ncartoon putty\nset cartoon_putty_scale_max, 4\nspectrum b, blue_white_red, name CA\nshow sticks, resn AP5\ncolor green, resn AP5\norient\n\n# které zbytky chybí: porovnejte číslování se sekvencí\niterate polymer and name CA, print(resi, resn)\n\npng 1ake_bfaktory.png, width=1600, dpi=300, ray=1',
+ molstar:[
+  'Na stránce záznamu v PDBe se Mol* otevře rovnou s načtenou strukturou; ve standalone prohlížeči molstar.org/viewer použijte <i>Download Structure</i> a zadejte kód.',
+  'V pravém panelu přepněte barvení na <i>Uncertainty / Disorder</i> — to je barvení podle B-faktorů.',
+  'V <i>Measurements</i> změřte vzdálenost mezi fosfátem ligandu a nejbližším nabitým zbytkem (vyberte dva atomy, <i>Add → Distance</i>).',
+  'Obrázek uložte přes <i>Screenshot / State Snapshot</i>; snapshot si schovejte, ať se k témuž pohledu vrátíte.'],
+ out:'Jedna strana: tabulka metadat, obrázek s vyznačenými pohyblivými úseky a věta „strukturu lze použít pro X, nelze pro Y“.',
+ ask:'Proč se chybějící zbytky a vysoké B-faktory často potkávají na týchž místech — a kdy ne?'},
+
+{n:'Ú2',t:'Superpozice: RMSD, které si vyberete',topic:'k tématům 02 a 07',time:'90 min',
+ pdb:'1AKE (zavřená), 4AKE (otevřená)',
+ goal:'Na jednom proteinu ve dvou konformacích si osahat, jak moc závisí RMSD na tom, co superponujete a kolik odlehlých atomů algoritmus vyhodí.',
+ steps:[
+  'Načtěte obě struktury, nechte jen řetězec A a odstraňte vodu a ligandy.',
+  'Proložte je třemi způsoby: <code>align</code> (sekvenčně, s ořezáváním odlehlých), <code>align … cycles=0</code> (bez ořezávání) a <code>super</code> (strukturně). Zapište RMSD i počet atomů, přes které se počítalo.',
+  'Zopakujte superpozici jen přes doménu CORE a pak jen přes doménu LID. Rozdíl obou čísel je popis pohybu.',
+  'V literatuře se hranice domén udávají zhruba jako CORE 1–29, 60–121 a 160–214, AMP-vazebná doména 30–59 a LID 122–159. Ověřte si je: obarvěte strukturu podle odchylky po superpozici na CORE a podívejte se, kde odchylka skokem naroste.',
+  'Spočítejte pro tutéž dvojici TM-score (TM-align nebo US-align) a porovnejte s RMSD. Které z těch čísel byste napsali do abstraktu?'],
+ pymol:'fetch 1ake 4ake, async=0\nremove solvent\nremove not polymer\ncreate zavrena, 1ake and chain A\ncreate otevrena, 4ake and chain A\ndelete 1ake 4ake\n\n# tři různá čísla pro tutéž dvojici\nalign otevrena, zavrena              # s ořezáváním odlehlých atomů\nalign otevrena, zavrena, cycles=0    # bez ořezávání\nsuper otevrena, zavrena              # strukturní superpozice\n\n# jen doména CORE\nalign otevrena and resi 1-29+60-121+160-214, zavrena and resi 1-29+60-121+160-214\n\nhide everything\nshow cartoon\ncolor grey70, zavrena\ncolor marine, otevrena\norient',
+ molstar:[
+  'Načtěte obě struktury (dvakrát <i>Download Structure</i>) — objeví se jako dvě položky ve stromu vlevo.',
+  'Vyberte v každé struktuře polymerní řetězec a v <i>Superposition</i> panelu zvolte <i>by chains</i> a klikněte <i>Superpose</i>.',
+  'RMSD si přečtěte v <i>Log</i> panelu dole. Porovnejte ho s číslem, které dal PyMOL — a vysvětlete, proč se liší.',
+  'Zkuste <i>by atoms</i>: vyberte jen zbytky domény CORE a superponujte znovu.'],
+ out:'Tabulka šesti hodnot RMSD (tři metody × dvě množiny zbytků), TM-score a obrázek superpozice se zvýrazněnou doménou LID.',
+ ask:'Proč <code>align</code> s ořezáváním dává menší RMSD než <code>cycles=0</code> — a kdy je takové číslo ještě poctivé?'},
+
+{n:'Ú3',t:'Predikce proti experimentu',topic:'k tématu 03',time:'90 min',
+ pdb:'1AKE, 4AKE + model z AlphaFold DB',
+ goal:'Zjistit, kterou konformaci predikce vlastně zachytila, a poznat, kde se na model nedá spoléhat.',
+ steps:[
+  'Z mapování <code>/mappings/uniprot/1ake</code> zjistěte UniProt identifikátor a stáhněte odpovídající model z AlphaFold DB.',
+  'Superponujte model na zavřenou i otevřenou konformaci a zapište obě RMSD. Ke které je blíž?',
+  'Obarvěte model podle pLDDT (v souboru z AlphaFold DB je pLDDT uložené ve sloupci B-faktoru) a najděte úseky pod 70.',
+  'Prohlédněte si PAE mapu v AlphaFold DB a rozhodněte, zda model vypovídá o vzájemné poloze domén — nebo jen o jejich vnitřní stavbě.',
+  'V PDBe-KB otevřete agregovanou stránku téhož proteinu, pusťte „3D view of superposed structures“ a přidejte AlphaFold model. Porovnejte, co vám dá tenhle pohled navíc oproti dvěma souborům v PyMOLu.'],
+ pymol:'# model z AlphaFold DB stáhněte a načtěte ze souboru\nload AF-model.pdb, af\nfetch 1ake 4ake, async=0\nremove solvent\nremove not polymer\ncreate zavrena, 1ake and chain A\ncreate otevrena, 4ake and chain A\ndelete 1ake 4ake\n\nalign af, zavrena\nalign af, otevrena\n\n# pLDDT je v B-faktoru\nspectrum b, red_yellow_green, af and name CA, 50, 100\nshow cartoon\nhide everything, zavrena otevrena\norient af',
+ molstar:[
+  'V PDBe-KB najděte protein podle UniProt identifikátoru a otevřete <i>3D view of superposed structures</i>.',
+  'V pravém menu zvolte <i>load AlphaFold structure</i>; model se obarví podle pLDDT a úseky pod 70 se zobrazí průhledně.',
+  'Pod prohlížečem je PAE graf a RMSD vůči reprezentativním konformačním stavům — porovnejte je s tím, co vám vyšlo v PyMOLu.',
+  'Vyberte v modelu úsek s nízkým pLDDT a podívejte se, co je na jeho místě v experimentálních strukturách.'],
+ out:'Dvě hodnoty RMSD (vůči oběma konformacím), obrázek modelu obarveného podle pLDDT a tři tvrzení, která z modelu vyvozovat nelze.',
+ ask:'Když model sedne na jednu konformaci lépe, znamená to, že druhá je vzácnější?'},
+
+{n:'Ú4',t:'Redokování a čím se ověřuje',topic:'k tématu 04',time:'2× 90 min',
+ pdb:'3PTB (trypsin s benzamidinem), dále dle výběru',
+ goal:'Vrátit známý ligand do jeho vlastní struktury, změřit, jak moc se to povedlo, a vidět, kde se výsledek láme.',
+ steps:[
+  'Připravte receptor: odstraňte ligand a vodu (kromě těch, které se rozhodnete nechat — a zdůvodněte to), doplňte vodíky, zkontrolujte protonaci histidinů v aktivním místě.',
+  'Dokujte ligand zpět (AutoDock Vina, smina nebo jiný dostupný program) do boxu kolem původní pózy.',
+  'Změřte odchylku nejlepší pózy od krystalové. Pozor na symetrii ligandu — u benzamidinu je amidinová skupina symetrická, takže naivní RMSD atom po atomu může být zbytečně velké.',
+  'Zobrazte krystalovou a dokovanou pózu přes sebe i s vodíkovými vazbami do okolí a popište, které interakce program našel a které ne.',
+  'Zopakujte výpočet bez strukturní vody v aktivním místě a porovnejte. Změnilo se pořadí póz?'],
+ pymol:'fetch 3ptb, async=0\nselect lig, resn BEN\nselect misto, byres (polymer within 5 of lig)\n\nhide everything\nshow cartoon, polymer\ncolor grey80\nshow sticks, lig misto\ncolor yellow, lig\nutil.cnc("misto")\n\n# vodíkové vazby ligandu do okolí\ndistance hvazby, lig, misto, mode=2\n\n# dokovanou pózu načtěte a porovnejte\n# load poza.pdb, poza\n# rms_cur poza and not hydro, lig and not hydro\n\norient lig\nzoom lig, 6',
+ molstar:[
+  'Načtěte <code>3PTB</code> a v panelu komponent si nechte zobrazit ligand a jeho okolí (<i>Surroundings</i> z kontextové nabídky ligandu).',
+  'Zapněte zobrazení nekovalentních interakcí; Mol* je dopočítá a vykreslí přerušovanými čarami.',
+  'Dokovanou pózu nahrajte jako vlastní soubor (<i>Open Files</i>) a porovnejte ji s krystalovou vizuálně.',
+  'Změřte v <i>Measurements</i> vzdálenost amidinového dusíku od karboxylátu Asp189 v obou pózách.'],
+ out:'Protokol: tabulka skóre a odchylek, obrázek překryvu obou póz s vyznačenými vodíkovými vazbami, odstavec o vlivu vody a protonace.',
+ ask:'Redokování vyšlo pod 2 Å. Co to říká o tom, jak dobře program najde pózu neznámého ligandu?'},
+
+{n:'Ú5',t:'Komplex: rozhraní, ipSAE a DockQ',topic:'k tématu 06',time:'2× 90 min',
+ pdb:'1BRS (barnasa–barstar, řetězce A a D)',
+ goal:'Projít celou cestu od predikce komplexu k číslu, kterému se dá věřit — a vidět rozhraní, o kterém se ta čísla baví.',
+ steps:[
+  'Ze záznamu <code>1BRS</code> si připravte referenční komplex: řetězce A (barnasa) a D (barstar), bez vody.',
+  'Spočítejte pohřbenou plochu rozhraní a vypište zbytky, které se na něm podílejí. Kolik z nich je nabitých?',
+  'Sekvence obou řetězců nechte predikovat jako komplex (AlphaFold3 server, Boltz nebo ColabFold v multimerním režimu) a uložte si PAE.',
+  'Spočítejte ipTM a ipSAE skriptem <code>ipsae.py</code> a DockQ modelu vůči 1BRS. Zapište i prahy, se kterými jste ipSAE počítali.',
+  'Superponujte model na referenci přes barnasu a podívejte se, kam se posunul barstar. Odpovídá velikost posunu tomu, co říká DockQ?'],
+ pymol:'fetch 1brs, async=0\nremove solvent\ncreate barnasa, 1brs and chain A and polymer\ncreate barstar, 1brs and chain D and polymer\ncreate komplex, 1brs and (chain A or chain D) and polymer\ndelete 1brs\n\n# pohřbená plocha rozhraní\nset dot_solvent, 1\nset dot_density, 3\nprint("BSA =", cmd.get_area("barnasa") + cmd.get_area("barstar") - cmd.get_area("komplex"))\n\n# zbytky rozhraní\nselect rozhrani_A, byres (barnasa within 4.5 of barstar)\nselect rozhrani_D, byres (barstar within 4.5 of barnasa)\niterate rozhrani_A and name CA, print("barnasa", resi, resn)\n\nhide everything\nshow cartoon, barnasa barstar\ncolor grey70, barnasa\ncolor salmon, barstar\nshow sticks, rozhrani_A rozhrani_D\norient rozhrani_A rozhrani_D',
+ molstar:[
+  'Načtěte <code>1BRS</code> a v panelu struktury skryjte všechny řetězce kromě A a D.',
+  'Vyberte řetězec D a přes kontextovou nabídku si nechte zobrazit jeho okolí — dostanete zbytky barnasy, které tvoří rozhraní.',
+  'Predikovaný model načtěte jako vlastní soubor a superponujte ho na referenci <i>by chains</i> jen přes barnasu.',
+  'Pohled si uložte jako snapshot a vyexportujte obrázek do protokolu.'],
+ out:'Tabulka: BSA, počet zbytků rozhraní, ipTM, ipSAE (s prahem), DockQ i jeho tři složky. K tomu obrázek rozhraní a odstavec o tom, které číslo by obstálo bez znalosti reference.',
+ ask:'DockQ vyšel 0,55 a ipSAE 0,4. Které z těch čísel by vás zajímalo, kdybyste referenci neměli — a co byste z něj usoudili?'},
+
+{n:'Ú6',t:'Od jedné struktury k celému proteinu',topic:'k tématům 05 a 08',time:'90 min',
+ pdb:'libovolný protein s ≥ 10 strukturami v PDB',
+ goal:'Přestat pracovat s jedním souborem a začít s proteinem: všechny jeho struktury, jejich konformace, ligandy a to, co z nich plyne dohromady.',
+ steps:[
+  'Vyberte si protein a přes PDBe API vytáhněte seznam všech jeho struktur, jejich rozlišení, ligandy a pokrytí sekvence.',
+  'V PDBe-KB si otevřete agregovanou stránku a porovnejte, co jste skriptem vytáhli, s tím, co ukazuje ona.',
+  'Superponujte pět nejlepších struktur a najděte místa, kde se liší — jsou to smyčky, postranní řetězce, nebo celé domény?',
+  'Vyberte tvrzení z abstraktu jednoho z článků a rozhodněte, zda ho data podpírají napříč všemi strukturami, nebo jen v té jedné.',
+  'Navrhněte, kterou strukturu byste použili jako výchozí pro dokování a proč právě ji.'],
+ pymol:'# seznam kódů si vytáhněte skriptem z PDBe API (téma 08) a doplňte sem\nfetch 1ake 4ake, async=0\nremove solvent\nremove not polymer\n\n# hromadná superpozice na první strukturu\npython\nfrom pymol import cmd\nobjs = cmd.get_object_list()\nref = objs[0]\nfor o in objs[1:]:\n    print(o, cmd.align(o, ref)[0])\npython end\n\nhide everything\nshow cartoon\nspectrum count, rainbow, name CA\norient',
+ molstar:[
+  'Na agregované stránce v PDBe-KB otevřete <i>3D view of superposed structures</i> — struktury jsou už proložené a seskupené podle konformačních stavů.',
+  'Projděte seznam ligandů a podívejte se, zda se vážou do téhož místa.',
+  'Přepněte číslování na UniProt, ať odpovídá tomu, co máte ve skriptu.',
+  'Vyexportujte obrázek se všemi strukturami a jedním zvýrazněným stavem.'],
+ out:'Tabulka struktur z API, obrázek superpozice všech, a půlstrana o tom, co je v tom proteinu konstantní a co se mění.',
+ ask:'Kdy je „průměr přes všechny struktury“ zavádějící a kdy naopak jediný poctivý pohled?'}
+];
+
+host.innerHTML=''+
+'<p class="hint">Každá úloha má konkrétní záznamy z PDB, postup ve dvou prostředích a jeden výstup. Skript do PyMOLu se dá zkopírovat a vložit do příkazové řádky celý najednou; Mol* běží v prohlížeči bez instalace, takže se hodí do hodiny, PyMOL na cvičení, kde se něco počítá.</p>'+
+'<div class="btnrow" id="labBtns"></div>'+
+'<div id="labBody"></div>';
+
+var bw=document.getElementById('labBtns'),cur=0;
+LAB.forEach(function(e,i){
+  var b=document.createElement('button');b.type='button';b.className='b';
+  b.innerHTML='<b>'+e.n+'</b> · '+e.t;
+  b.addEventListener('click',function(){cur=i;show();});
+  bw.appendChild(b);
+});
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function show(){
+  var e=LAB[cur];
+  bw.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
+  var h='<div style="display:flex;flex-direction:column;gap:14px">';
+  h+='<div class="badges" style="gap:7px"><span class="chip">'+e.topic+'</span><span class="chip ghost">'+e.time+'</span><span class="chip ghost">'+e.pdb+'</span></div>';
+  h+='<h3 style="font-family:var(--display);font-size:19px">'+e.t+'</h3>';
+  h+='<p class="hint" style="font-size:15px;color:var(--ink-2)">'+e.goal+'</p>';
+  h+='<div><h4 style="margin-bottom:6px">Postup</h4><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:15px">';
+  e.steps.forEach(function(s){h+='<li>'+s+'</li>';});
+  h+='</ol></div>';
+  h+='<div class="grid2">';
+  h+='<div class="box"><div style="display:flex;align-items:baseline;gap:8px"><h4>V PyMOLu</h4>'+
+     '<button class="b" type="button" id="labCopy" style="margin-left:auto;padding:4px 9px;font-size:12px">kopírovat</button></div>'+
+     '<pre id="labCode" style="margin:0;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--ink)">'+esc(e.pymol)+'</pre></div>';
+  h+='<div class="box"><h4>V Mol*</h4><ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:14px">';
+  e.molstar.forEach(function(s){h+='<li>'+s+'</li>';});
+  h+='</ol></div>';
+  h+='</div>';
+  h+='<div class="grid2">';
+  h+='<div class="box"><h4>Co student odevzdá</h4><p class="hint">'+e.out+'</p></div>';
+  h+='<div class="box"><h4>Otázka do diskuse</h4><p class="hint">'+e.ask+'</p></div>';
+  h+='</div></div>';
+  document.getElementById('labBody').innerHTML=h;
+  var btn=document.getElementById('labCopy');
+  btn.addEventListener('click',function(){
+    var txt=LAB[cur].pymol;
+    function done(ok){btn.textContent=ok?'zkopírováno':'vyberte a zkopírujte ručně';
+      setTimeout(function(){btn.textContent='kopírovat';},2200);}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){done(true);},function(){select();});
+      }else select();
+    }catch(err){select();}
+    function select(){
+      try{
+        var r=document.createRange();r.selectNodeContents(document.getElementById('labCode'));
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        done(document.execCommand('copy'));
+      }catch(e2){done(false);}
+    }
+  });
+}
+show();
+})();
+</script>
+
+</body>
+</html>

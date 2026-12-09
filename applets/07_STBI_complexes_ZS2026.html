@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFC/STBI · Biomolecular Complexes (ZS 2026)</title>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/molstar@latest/build/mvs-stories/mvs-stories.css">
+<style>
+  :root {
+    --navy: #0E2430;
+    --teal: #0F5563;
+    --soft-teal: #D6E8ED;
+    --header-teal: #E3ECEF;
+    --surface: #F4F7F8;
+    --bg: #EDF1F2;
+    --white: #FFFFFF;
+    --border: #BCCCD6;
+    --slate: #5C6B7A;
+    --emerald: #2C7A58;
+    --soft-mint: #DBEDE4;
+    --burgundy: #B03A63;
+    --soft-blush: #F6DFE7;
+    --gold: #B07A12;
+    --soft-cream: #F6E9CC;
+    --head-font: "Cambria", "Georgia", serif;
+    --body-font: "Calibri", "Segoe UI", system-ui, sans-serif;
+    --code-font: "Consolas", ui-monospace, monospace;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--body-font);
+  }
+
+  .deck-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 18px 8px 18px;
+    box-sizing: border-box;
+  }
+
+  .slide {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1320px;
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 7px solid var(--teal);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(14, 36, 48, 0.12);
+    padding: 20px 36px 14px 36px;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: var(--navy);
+    color: var(--white);
+    border-top: 0;
+    border-left: 16px solid var(--teal);
+    justify-content: center;
+    padding: 44px 64px;
+  }
+  .cover-bar {
+    width: 96px;
+    height: 5px;
+    background: var(--gold);
+    margin-bottom: 18px;
+  }
+  .cover .eyebrow {
+    color: #8FA3B1;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-family: var(--head-font);
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.12;
+    margin: 0 0 24px 0;
+    color: var(--white);
+  }
+  .cover .sub {
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.4;
+    color: var(--soft-teal);
+    margin: 0 0 36px 0;
+  }
+  .cover .meta {
+    border-top: 1px solid #2B4B5C;
+    padding-top: 18px;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #BCCCD6;
+  }
+
+  /* Standard slide header & footer */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .slide-title {
+    font-family: var(--head-font);
+    font-size: clamp(24px, 2.5vw, 31px);
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .slide-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 0;
+  }
+  .slide-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--slate);
+    font-style: italic;
+    gap: 12px;
+  }
+  .slide-footer .num {
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Typography >= 20px for all content */
+  .t20 { font-size: 20px; line-height: 1.38; }
+  .t21 { font-size: 21px; line-height: 1.38; }
+
+  .banner {
+    background: var(--header-teal);
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--teal);
+    padding: 14px 18px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  .banner.warn { background: var(--soft-blush); border-left-color: var(--burgundy); }
+  .banner.mint { background: var(--soft-mint); border-left-color: var(--emerald); }
+  .banner.gold { background: var(--soft-cream); border-left-color: var(--gold); }
+  .banner.teal { background: var(--soft-teal); border: 1.5px solid var(--teal); border-left-width: 8px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card.top-teal { border-top: 6px solid var(--teal); }
+  .card.top-emerald { border-top: 6px solid var(--emerald); background: var(--header-teal); }
+  .card.top-gold { border-top: 6px solid var(--gold); }
+  .card.top-burgundy { border-top: 6px solid var(--burgundy); }
+  .card.left-teal { border-left: 8px solid var(--teal); background: var(--soft-teal); }
+  .card.left-mint { border-left: 8px solid var(--emerald); background: var(--soft-mint); }
+  .card.left-gold { border-left: 8px solid var(--gold); background: var(--soft-cream); }
+  .card.left-blush { border-left: 8px solid var(--burgundy); background: var(--soft-blush); }
+
+  .card h3 {
+    font-family: var(--head-font);
+    font-size: 22px;
+    margin: 0 0 4px 0;
+    color: var(--teal);
+  }
+  .card.left-mint h3, .card.top-emerald h3 { color: var(--emerald); }
+  .card.left-blush h3, .card.top-burgundy h3 { color: var(--burgundy); }
+  .card.left-gold h3, .card.top-gold h3 { color: var(--gold); }
+
+  ul.clean {
+    margin: 0;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 20px;
+    line-height: 1.38;
+  }
+  ul.clean li strong { color: var(--navy); }
+  ul.clean li span { color: var(--slate); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1 1 auto; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1 1 auto; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1 1 auto; }
+  .stack { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
+
+  /* Comparison table */
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+    line-height: 1.32;
+    flex: 1 1 auto;
+  }
+  table.cmp th {
+    background: var(--teal);
+    color: var(--white);
+    text-align: left;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+  table.cmp td {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.cmp tr:nth-child(odd) td { background: var(--surface); }
+  table.cmp tr:nth-child(even) td { background: var(--white); }
+  table.cmp td:first-child { font-weight: 700; color: var(--teal); }
+
+  /* Interactive MVS Slide 4 */
+  .mvs-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: var(--body-font);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .deck-btn {
+    font-family: var(--body-font);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--teal);
+    background: var(--soft-teal);
+    color: var(--navy);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .deck-btn:hover { background: var(--teal); color: var(--white); }
+
+  .mvs-stage {
+    flex: 1 1 auto;
+    min-height: 360px;
+    display: grid;
+    grid-template-columns: 63% 37%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .mvs-viewer-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    background: #f8fafb;
+  }
+  .mvs-viewer-wrap mvs-stories-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mvs-md-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    overflow-y: auto;
+    background: #F6F5F3;
+    border-left: 1px solid var(--border);
+    padding: 14px 16px;
+    box-sizing: border-box;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .mvs-md-wrap mvs-stories-snapshot-markdown {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mvs-status-note {
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  /* Interactive Slider on Slide 7 */
+  .sim-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--teal);
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sim-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 20px;
+  }
+  .sim-row input[type="range"] {
+    flex: 1 1 220px;
+    accent-color: var(--teal);
+    height: 8px;
+    cursor: pointer;
+  }
+  .bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .bar-track {
+    height: 16px;
+    background: #DCE4E8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill {
+    height: 100%;
+    transition: width 120ms ease;
+  }
+
+  /* Copy bar on Slide 11 */
+  .copy-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .copy-feedback {
+    font-size: 16px;
+    color: var(--emerald);
+    font-weight: 700;
+  }
+
+  /* Bottom navigation bar */
+  .nav-bar {
+    flex: 0 0 auto;
+    height: 48px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    background: #1B3949;
+    color: var(--white);
+    border: 1px solid #355C70;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-family: var(--body-font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--teal); }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-select {
+    background: #1B3949;
+    color: var(--white);
+    border: 1px solid #355C70;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-family: var(--body-font);
+    font-size: 14px;
+    max-width: 340px;
+  }
+  .progress-wrap {
+    flex: 1 1 auto;
+    max-width: 260px;
+    height: 6px;
+    background: #234252;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--soft-teal);
+    transition: width 150ms ease;
+  }
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <main class="stage">
+
+    <!-- SLIDE 1: Cover -->
+    <section class="slide cover active" data-title="1 · Title">
+      <div class="cover-bar"></div>
+      <div class="eyebrow">KFC/STBI · STRUCTURAL BIOINFORMATICS · ZS 2026</div>
+      <h1>Biomolecular Complexes:<br>Prediction, Scoring &amp; Design</h1>
+      <p class="sub">GLP-1 analogues (PDB-101 3D story) · HADDOCK → AF2-Multimer → AF3/Boltz<br>ipTM vs. ipSAE &amp; DockQ · BindCraft</p>
+      <div class="meta">
+        Karel Berka · Department of Physical Chemistry, UP Olomouc<br>
+        9 December 2026 · 30 min lecture + 60 min Lab 4 (1BRS)
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Biophysics -->
+    <section class="slide" data-title="2 · Why complexes matter">
+      <div class="eyebrow">1 · WHY COMPLEXES MATTER</div>
+      <h2 class="slide-title">Biology runs on interfaces, not monomers</h2>
+      <div class="slide-body">
+        <div class="banner">
+          <strong style="color:var(--teal)">Key shift:</strong> proteins act in assemblies — function, specificity and drug action live at the interface.
+        </div>
+        <div class="card top-teal" style="flex:1">
+          <h3>Biophysics of protein–protein interfaces</h3>
+          <ul class="clean">
+            <li><strong>Large &amp; flat:</strong> <span>1,200–2,000 Å² buried area (vs. 300–600 Å² small-molecule pockets).</span></li>
+            <li><strong>Hotspots drive ΔG:</strong> <span>conserved Trp, Tyr, Arg &amp; Asp/Glu pairs carry most binding energy.</span></li>
+            <li><strong>Dynamic adaptation:</strong> <span>loops and side chains rearrange upon binding.</span></li>
+            <li><strong>Why KFC-DD docking fails:</strong> <span>rigid grids cannot sample huge interfaces or cofolding.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Small-molecule docking belongs to KFC-DD; STBI covers macromolecular complexes</span>
+        <span class="num">2 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Drug frontiers -->
+    <section class="slide" data-title="3 · Three drug frontiers">
+      <div class="eyebrow">1 · WHY COMPLEXES MATTER</div>
+      <h2 class="slide-title">Three drug frontiers built on complexes</h2>
+      <div class="slide-body stack">
+        <div class="card left-teal">
+          <h3>1. Signalling &amp; GPCR peptide drugs</h3>
+          <div class="t20" style="color:var(--slate)">Incretin analogues (semaglutide, tirzepatide) bridge two receptor domains to trigger G-protein signalling.</div>
+        </div>
+        <div class="card left-mint">
+          <h3>2. Antibodies, nanobodies &amp; TCRs</h3>
+          <div class="t20" style="color:var(--slate)">Flexible CDR loops recognize surface epitopes — zero paired MSA across host and pathogen.</div>
+        </div>
+        <div class="card left-gold">
+          <h3>3. Molecular glues &amp; PROTACs</h3>
+          <div class="t20" style="color:var(--slate)">Small molecules induce de novo ternary interfaces (target–glue–E3 ligase) for targeted degradation.</div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Each frontier requires modelling two or more macromolecular partners together</span>
+        <span class="num">3 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: INTERACTIVE MOLVIEWSPEC STORY (PDB-101 MotM #311) -->
+    <section class="slide" data-title="4 · GLP-1 3D MolViewSpec Story" id="slide-mvs">
+      <div class="eyebrow">2 · THERAPEUTIC CASE STUDY · INTERACTIVE 3D</div>
+      <h2 class="slide-title">
+        <span>GLP-1 Receptor Agonists: PDB-101 MolViewSpec Story</span>
+        <span class="mvs-actions">
+          <button type="button" class="deck-btn" id="btn-dl-mvs">Download .mvsj</button>
+          <a class="deck-btn" href="https://pdb101.rcsb.org/motm/311" target="_blank" rel="noopener">PDB-101 MotM #311 ↗</a>
+        </span>
+      </h2>
+      <div class="slide-body">
+        <div class="mvs-stage">
+          <div class="mvs-viewer-wrap">
+            <mvs-stories-viewer></mvs-stories-viewer>
+          </div>
+          <div class="mvs-md-wrap">
+            <mvs-stories-snapshot-markdown></mvs-stories-snapshot-markdown>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>6 scenes from PDB-101 MotM #311: 6LN2 → 6X18 → 7KI0 (Semaglutide + Aib8/Lys26-WF1/Arg34) → 7FIM → 6XOX · Drag to rotate, step scenes on right</span>
+        <span class="num">4 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HADDOCK -->
+    <section class="slide" data-title="5 · HADDOCK docking">
+      <div class="eyebrow">3 · DATA-DRIVEN COMPLEX DOCKING</div>
+      <h2 class="slide-title">HADDOCK: integrative modelling of complexes</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card top-teal" style="background:var(--soft-teal)">
+            <h3>1 · it0 · Rigid + AIRs</h3>
+            <div class="t20" style="color:var(--slate)">Minimizes 6D poses using NMR, mutagenesis, or XL-MS restraints.</div>
+          </div>
+          <div class="card top-teal">
+            <h3>2 · it1 · Semi-flexible</h3>
+            <div class="t20" style="color:var(--slate)">Relaxes interface side chains, then backbone, in torsion space.</div>
+          </div>
+          <div class="card top-emerald" style="background:var(--soft-mint)">
+            <h3>3 · water · Polish</h3>
+            <div class="t20" style="color:var(--slate)">Explicit-water MD, HADDOCK score, and cluster ranking.</div>
+          </div>
+        </div>
+        <div class="banner mint">
+          <strong style="color:var(--emerald)">Strengths:</strong> uses real restraints; supports antibodies, PTMs, DNA/RNA &amp; glycans.
+        </div>
+        <div class="banner warn">
+          <strong style="color:var(--burgundy)">Limits:</strong> needs starting structures; cannot fold IDRs or large domain shifts.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Dominguez et al., JACS 2003; Honorato et al., Nature Protocols 2024 (19:3219–3241)</span>
+        <span class="num">5 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: AF2-Multimer to AF3 / Boltz -->
+    <section class="slide" data-title="6 · AF2-Multimer to AF3 / Boltz">
+      <div class="eyebrow">4 · DEEP-LEARNING COFOLDING</div>
+      <h2 class="slide-title">From AF2-Multimer to all-atom AF3 / Boltz</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card top-teal">
+            <h3>AF2-Multimer (2021)</h3>
+            <ul class="clean">
+              <li><strong>Sequences only:</strong> <span>paired + unpaired MSAs.</span></li>
+              <li><strong>Joint folding:</strong> <span>Evoformer + IPA cofolding.</span></li>
+              <li><strong>Outputs:</strong> <span>pLDDT, pTM, ipTM &amp; PAE.</span></li>
+            </ul>
+          </div>
+          <div class="card top-emerald">
+            <h3>AF3 / Boltz (2024–25)</h3>
+            <ul class="clean">
+              <li><strong>All-atom diffusion:</strong> <span>Pairformer + heavy atoms.</span></li>
+              <li><strong>Universal input:</strong> <span>peptides, ligands, DNA/RNA.</span></li>
+              <li><strong>Open models:</strong> <span>Boltz-1/2 &amp; Chai-1 run locally.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="banner warn">
+          <strong style="color:var(--burgundy)">Where cofolding fails:</strong> Unpaired MSAs (antibodies, viral), wrong stoichiometry, and hallucinated interfaces → always audit PAE.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Evans et al., 2021 (AF2-Multimer); Abramson et al., Nature 2024 (AF3); Wohlwend et al., 2024 (Boltz)</span>
+        <span class="num">6 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ipTM vs ipSAE + interactive slider -->
+    <section class="slide" data-title="7 · ipTM vs. ipSAE (Interactive)">
+      <div class="eyebrow">5 · QUALITY METRICS (NO REFERENCE)</div>
+      <h2 class="slide-title">Scoring without a reference: ipTM vs. ipSAE</h2>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:0 0 auto">
+          <div class="card left-blush">
+            <h3>ipTM (all inter-chain pairs)</h3>
+            <div class="t20">Disordered tails add high-PAE noise and pull ipTM down even when the interface is solid.</div>
+          </div>
+          <div class="card left-mint">
+            <h3>ipSAE (Dunbrack 2025)</h3>
+            <div class="t20">Averages only over pairs below a PAE cutoff (10 Å or 15 Å). Ignores IDRs — always state cutoff!</div>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="sim-row">
+            <label for="idr-slider"><strong>Disordered tail length:</strong> <span id="idr-val" style="color:var(--teal);font-weight:700">70 aa</span></label>
+            <input id="idr-slider" type="range" min="0" max="120" step="5" value="70">
+          </div>
+          <div class="bars t20">
+            <div>
+              <div><strong>ipTM:</strong> <span id="iptm-val" style="color:var(--burgundy);font-weight:700">0.46</span></div>
+              <div class="bar-track"><div id="iptm-bar" class="bar-fill" style="width:46%;background:var(--burgundy)"></div></div>
+            </div>
+            <div>
+              <div><strong>ipSAE (PAE &lt; 10 Å):</strong> <span id="ipsae-val" style="color:var(--emerald);font-weight:700">0.84</span></div>
+              <div class="bar-track"><div id="ipsae-bar" class="bar-fill" style="width:84%;background:var(--emerald)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner teal">
+          <strong style="color:var(--teal)">Full applet:</strong> open <a href="STBI-applets.html" target="_blank" style="color:var(--teal);font-weight:700">STBI-applets.html</a> → <em>"Hodnocení komplexů"</em> (live PAE matrix + DockQ).
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Dunbrack lab, bioRxiv 2025 (ipSAE); always report ipSAE with its PAE cutoff</span>
+        <span class="num">7 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: DockQ -->
+    <section class="slide" data-title="8 · DockQ with reference">
+      <div class="eyebrow">5 · QUALITY METRICS (WITH REFERENCE)</div>
+      <h2 class="slide-title">Scoring against a crystal structure: DockQ</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card top-teal">
+            <h3>Fnat</h3>
+            <div class="t20">Fraction of native interface contacts recovered in the model.</div>
+          </div>
+          <div class="card top-emerald" style="background:var(--surface)">
+            <h3>iRMSD</h3>
+            <div class="t20">Backbone RMSD of interface residues (within 10 Å).</div>
+          </div>
+          <div class="card top-burgundy">
+            <h3>LRMSD</h3>
+            <div class="t20">Ligand shift after superposing the receptor chain only.</div>
+          </div>
+        </div>
+        <div class="card left-gold">
+          <h3>CAPRI quality thresholds (DockQ ∈ [0, 1])</h3>
+          <div class="t20"><strong>&lt; 0.23 incorrect · ≥ 0.23 acceptable · ≥ 0.49 medium · ≥ 0.80 high</strong></div>
+          <div class="t20" style="color:var(--slate)">Always report Fnat, iRMSD &amp; LRMSD separately — never DockQ alone.</div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Basu &amp; Wallner, PLOS ONE 2016; Mirabello &amp; Wallner, Bioinformatics 2024 (DockQ v2)</span>
+        <span class="num">8 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BindCraft -->
+    <section class="slide" data-title="9 · BindCraft design">
+      <div class="eyebrow">6 · DE NOVO INTERFACE DESIGN</div>
+      <h2 class="slide-title">BindCraft: one-shot design of protein binders</h2>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card top-teal">
+            <h3>1 · Target</h3>
+            <div class="t20">3D target + chosen hotspots.</div>
+          </div>
+          <div class="card top-teal" style="background:var(--soft-teal)">
+            <h3>2 · AF2 backprop</h3>
+            <div class="t20">Hallucinate binder + contacts.</div>
+          </div>
+          <div class="card top-gold">
+            <h3>3 · MPNN</h3>
+            <div class="t20">SolubleMPNN sequence design.</div>
+          </div>
+          <div class="card top-emerald" style="background:var(--soft-mint)">
+            <h3>4 · QC filter</h3>
+            <div class="t20">AF2 + PyRosetta ipTM / dG.</div>
+          </div>
+        </div>
+        <div class="card left-mint">
+          <h3>Why BindCraft matters (Nature 2025)</h3>
+          <ul class="clean">
+            <li><strong>10–100% experimental hit rates</strong> <span>testing only ~10–100 designs per target.</span></li>
+            <li><strong>Filters rely on AF2 interface confidence (ipTM/PAE)</strong> <span>— check them critically!</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Pacesa et al., Nature 2025, 646(8084):483–492 (doi:10.1038/s41586-025-09429-6)</span>
+        <span class="num">9 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Comparison table -->
+    <section class="slide" data-title="10 · Method comparison">
+      <div class="eyebrow">7 · CHOOSING THE RIGHT TOOL</div>
+      <h2 class="slide-title">Which method for which complex problem?</h2>
+      <div class="slide-body">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th style="width:22%">Method</th>
+              <th style="width:41%">Best for</th>
+              <th style="width:37%">Watch out for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HADDOCK2.4</td>
+              <td>Restraints (NMR/XL-MS), Ab–Ag, PTMs</td>
+              <td>Needs 3D models; no big fold shift</td>
+            </tr>
+            <tr>
+              <td>AF2-Multimer</td>
+              <td>Natural PPIs with paired MSAs</td>
+              <td>Fails on unpaired MSAs (Ab, viral)</td>
+            </tr>
+            <tr>
+              <td>AF3 / Boltz</td>
+              <td>Peptides (GLP-1), ligands, DNA/RNA</td>
+              <td>Hallucinations — check PAE/ipSAE</td>
+            </tr>
+            <tr>
+              <td>BindCraft</td>
+              <td>De novo nanomolar protein binders</td>
+              <td>Compute-heavy; verify in wet lab</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>Predict with cofolding, constrain with HADDOCK, audit with PAE/ipSAE, design with BindCraft</span>
+        <span class="num">10 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Today's 60-min Lab 4 (NO exam mention!) -->
+    <section class="slide" data-title="11 · Today's 60-min Lab 4">
+      <div class="eyebrow">8 · TODAY'S PRACTICAL (60 MIN)</div>
+      <h2 class="slide-title">
+        <span>Lab 4: 1BRS barnase–barstar complex</span>
+        <span class="copy-row">
+          <button type="button" class="deck-btn" data-copy="fasta-nat">Copy 1BRS FASTA</button>
+          <button type="button" class="deck-btn" data-copy="fasta-idr">Copy +70aa IDR FASTA</button>
+          <button type="button" class="deck-btn" data-copy="pymol-bsa">Copy PyMOL BSA</button>
+          <span class="copy-feedback" id="copy-msg"></span>
+        </span>
+      </h2>
+      <div class="slide-body stack">
+        <div class="card left-teal">
+          <h3>0–8 min · Start predictions first</h3>
+          <div class="t20">Pairs submit native 1BRS (A+D) &amp; +70 aa IDR tail on AF3 / Boltz.</div>
+        </div>
+        <div class="card" style="border-left:8px solid var(--teal)">
+          <h3>8–23 min · PyMOL reference 1BRS</h3>
+          <div class="t20">Extract chains A+D (why?), compute BSA &amp; charged interface.</div>
+        </div>
+        <div class="card left-mint">
+          <h3>23–45 min · Applet &amp; ipsae.py</h3>
+          <div class="t20">Compare ipTM vs. ipSAE (10 Å &amp; 15 Å cutoffs), pDockQ &amp; LIS.</div>
+        </div>
+        <div class="card left-gold">
+          <h3>45–60 min · DockQ &amp; superposition</h3>
+          <div class="t20">Decompose Fnat, iRMSD, LRMSD; align on barnase alone.</div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Files: STBI-LAB4-complexes-60min.pdf, 1BRS_complex_sequences.fasta, STBI-applets.html</span>
+        <span class="num">11 / 11</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="nav-bar" aria-label="Slide navigation">
+    <div class="nav-group">
+      <button type="button" class="nav-btn" id="btn-prev">← Prev</button>
+      <button type="button" class="nav-btn" id="btn-next">Next →</button>
+      <select class="nav-select" id="slide-select" aria-label="Jump to slide"></select>
+    </div>
+    <div class="progress-wrap" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill" style="width:9%"></div>
+    </div>
+    <div class="nav-group">
+      <span id="nav-counter">1 / 11</span>
+      <button type="button" class="nav-btn" id="btn-fs">Fullscreen (F)</button>
+    </div>
+  </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/molstar@latest/build/mvs-stories/mvs-stories.js"></script>
+<script>
+(function () {
+  var GLP1_MVS_STORY = {"kind": "multiple", "metadata": {"title": "GLP-1 Receptor Agonists — PDB-101 MotM #311", "timestamp": "2026-12-08T19:39:30Z", "version": "1"}, "snapshots": [{"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/6ln2.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}]}, {"kind": "label", "params": {"text": "Inactive GLP-1R (closed ECD)"}}, {"kind": "focus", "params": {}}]}]}]}]}]}, "metadata": {"key": "inactive_6ln2", "title": "1 · Inactive GLP-1R (PDB 6LN2)", "description": "# Inactive GLP-1 Receptor (`6LN2`)\n\nBased on **RCSB PDB-101 Molecule of the Month #311** (*GLP-1 Receptor Agonists*, Nov 2025).\n\n- **Closed resting state:** Without an agonist, the extracellular domain (**ECD**) folds down onto the 7-transmembrane (**7TM**) bundle.\n- **Intracellular side is locked:** Tight contacts between transmembrane helices block G-protein binding.\n\n*Wu et al., Nat Commun 2020*", "linger_duration_ms": 8000, "transition_duration_ms": 600}}, {"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/6x18.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "R"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#D81B60"}}]}, {"kind": "label", "params": {"text": "Native GLP-1"}}, {"kind": "focus", "params": {}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#D49B2A"}}]}, {"kind": "label", "params": {"text": "Gαs"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "B"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "G"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}]}]}]}]}, "metadata": {"key": "glp1_6x18", "title": "2 · Native GLP-1 + Gs (PDB 6X18)", "description": "# Native GLP-1 Activates GLP-1R (`6X18`)\n\n- **Two-domain bridge:** GLP-1 (pink) opens the **ECD** and inserts its N-terminus deep into the **7TM** core.\n- **Signal transduction:** TM6 swings outward on the intracellular face, recruiting the **Gs heterotrimer** (**Gαs** gold, **Gβγ** slate) to drive cAMP and insulin release.\n- **Why engineer a drug?** Native GLP-1 is cleaved by **DPP-4** and cleared within ~2 minutes.\n\n*Zhang et al., Mol Cell 2020*", "linger_duration_ms": 8000, "transition_duration_ms": 600}}, {"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/7ki0.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "R"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}]}, {"kind": "label", "params": {"text": "GLP-1R"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#C2185B"}}]}, {"kind": "label", "params": {"text": "Semaglutide"}}, {"kind": "focus", "params": {}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#D49B2A"}}]}, {"kind": "label", "params": {"text": "Gαs"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "B"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "G"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}]}]}]}]}, "metadata": {"key": "semaglutide_7ki0", "title": "3 · Semaglutide Complex (PDB 7KI0)", "description": "# Semaglutide–GLP-1R–Gs Complex (`7KI0`)\n\n**Semaglutide** (*Ozempic, Wegovy, Rybelsus*) shares **94% sequence identity** with human GLP-1 while extending half-life from ~2 minutes to **~1 week**.\n\n- **GLP-1R** (teal) adopts the same active open conformation.\n- **Semaglutide** (magenta) bridges the ECD and 7TM pockets.\n- **Gs trimer** (gold / slate) remains fully coupled.\n\n*Zhang et al., Cell Rep 2021*", "linger_duration_ms": 8000, "transition_duration_ms": 600}}, {"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/7ki0.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "R"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}, {"kind": "opacity", "params": {"opacity": 0.4}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#C2185B"}}]}, {"kind": "focus", "params": {}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P", "beg_auth_seq_id": 8, "end_auth_seq_id": 8}}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#E69F00"}}]}, {"kind": "label", "params": {"text": "Aib8 (blocks DPP-4)"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P", "beg_auth_seq_id": 26, "end_auth_seq_id": 26}}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#2C7A58"}}]}, {"kind": "label", "params": {"text": "Lys26 (C18 tether site)"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P", "label_comp_id": "WF1"}}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#2C7A58"}}]}, {"kind": "label", "params": {"text": "Spacer → C18 albumin tether"}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P", "beg_auth_seq_id": 34, "end_auth_seq_id": 34}}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#2B8CBE"}}]}, {"kind": "label", "params": {"text": "Arg34 (K34R)"}}]}]}]}]}]}, "metadata": {"key": "semaglutide_mods_7ki0", "title": "4 · Semaglutide Engineering (PDB 7KI0)", "description": "# Three Key Edits in Semaglutide (`7KI0`)\n\nReceptor shown at 40% opacity to reveal the engineered peptide:\n\n1. **Aib8** (amber): α-aminoisobutyric acid blocks **DPP-4** proteolytic cleavage.\n2. **Lys26 + Spacer (`WF1`)** (green): links a **C18 fatty diacid** that binds **serum albumin**, slowing renal clearance without clashing with GLP-1R.\n3. **Arg34 (`K34R`)** (blue): removes the competing lysine so acylation occurs selectively at Lys26.", "linger_duration_ms": 8000, "transition_duration_ms": 600}}, {"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/7fim.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "R"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "P"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#7B4EA3"}}]}, {"kind": "label", "params": {"text": "Tirzepatide (dual agonist)"}}, {"kind": "focus", "params": {}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#D49B2A"}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "B"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "G"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.75}}]}]}]}]}]}]}, "metadata": {"key": "tirzepatide_7fim", "title": "5 · Dual Agonist Tirzepatide (PDB 7FIM)", "description": "# Dual GLP-1R / GIPR Agonist (`7FIM`)\n\n**Tirzepatide** (*Mounjaro, Zepbound*) blends sequence motifs of both **GLP-1** and **GIP** incretins.\n\n- **Conserved two-domain activation:** Stabilizes the same active GLP-1R–Gs state while also engaging **GIP receptors**.\n- Next-generation **triple agonists** (e.g. retatrutide, `8YW3`) extend interface tuning across GLP-1R, GIPR, and glucagon receptors.\n\n*Zhao et al., 2022 / PDB-101 MotM #311*", "linger_duration_ms": 8000, "transition_duration_ms": 600}}, {"root": {"kind": "root", "children": [{"kind": "download", "params": {"url": "https://www.ebi.ac.uk/pdbe/entry-files/6xox.bcif"}, "children": [{"kind": "parse", "params": {"format": "bcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [{"kind": "component", "params": {"selector": {"auth_asym_id": "R"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#0F5563"}}, {"kind": "opacity", "params": {"opacity": 0.6}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "R", "label_comp_id": "V6G"}}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#E65100"}}]}, {"kind": "label", "params": {"text": "Orforglipron (small molecule)"}}, {"kind": "focus", "params": {}}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#D49B2A"}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "B"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.65}}]}]}, {"kind": "component", "params": {"selector": {"auth_asym_id": "G"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6F8494"}}, {"kind": "opacity", "params": {"opacity": 0.65}}]}]}]}]}]}]}, "metadata": {"key": "orforglipron_6xox", "title": "6 · Oral Small Molecule Orforglipron (PDB 6XOX)", "description": "# Small-Molecule Oral Mimic (`6XOX`)\n\nPeptide drugs generally require injection (oral semaglutide has very low bioavailability).\n\n- **Orforglipron** (`V6G`, orange) binds high inside the **7TM helical bundle** — no ECD bridge required!\n- **Fewer contacts, distinct state:** Triggers Gs signalling through a smaller, druggable small-molecule pocket (also contrasted in PDB-101 with danuglipron `6X1A`).", "linger_duration_ms": 8000, "transition_duration_ms": 600}}]};
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var mvsLoaded = false;
+
+  var btnPrev = document.getElementById('btn-prev');
+  var btnNext = document.getElementById('btn-next');
+  var sel = document.getElementById('slide-select');
+  var counter = document.getElementById('nav-counter');
+  var prog = document.getElementById('progress-fill');
+  var btnFs = document.getElementById('btn-fs');
+
+  slides.forEach(function (s, idx) {
+    var opt = document.createElement('option');
+    opt.value = String(idx);
+    opt.textContent = s.getAttribute('data-title') || ('Slide ' + (idx + 1));
+    sel.appendChild(opt);
+  });
+
+  function ensureMvsReady() {
+    if (typeof window.mvsStories === 'undefined') return;
+    if (!mvsLoaded) {
+      mvsLoaded = true;
+      requestAnimationFrame(function () {
+        try {
+          window.mvsStories.loadFromData(GLP1_MVS_STORY, { format: 'mvsj' });
+        } catch (err) {
+          console.error('mvsStories.loadFromData error:', err);
+        }
+        setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 150);
+        setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 500);
+      });
+    } else {
+      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 100);
+      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 350);
+    }
+  }
+
+  function showSlide(index, updateHash) {
+    if (index < 0) index = 0;
+    if (index >= total) index = total - 1;
+    current = index;
+    slides.forEach(function (s, i) {
+      s.classList.toggle('active', i === current);
+    });
+    sel.value = String(current);
+    counter.textContent = (current + 1) + ' / ' + total;
+    prog.style.width = (((current + 1) / total) * 100).toFixed(1) + '%';
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    if (updateHash !== false) {
+      history.replaceState(null, '', '#' + (current + 1));
+    }
+    if (slides[current].id === 'slide-mvs') {
+      ensureMvsReady();
+    }
+  }
+
+  btnPrev.addEventListener('click', function () { showSlide(current - 1); });
+  btnNext.addEventListener('click', function () { showSlide(current + 1); });
+  sel.addEventListener('change', function () { showSlide(parseInt(sel.value, 10) || 0); });
+
+  btnFs.addEventListener('click', function () {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen && document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      showSlide(current - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      btnFs.click();
+    }
+  });
+
+  // Download .mvsj button on Slide 4
+  var btnDl = document.getElementById('btn-dl-mvs');
+  if (btnDl) {
+    btnDl.addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(GLP1_MVS_STORY, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'glp1_semaglutide_pdb101.mvsj';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // Interactive ipTM vs ipSAE disorder slider on Slide 7
+  var idrSlider = document.getElementById('idr-slider');
+  var idrVal = document.getElementById('idr-val');
+  var iptmVal = document.getElementById('iptm-val');
+  var ipsaeVal = document.getElementById('ipsae-val');
+  var iptmBar = document.getElementById('iptm-bar');
+  var ipsaeBar = document.getElementById('ipsae-bar');
+  function updateIdrSim() {
+    var tail = parseInt(idrSlider.value, 10);
+    idrVal.textContent = tail + ' aa';
+    // Ordered complex has 110 + 89 = 199 residues; adding disordered tail dilutes global ipTM
+    var fracOrdered = 199 / (199 + tail);
+    var iptm = 0.85 * Math.pow(fracOrdered, 2.05);
+    var ipsae = 0.85 - 0.015 * (tail / 120);
+    iptmVal.textContent = iptm.toFixed(2);
+    ipsaeVal.textContent = ipsae.toFixed(2);
+    iptmBar.style.width = Math.round(iptm * 100) + '%';
+    ipsaeBar.style.width = Math.round(ipsae * 100) + '%';
+  }
+  if (idrSlider) {
+    idrSlider.addEventListener('input', updateIdrSim);
+    updateIdrSim();
+  }
+
+  // Copy snippets on Slide 11
+  var SNIPPETS = {
+    'fasta-nat': ">1BRS_A|Barnase (110 aa)\nAQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTSGFRNSDRILYSSDWLIYKTTDHYQTFTKIR\n>1BRS_D|Barstar (89 aa)\nKKAVINGEQIRSISDLHQTLKKELALPEYYGENLDALWDALTGWVEYPLVLEWRQFEQSKQLTENGAESVLQVFREAKAEGADITIILS",
+    'fasta-idr': ">1BRS_A|Barnase (110 aa)\nAQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTSGFRNSDRILYSSDWLIYKTTDHYQTFTKIR\n>1BRS_D_IDR70|Barstar_with_70aa_disordered_tail (159 aa)\nKKAVINGEQIRSISDLHQTLKKELALPEYYGENLDALWDALTGWVEYPLVLEWRQFEQSKQLTENGAESVLQVFREAKAEGADITIILSGGSGGSGGSQSGTSGSGSGGSGGSNGSQSGSGSGGSGGSQSGTSGSGSGGSGGSNGSQSGSGSGGSGGS",
+    'pymol-bsa': "fetch 1brs, async=0; remove solvent\ncreate barnase, 1brs and chain A and polymer\ncreate barstar, 1brs and chain D and polymer\ncreate complex, 1brs and (chain A or chain D) and polymer\ndelete 1brs; set dot_solvent, 1; set dot_density, 3\nprint(\"BSA =\", cmd.get_area(\"barnase\") + cmd.get_area(\"barstar\") - cmd.get_area(\"complex\"))"
+  };
+  var copyMsg = document.getElementById('copy-msg');
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-copy');
+      if (navigator.clipboard && SNIPPETS[key]) {
+        navigator.clipboard.writeText(SNIPPETS[key]).then(function () {
+          copyMsg.textContent = 'Copied!';
+          setTimeout(function () { copyMsg.textContent = ''; }, 1800);
+        });
+      }
+    });
+  });
+
+  // Initial slide from hash
+  var hashMatch = /^#(\d+)$/.exec(window.location.hash || '');
+  var startIdx = hashMatch ? (parseInt(hashMatch[1], 10) - 1) : 0;
+  showSlide(startIdx, false);
+})();
+</script>
+</body>
+</html>

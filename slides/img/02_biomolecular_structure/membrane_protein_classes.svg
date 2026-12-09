@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="820" height="290" fill="#ffffff"/>
+  <text x="410.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Classification of Membrane Proteins Across the Lipid Bilayer</text>
+<rect x="40" y="125" width="740" height="90" fill="#FEF3C7" stroke="#ED7D31" stroke-width="2" rx="8"/>
+<text x="410" y="175" text-anchor="middle" font-size="14" fill="#ED7D31" font-weight="bold">Hydrophobic Lipid Bilayer Core (~30 Å)</text>
+<rect x="70" y="80" width="190" height="180" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="165.0" y="155.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">Integral TM</text>
+<text x="165.0" y="209.6" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">α-helical / β-barrel spans bilayer</text>
+<rect x="315" y="165" width="190" height="95" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="410.0" y="204.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Lipid-anchored / Monotopic</text>
+<text x="410.0" y="233.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Covalent lipid / interfacial helix</text>
+<rect x="560" y="60" width="190" height="65" rx="10" fill="#F5F8FA" stroke="#44546A" stroke-width="2"/>
+<text x="655.0" y="87.3" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#44546A">Peripheral</text>
+<text x="655.0" y="106.8" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Electrostatic / transient</text>
+</svg>

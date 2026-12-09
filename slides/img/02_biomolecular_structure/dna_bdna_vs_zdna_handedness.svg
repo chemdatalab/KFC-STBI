@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">DNA Helical Handedness: Right-Handed B-DNA vs. Left-Handed Z-DNA</text>
+<rect x="40" y="65" width="320" height="145" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="200.0" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Right-handed (B-DNA, PDB 1BNA)</text>
+<text x="200.0" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Strands climb to the right in front; ~10.5 bp/turn</text>
+<rect x="400" y="65" width="320" height="145" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="560.0" y="125.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Left-handed (Z-DNA, PDB 4OCB)</text>
+<text x="560.0" y="169.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Zig-zag backbone climbs to the left; alternating syn/anti</text>
+</svg>

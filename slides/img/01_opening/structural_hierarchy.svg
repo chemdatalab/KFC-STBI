@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" style="font-family:Calibri,Arial,sans-serif;background:#ffffff">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#44546A"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#006BAB"/></marker><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7D31"/></marker></defs>
+  <rect x="0" y="0" width="880" height="220" fill="#ffffff"/>
+  <text x="440.0" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#006BAB">Structural Hierarchy in Biomolecules</text>
+<rect x="20" y="70" width="175" height="95" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="107.5" y="109.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">1° Primary</text>
+<text x="107.5" y="138.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Amino acid / nt sequence</text>
+<line x1="195" y1="117" x2="235" y2="117" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="235" y="70" width="175" height="95" rx="10" fill="#EFF6FF" stroke="#006BAB" stroke-width="2"/>
+<text x="322.5" y="109.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#006BAB">2° Secondary</text>
+<text x="322.5" y="138.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">α-helices, β-sheets, stems</text>
+<line x1="410" y1="117" x2="450" y2="117" stroke="#006BAB" stroke-width="2.4" marker-end="url(#arrB)"/>
+<rect x="450" y="70" width="185" height="95" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
+<text x="542.5" y="109.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">3° Tertiary</text>
+<text x="542.5" y="138.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">3D domain fold</text>
+<line x1="635" y1="117" x2="675" y2="117" stroke="#ED7D31" stroke-width="2.4" marker-end="url(#arrO)"/>
+<rect x="675" y="70" width="185" height="95" rx="10" fill="#ECFDF5" stroke="#2E7D32" stroke-width="2"/>
+<text x="767.5" y="109.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">4° Quaternary</text>
+<text x="767.5" y="138.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Multi-chain complexes</text>
+</svg>
