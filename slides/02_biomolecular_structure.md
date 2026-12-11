@@ -16,11 +16,13 @@ Biomolecules and how to understand their structures
 Karel Berka
 Miroslav Krepl
 
-1
 
 ---
 
 ## Biomolecules
+
+<div class="cols">
+<div>
 
 - proteins
 - NA – DNA, RNA
@@ -28,12 +30,17 @@ Miroslav Krepl
 - polysaccharides
 - Small molecules (hormones, drugs)
 
+</div>
+<div>
+
 ![](img/02_biomolecular_structure/s04_img01.webp)
 
 ![](img/02_biomolecular_structure/bdna_1bna_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1BNA, CC BY 4.0)</span>
 
-- 2
+</div>
+</div>
+
 
 ---
 
@@ -44,7 +51,6 @@ Miroslav Krepl
 
 - Structural Hierarchy
 
-- 3
 
 <!--
 - pokracovat Lehninger, str. 116
@@ -70,7 +76,6 @@ Miroslav Krepl
 
 - http://cs.wikipedia.org/wiki/Soubor:ProteinStructures.png
 
-- 4
 
 ---
 
@@ -80,7 +85,6 @@ Miroslav Krepl
 ![](img/02_biomolecular_structure/amino_acids_20_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-- 5
 
 ---
 
@@ -100,23 +104,30 @@ Miroslav Krepl
 ![](img/02_biomolecular_structure/polypeptide_repeat_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-- 6
 
 ---
+
+<div class="cols">
+<div>
 
 - Secondary structure of Proteins
 
 - Local folding
 - Secondary structure depends on amino acid sequence
-  - -helix
+  - α-helix
   - 3-10 helix
   - β-sheet
   - β-turn, loop
 
+</div>
+<div>
+
 ![](img/02_biomolecular_structure/backbone_torsions_phi_psi.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 7
+</div>
+</div>
+
 
 ---
 
@@ -125,11 +136,9 @@ Miroslav Krepl
 - Which region of the Ramachandran plot do collagen and many disordered segments occupy?
 
 
-
 - A
 
 - The α region, φ ≈ −60°, ψ ≈ −45°.
-
 
 
 - B
@@ -137,11 +146,9 @@ Miroslav Krepl
 - The polyproline II region, φ ≈ −75°, ψ ≈ +145°.
 
 
-
 - C
 
 - The left-handed α region, φ ≈ +57°, ψ ≈ +47°.
-
 
 
 - D
@@ -160,17 +167,14 @@ Miroslav Krepl
 - What the other three answers mean
 
 
-
 - A
 
 - That is the right-handed α-helix — compact, with internal hydrogen bonds.
 
 
-
 - C
 
 - Sterically unfavourable for L-amino acids; found mostly at glycines and in tight turns.
-
 
 
 - D
@@ -205,7 +209,6 @@ Miroslav Krepl
 
 - Ramachandran plot
 
-- 8
 
 ---
 
@@ -226,7 +229,6 @@ Miroslav Krepl
 - ----
 - Total number of residues 198
 
-- 9
 
 ---
 
@@ -235,11 +237,9 @@ Miroslav Krepl
 - A loop has B-factors around 90 Å², the rest of the protein around 20 Å². What does that most likely mean?
 
 
-
 - A
 
 - The crystallographer made a mistake there.
-
 
 
 - B
@@ -247,11 +247,9 @@ Miroslav Krepl
 - The atoms of that loop are smeared — they move, or occupy several positions in the crystal.
 
 
-
 - C
 
 - The loop is charged, hence the high B-factors.
-
 
 
 - D
@@ -270,17 +268,14 @@ Miroslav Krepl
 - What the other three answers mean
 
 
-
 - A
 
 - A high B-factor describes the data, not an error; every well-refined structure has mobile regions.
 
 
-
 - C
 
 - Charge does not set B-factors; the correlation with exposed charged residues is indirect.
-
 
 
 - D
@@ -303,14 +298,11 @@ Miroslav Krepl
 - Necessary for FUNCTION
 - domains
 
-- 10
 
 ---
 
-![](img/02_biomolecular_structure/s18_img12.webp)
-
-![](img/02_biomolecular_structure/s18_img13.webp)
-<span class="cite">Cuff A L et al., Nucleic Acids Research 2011;39:D420-D426 (OUP Open Access, CC BY-NC 2.5)</span>
+<div class="cols">
+<div>
 
 - Cuff A L et al. Nucl. Acids Res. 2011;39:D420-D426
 
@@ -325,7 +317,17 @@ Miroslav Krepl
 
 - ‘CATHerine wheels’.
 
-- 11
+</div>
+<div>
+
+![](img/02_biomolecular_structure/s18_img12.webp)
+
+![](img/02_biomolecular_structure/s18_img13.webp)
+<span class="cite">Cuff A L et al., Nucleic Acids Research 2011;39:D420-D426 (OUP Open Access, CC BY-NC 2.5)</span>
+
+</div>
+</div>
+
 
 <!--
 ‘CATHerine wheels’. Segments are coloured according to class, namely pink (mainly α), yellow (mainly β), green (αβ) and brown (little secondary structure). The size of each of the segments represents the proportion of structures within any given architecture (inner circle) or fold group (outer circle). (a) The distribution of all non-homologous structures (2386) within CATH v3.3. Superfolds are represented as MOLSCRIPTS adjacent to the wheel. (b) The distribution of the 223 new non-homologous structures in CATH v3.3 (when compared with CATH v3.2).
@@ -338,11 +340,9 @@ Miroslav Krepl
 - The asymmetric unit contains four copies of chain A. Is the protein a tetramer?
 
 
-
 - A
 
 - Yes — the number of copies in the file defines the oligomeric state.
-
 
 
 - B
@@ -350,11 +350,9 @@ Miroslav Krepl
 - No. Without further evidence you do not know; the biological assembly has to be established separately.
 
 
-
 - C
 
 - No — the protein is a monomer and the other copies are crystallisation artefacts.
-
 
 
 - D
@@ -373,17 +371,14 @@ Miroslav Krepl
 - What the other three answers mean
 
 
-
 - A
 
 - The asymmetric unit is a crystallographic quantity: it may hold several copies, or half a dimer.
 
 
-
 - C
 
 - The opposite extreme. A crystal interface may or may not be biologically relevant.
-
 
 
 - D
@@ -407,8 +402,8 @@ Miroslav Krepl
 
 ---
 
-![](img/02_biomolecular_structure/hemoglobin_1hho_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1HHO, CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Petsko, Ringe – Protein structure and function
 
@@ -429,7 +424,15 @@ Miroslav Krepl
     - aktin,
     - virové kapsidy
 
-- 13
+</div>
+<div>
+
+![](img/02_biomolecular_structure/hemoglobin_1hho_pdbe.png)
+<span class="cite">EMBL-EBI PDBe (1HHO, CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -445,6 +448,9 @@ Miroslav Krepl
 
 ## Nucleic Acids (NA)
 
+<div class="cols">
+<div>
+
 - Primary structure
   - sequence of NA basis in chains
 - Secondary structure
@@ -456,10 +462,15 @@ Miroslav Krepl
     - DNA in chromatin
     - Interaction of RNA units in ribosome or spliceosome.
 
+</div>
+<div>
+
 ![](img/02_biomolecular_structure/s24_img17.png)
 <span class="cite">Wikimedia Commons File:Nucleotides_1.svg (Public Domain)</span>
 
-- 15
+</div>
+</div>
+
 
 ---
 
@@ -475,12 +486,11 @@ Miroslav Krepl
 
 - http://www.umass.edu/molvis/tutorials/dna/, http://ich.vscht.cz/~svozil/teaching.html
 
-- 16
 
 ---
 
-![](img/02_biomolecular_structure/s26_img19.webp)
-<span class="cite">Wikimedia Commons File:Desoxyadenosin.svg by NEUROtiker (Public Domain simple chemical formula)</span>
+<div class="cols">
+<div>
 
 - O3‘
 
@@ -496,7 +506,15 @@ Miroslav Krepl
 
 - Nucleoside
 
-- 17
+</div>
+<div>
+
+![](img/02_biomolecular_structure/s26_img19.webp)
+<span class="cite">Wikimedia Commons File:Desoxyadenosin.svg by NEUROtiker (Public Domain simple chemical formula)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -505,7 +523,6 @@ Miroslav Krepl
 - nucleosides are interconnected by phospohodiester bond
 - nucleotide monophosphate
 
-- 18
 
 ---
 
@@ -525,7 +542,6 @@ Miroslav Krepl
 ![](img/02_biomolecular_structure/dna_major_minor_groove.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 19
 
 ---
 
@@ -535,7 +551,6 @@ Miroslav Krepl
 ![](img/02_biomolecular_structure/dna_helical_parameters_3dna.svg)
 <span class="cite">Own schematic based on Lu & Olson (CC BY 4.0)</span>
 
-- 20
 
 ---
 
@@ -549,7 +564,6 @@ Miroslav Krepl
 
 ![](img/02_biomolecular_structure/s30_img25.png)
 
-- 21
 
 ---
 
@@ -560,7 +574,6 @@ Miroslav Krepl
 
 ![](img/02_biomolecular_structure/s31_img27.png)
 
-- 22
 
 ---
 
@@ -578,14 +591,11 @@ Miroslav Krepl
 - same side – endo
 - opposite side – exo
 
-- 23
 
 ---
 
-![](img/02_biomolecular_structure/s33_img32.webp)
-
-![](img/02_biomolecular_structure/s33_img33.webp)
-<span class="cite">Maderia M et al., Nucleic Acids Research 2007;35:1978-1991 (OUP Open Access, CC BY-NC 2.0 UK)</span>
+<div class="cols">
+<div>
 
 - Maderia M et al. Nucl. Acids Res. 2007;35:1978-1991
 
@@ -593,7 +603,17 @@ Miroslav Krepl
 
 - Pseudorotational cycle for furanose ring puckers.
 
-- 24
+</div>
+<div>
+
+![](img/02_biomolecular_structure/s33_img32.webp)
+
+![](img/02_biomolecular_structure/s33_img33.webp)
+<span class="cite">Maderia M et al., Nucleic Acids Research 2007;35:1978-1991 (OUP Open Access, CC BY-NC 2.0 UK)</span>
+
+</div>
+</div>
+
 
 <!--
 Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for standard nucleosides are typically either in the ‘Northern’ or ‘Southern’ hemispheres (illustrated by blue cones). Depictions of the N and S conventions along with the structure of an LNA monomer are shown. The pseudorotational positions for the N-MCT and S-MCT analogs are shown on the left half of the wheel.
@@ -601,8 +621,8 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 ---
 
-![](img/02_biomolecular_structure/s34_img34.png)
-<span class="cite">Wikimedia Commons File:DNA_chemical_structure.svg by Madprime (CC BY-SA 3.0)</span>
+<div class="cols">
+<div>
 
 - AATCGCTA
 - TTAGCGAT
@@ -619,7 +639,15 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - DNA Double helix
 
-- 25
+</div>
+<div>
+
+![](img/02_biomolecular_structure/s34_img34.png)
+<span class="cite">Wikimedia Commons File:DNA_chemical_structure.svg by Madprime (CC BY-SA 3.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -656,7 +684,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - Types of DNA
 
-- 27
 
 ---
 
@@ -673,7 +700,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
   - It is commonly believed to provide torsional strain relief (supercoiling) while DNA transcription occurs.
   - The potential to form a Z-DNA structure also correlates with regions of active transcription.
 
-- 28
 
 <!--
 - A comparison of regions with a high sequence-dependent, predicted propensity to form Z-DNA in human chromosome 22 with a selected set of known gene transcription sites suggests there is a correlation. (Champ PC, Maurice S, Vargason JM, Camp T, Ho PS (2004). "Distributions of Z-DNA and nuclear factor I in human chromosome 22: a model for coupled transcriptional regulation". Nucleic Acids Res. 32 (22): 6501–6510. doi:10.1093/nar/gkh988)
@@ -703,7 +729,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
   - circular and fairly large (120 – 160 kbp), with only 120 genes
   - inheritance is either maternal, or paternal
 
-- 30
 
 ---
 
@@ -725,7 +750,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - terciární struktura
 
-- 31
 
 ---
 
@@ -750,7 +774,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 - hammerhead ribozyme
 - 2GOZ
 
-- 32
 
 ---
 
@@ -761,7 +784,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-- 33
 
 ---
 
@@ -777,7 +799,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-- 34
 
 ---
 
@@ -789,7 +810,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - Mokdad A , Leontis N B Bioinformatics 2006;22:2168-2170
 
-- 35
 
 ---
 
@@ -807,7 +827,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 ![](img/02_biomolecular_structure/rna_tetraloop_1zih_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1ZIH GCAA tetraloop, CC BY 4.0)</span>
 
-- 36
 
 <!--
 RNA backbone with dihedral angles labeled and divisions into suite, nucleotide (residue), and dinucleotide marked. The modular heminucleotide units are shown along the right edge, which receive letter or number designations in the new nomenclature.
@@ -827,7 +846,6 @@ RNA backbone with dihedral angles labeled and divisions into suite, nucleotide (
 ![](img/02_biomolecular_structure/s46_img56.webp)
 <span class="cite">Hsiao C et al., Nucleic Acids Research 2006;34:1481-1491 (OUP Open Access non-commercial)</span>
 
-- 37
 
 <!--
 Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of position of DevLS. Insertion positions are indicated in red text. Deletion positions are indicated in green text. The positions of deleted residues are marked by underscores. Number of occurrences is indicated in black, with line widths proportional to frequency. There are eight groups (boxed). The residue number of the first residue and the sequence is given for each tetraloop. The consensus sequence for the s-Tl and d2-Tl tetraloops are indicated by a sequence Logo representation (53). Entries 196, 671, 873 were described by Huang (46). These were not detected by our methods and are outliers in conformation and molecular interactions.
@@ -842,8 +860,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 ![](img/02_biomolecular_structure/s47_img57.png)
 <span class="cite">Wikimedia Commons File:Phospholipids_aqueous_solution_structures.svg by LadyofHats (Public Domain</span>
 
-
-- 38
 
 ---
 
@@ -869,13 +885,11 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 
 - glycogen
 
-- 40
 
 ---
 
 ## Glycoproteins
 
-- 41
 
 ---
 
@@ -906,7 +920,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 
 ## Glycoproteins - sugars
 
-- 43
 
 ---
 
@@ -923,7 +936,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
   - affect the pathway and fate of glycoproteins.
   - many glycan-specific diseases, often hereditary diseases.
 
-- 44
 
 ---
 
@@ -954,7 +966,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 ![](img/02_biomolecular_structure/s54_img64.png)
 <span class="cite">Wikimedia Commons File:CAMP.svg by NEUROtiker (Public Domain simple 2D chemical formula)</span>
 
-- 45
 
 ---
 
@@ -966,7 +977,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 - PubChem
 - IDSM
 
-- 46
 
 ---
 
@@ -977,11 +987,9 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 - Each group receives three statements about a protein and decides which structural level they belong to — and which of them cannot be read from the file at all.
 
 
-
 - 1
 
 - Sequence and numbering
-
 
 
 - 2
@@ -989,11 +997,9 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 - Secondary structure and its assignment
 
 
-
 - 3
 
 - Domain architecture (CATH / SCOP)
-
 
 
 - 4

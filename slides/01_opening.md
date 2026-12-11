@@ -16,7 +16,6 @@ What is structural bioinformatics?
 Karel Berka
 Miroslav Krepl
 
-1
 
 ---
 
@@ -32,7 +31,6 @@ Miroslav Krepl
 - Exam:
     - Project-like Questions – problem + discussion about its possible resolution from you side
 
-- 2
 
 ---
 
@@ -47,7 +45,6 @@ Miroslav Krepl
 - Binding prediction – protein-ligand and protein-protein docking
 - Challenges of structural bioinformatics - membrane proteins, nucleic acids, protein-protein interactions prediction
 
-- 3
 
 ---
 
@@ -58,7 +55,6 @@ Miroslav Krepl
 
 - Oxford English Dictionary
 
-- 5
 
 ---
 
@@ -76,7 +72,6 @@ Miroslav Krepl
 - Simulations
   - What if…
 
-- 6
 
 ---
 
@@ -91,7 +86,6 @@ Miroslav Krepl
   - Structural genomics prepare structures without annotation
   - Most structures are water soluble globular proteins (most drug targets are membrane proteins)
 
-- 7
 
 ---
 
@@ -107,7 +101,6 @@ Miroslav Krepl
 - Databases
 - Correlation of structural data with experimental data
 
-- 8
 
 ---
 
@@ -122,7 +115,6 @@ Miroslav Krepl
 - Function prediction
   - active sites, channels
 
-- 9
 
 ---
 
@@ -143,25 +135,23 @@ Miroslav Krepl
 
 - GOLD docking of compound to acetyltransferase
 
-- 10
 
 ---
 
-- • Coordinate systems
-- - XYZ (cartesian)
-- - Inner coordinates (bond lengths, bond angles, torsion angles)
-- - object representation (secondary structure)
-- • Structure comparison:
+- Coordinate systems
+  - XYZ (cartesian)
+  - Inner coordinates (bond lengths, bond angles, torsion angles)
+  - object representation (secondary structure)
+- Structure comparison:
 - RMSD – root mean square distance
 
 - Structure Description
 
-- 11
 
 ---
 
-![](img/01_opening/mm_potential_terms.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Typical geometrical operations
 
@@ -170,7 +160,15 @@ Miroslav Krepl
 - Torsions
 - (dihedral angles)
 
-- 12
+</div>
+<div>
+
+![](img/01_opening/mm_potential_terms.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -196,7 +194,6 @@ Miroslav Krepl
 | `C–O` / `C=O` | 143 / 120 | 358 / 799 |
 | `C–H` / `N–H` / `O–H` | 109 / 101 / 96 | 413 / 391 / 467 |
 
-- 13
 
 ---
 
@@ -207,21 +204,28 @@ Miroslav Krepl
 
 - Calculation of atom distance
 
-- 14
 
 ---
 
-- • function of position of 3 atoms
+<div class="cols">
+<div>
+
+- function of position of 3 atoms
 - Almost constant for given combination of type of atoms
-- • Depend on atom type and number of electrons in bonding
-- • Interval from 90 to 180
+- Depend on atom type and number of electrons in bonding
+- Interval from 90 to 180
 
 - Bond Angles
+
+</div>
+<div>
 
 ![](img/01_opening/carbon_hybridization_vsepr.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 15
+</div>
+</div>
+
 
 ---
 
@@ -230,8 +234,6 @@ Miroslav Krepl
 - B
 
 - C
-
-
 
 
 - x
@@ -248,24 +250,27 @@ Miroslav Krepl
 
 - Calculation of bonding angle
 
-- 16
 
 ---
 
-- • function of position of 4 atoms
+<div class="cols">
+<div>
+
+- function of position of 4 atoms
 - Quite variable (0 to 360°)
 - its change change conformations
 
 - Dihedral Angle
 
+</div>
+<div>
+
 ![](img/01_opening/dihedral_angle_planes.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
+</div>
+</div>
 
-
-
-
-- 17
 
 ---
 
@@ -276,10 +281,6 @@ Miroslav Krepl
 - C
 
 - D
-
-
-
-
 
 
 - A
@@ -297,21 +298,12 @@ Miroslav Krepl
 
 - Dihedral Angle
 
-- 18
 
 ---
 
 - Dihedral angle = Angle between vectors orthogonal to planes defined by vectors:
 - Plane 1 - Vectors BA and CB
 - Plane 2 - Vectors CB and DC
-
-
-
-
-
-
-
-
 
 
 - A
@@ -323,10 +315,8 @@ Miroslav Krepl
 - D
 
 
-
 - Calculation of dihedral angle
 
-- 19
 
 ---
 
@@ -353,8 +343,6 @@ Miroslav Krepl
 - C
 
 - C
-
-
 
 
 - w
@@ -381,7 +369,6 @@ Miroslav Krepl
 
 - psi
 
-- 20
 
 ---
 
@@ -421,7 +408,6 @@ Miroslav Krepl
 
 - f
 
-- 21
 
 ---
 
@@ -433,7 +419,6 @@ Miroslav Krepl
   - Parallel β-sheet phi = - 119, psi = 113
   - Antiparallel β-sheet phi = - 139, psi = 135
 
-- 22
 
 ---
 
@@ -441,7 +426,6 @@ Miroslav Krepl
 
 - Ramachandran plot
 
-- 23
 
 ---
 
@@ -475,7 +459,6 @@ Miroslav Krepl
 - If some part of structure can be defined by “rigid” structural element -> solid objects =>
 - Object-based coordinates
 
-- 25
 
 ---
 
@@ -485,8 +468,6 @@ Miroslav Krepl
 
 - Advantages of Inner Coordinates
 
-
-- 26
 
 ---
 
@@ -498,7 +479,6 @@ Miroslav Krepl
 - Hard comparison of independent objects (two molecules)
 - Nonlinear relationships between coordinates => problem for optimizations and simulations
 
-- 27
 
 ---
 
@@ -508,14 +488,8 @@ Miroslav Krepl
 - Example -> Helix can be represented as a vector with just 6 coordinates -> easier operations such as translation and rotation (final operation is later transferred to cartessian coordinates)
 
 
-
-
-
-
-
 - T,R
 
-- 28
 
 ---
 
@@ -529,13 +503,10 @@ Miroslav Krepl
 - 3. Comparison criteria
 - RMSD, energy
 
-- 29
 
 ---
 
 - RMSD =
-
-
 
 
 - S d2i
@@ -553,7 +524,6 @@ Miroslav Krepl
 - If are structures identical -> RMSD = 0
 - With more differences between structures -> RMSD increses
 
-- 30
 
 ---
 
@@ -561,7 +531,6 @@ Miroslav Krepl
 
 - To find minimal RMSD
 
-- 31
 
 ---
 
@@ -575,7 +544,6 @@ Miroslav Krepl
 - Matrix Singularity-based methods
 - (Arun, Huang, Blostein)
 
-- 32
 
 ---
 
@@ -590,7 +558,6 @@ Miroslav Krepl
 - 2) Singular value decomposition of matrix to obtain rotation
 - Arun algorithm is optimal, universal and not iterative
 
-- 33
 
 ---
 
@@ -606,7 +573,6 @@ Miroslav Krepl
 - RMSD of larger protein is larger even if the structure is almost identical
 - RMSD of 3 Å for 100 residue protein is really bad, for 1000 residue protein it is sensible.
 
-- 34
 
 ---
 
@@ -615,11 +581,9 @@ Miroslav Krepl
 - You superpose two conformations on domain A only: domain A fits to 0.4 Å, domain B is off by 9 Å. Which number goes in the report?
 
 
-
 - A
 
 - 0.4 Å — the best agreement achieved.
-
 
 
 - B
@@ -627,11 +591,9 @@ Miroslav Krepl
 - 9 Å — the worst deviation.
 
 
-
 - C
 
 - Both, together with the residue set used for fitting.
-
 
 
 - D
@@ -650,17 +612,14 @@ Miroslav Krepl
 - What the other three answers mean
 
 
-
 - A
 
 - Quoting the prettiest number without saying what was fitted is the most common sin in student reports.
 
 
-
 - B
 
 - Neither extreme describes the structural difference on its own.
-
 
 
 - D
@@ -684,11 +643,6 @@ Miroslav Krepl
   - Used in structure prediction assessment (CASP)
 
 
-
-- 37
-
-
-
 $$
 \text{TM-score} = \max \left[ \frac{1}{L_{\text{target}}} \sum_{i=1}^{L_{\text{common}}} \frac{1}{1 + \left(d_i / d_0(L_{\text{target}})\right)^2} \right], \quad d_0 = 1.24\sqrt[3]{L_{\text{target}} - 15} - 1.8
 $$
@@ -700,11 +654,9 @@ $$
 - Two structures give RMSD 4.5 Å over all residues, but TM-score 0.72. What follows?
 
 
-
 - A
 
 - They are dissimilar — RMSD above 4 Å is too much.
-
 
 
 - B
@@ -712,11 +664,9 @@ $$
 - Same fold; the large RMSD comes from a part that moves or is poorly defined.
 
 
-
 - C
 
 - One of the two structures is wrong.
-
 
 
 - D
@@ -735,17 +685,14 @@ $$
 - What the other three answers mean
 
 
-
 - A
 
 - RMSD is a mean of squares: one mobile domain or a floppy terminus inflates it even when the core is identical.
 
 
-
 - C
 
 - A conformational difference is not an error — it is the reason we solve more than one structure.
-
 
 
 - D
@@ -758,18 +705,26 @@ $$
 
 ## Biomolecules
 
+<div class="cols">
+<div>
+
 - proteins
 - NA – DNA, RNA
 - lipids
 - polysaccharides
 - Small molecules (hormones, drugs)
 
+</div>
+<div>
+
 ![](img/01_opening/s40_img11.webp)
 
 ![](img/01_opening/bdna_1bna_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1BNA, CC BY 4.0)</span>
 
-- 40
+</div>
+</div>
+
 
 ---
 
@@ -780,7 +735,6 @@ $$
 
 - Structural Hierarchy
 
-- 41
 
 <!--
 - pokracovat Lehninger, str. 116
@@ -806,7 +760,6 @@ $$
 
 - http://cs.wikipedia.org/wiki/Soubor:ProteinStructures.png
 
-- 42
 
 ---
 
@@ -816,7 +769,6 @@ $$
 ![](img/01_opening/amino_acids_20_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-- 43
 
 ---
 
@@ -836,23 +788,30 @@ $$
 ![](img/01_opening/polypeptide_repeat_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-- 44
 
 ---
+
+<div class="cols">
+<div>
 
 - Secondary structure of Proteins
 
 - Local folding
 - Secondary structure depends on amino acid sequence
-  - -helix
+  - α-helix
   - 3-10 helix
   - β-sheet
   - β-turn, loop
 
+</div>
+<div>
+
 ![](img/01_opening/backbone_torsions_phi_psi.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 45
+</div>
+</div>
+
 
 ---
 
@@ -860,7 +819,6 @@ $$
 
 - Ramachandran plot
 
-- 46
 
 ---
 
@@ -881,7 +839,6 @@ $$
 - ----
 - Total number of residues 198
 
-- 47
 
 ---
 
@@ -897,14 +854,11 @@ $$
 - Necessary for FUNCTION
 - domains
 
-- 48
 
 ---
 
-![](img/01_opening/s49_img22.webp)
-
-![](img/01_opening/s49_img23.webp)
-<span class="cite">Cuff A L et al., Nucleic Acids Research 2011;39:D420-D426 (OUP Open Access, CC BY-NC 2.5)</span>
+<div class="cols">
+<div>
 
 - Cuff A L et al. Nucl. Acids Res. 2011;39:D420-D426
 
@@ -921,7 +875,17 @@ $$
 
 - ‘CATHerine wheels’.
 
-- 49
+</div>
+<div>
+
+![](img/01_opening/s49_img22.webp)
+
+![](img/01_opening/s49_img23.webp)
+<span class="cite">Cuff A L et al., Nucleic Acids Research 2011;39:D420-D426 (OUP Open Access, CC BY-NC 2.5)</span>
+
+</div>
+</div>
+
 
 <!--
 ‘CATHerine wheels’. Segments are coloured according to class, namely pink (mainly α), yellow (mainly β), green (αβ) and brown (little secondary structure). The size of each of the segments represents the proportion of structures within any given architecture (inner circle) or fold group (outer circle). (a) The distribution of all non-homologous structures (2386) within CATH v3.3. Superfolds are represented as MOLSCRIPTS adjacent to the wheel. (b) The distribution of the 223 new non-homologous structures in CATH v3.3 (when compared with CATH v3.2).
@@ -946,8 +910,8 @@ $$
 
 ---
 
-![](img/01_opening/hemoglobin_1hho_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1HHO, CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Petsko, Ringe – Protein structure and function
 
@@ -968,11 +932,22 @@ $$
     - aktin,
     - virové kapsidy
 
-- 51
+</div>
+<div>
+
+![](img/01_opening/hemoglobin_1hho_pdbe.png)
+<span class="cite">EMBL-EBI PDBe (1HHO, CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
 ## Nucleic Acids (NA)
+
+<div class="cols">
+<div>
 
 - Primary structure
   - sequence of NA basis in chains
@@ -985,10 +960,15 @@ $$
     - DNA in chromatin
     - Interaction of RNA units in ribosome or spliceosome.
 
+</div>
+<div>
+
 ![](img/01_opening/s52_img26.png)
 <span class="cite">Wikimedia Commons File:Nucleotides_1.svg (Public Domain)</span>
 
-- 52
+</div>
+</div>
+
 
 ---
 
@@ -1004,12 +984,11 @@ $$
 
 - http://www.umass.edu/molvis/tutorials/dna/, http://ich.vscht.cz/~svozil/teaching.html
 
-- 53
 
 ---
 
-![](img/01_opening/s54_img28.webp)
-<span class="cite">Wikimedia Commons File:Desoxyadenosin.svg by NEUROtiker (Public Domain simple chemical formula)</span>
+<div class="cols">
+<div>
 
 - O3‘
 
@@ -1025,7 +1004,15 @@ $$
 
 - Nucleoside
 
-- 54
+</div>
+<div>
+
+![](img/01_opening/s54_img28.webp)
+<span class="cite">Wikimedia Commons File:Desoxyadenosin.svg by NEUROtiker (Public Domain simple chemical formula)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -1034,7 +1021,6 @@ $$
 - nucleosides are interconnected by phospohodiester bond
 - nucleotide monophosphate
 
-- 55
 
 ---
 
@@ -1054,7 +1040,6 @@ $$
 ![](img/01_opening/dna_major_minor_groove.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 56
 
 ---
 
@@ -1064,7 +1049,6 @@ $$
 ![](img/01_opening/dna_helical_parameters_3dna.svg)
 <span class="cite">Own schematic based on Lu & Olson (CC BY 4.0)</span>
 
-- 57
 
 ---
 
@@ -1078,7 +1062,6 @@ $$
 
 ![](img/01_opening/s58_img34.png)
 
-- 58
 
 ---
 
@@ -1089,7 +1072,6 @@ $$
 
 ![](img/01_opening/s59_img36.png)
 
-- 59
 
 ---
 
@@ -1107,14 +1089,11 @@ $$
 - same side – endo
 - opposite side – exo
 
-- 60
 
 ---
 
-![](img/01_opening/s61_img41.webp)
-
-![](img/01_opening/s61_img42.webp)
-<span class="cite">Maderia M et al., Nucleic Acids Research 2007;35:1978-1991 (OUP Open Access, CC BY-NC 2.0 UK)</span>
+<div class="cols">
+<div>
 
 - Maderia M et al. Nucl. Acids Res. 2007;35:1978-1991
 
@@ -1122,7 +1101,17 @@ $$
 
 - Pseudorotational cycle for furanose ring puckers.
 
-- 61
+</div>
+<div>
+
+![](img/01_opening/s61_img41.webp)
+
+![](img/01_opening/s61_img42.webp)
+<span class="cite">Maderia M et al., Nucleic Acids Research 2007;35:1978-1991 (OUP Open Access, CC BY-NC 2.0 UK)</span>
+
+</div>
+</div>
+
 
 <!--
 Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for standard nucleosides are typically either in the ‘Northern’ or ‘Southern’ hemispheres (illustrated by blue cones). Depictions of the N and S conventions along with the structure of an LNA monomer are shown. The pseudorotational positions for the N-MCT and S-MCT analogs are shown on the left half of the wheel.
@@ -1130,8 +1119,8 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 ---
 
-![](img/01_opening/s62_img43.png)
-<span class="cite">Wikimedia Commons File:DNA_chemical_structure.svg by Madprime (CC BY-SA 3.0)</span>
+<div class="cols">
+<div>
 
 - AATCGCTA
 - TTAGCGAT
@@ -1148,7 +1137,15 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - DNA Double helix
 
-- 62
+</div>
+<div>
+
+![](img/01_opening/s62_img43.png)
+<span class="cite">Wikimedia Commons File:DNA_chemical_structure.svg by Madprime (CC BY-SA 3.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -1178,7 +1175,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - Types of DNA
 
-- 63
 
 ---
 
@@ -1195,7 +1191,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
   - It is commonly believed to provide torsional strain relief (supercoiling) while DNA transcription occurs.
   - The potential to form a Z-DNA structure also correlates with regions of active transcription.
 
-- 64
 
 <!--
 - A comparison of regions with a high sequence-dependent, predicted propensity to form Z-DNA in human chromosome 22 with a selected set of known gene transcription sites suggests there is a correlation. (Champ PC, Maurice S, Vargason JM, Camp T, Ho PS (2004). "Distributions of Z-DNA and nuclear factor I in human chromosome 22: a model for coupled transcriptional regulation". Nucleic Acids Res. 32 (22): 6501–6510. doi:10.1093/nar/gkh988)
@@ -1218,7 +1213,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
   - circular and fairly large (120 – 160 kbp), with only 120 genes
   - inheritance is either maternal, or paternal
 
-- 65
 
 ---
 
@@ -1240,7 +1234,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - terciární struktura
 
-- 66
 
 ---
 
@@ -1265,7 +1258,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 - hammerhead ribozyme
 - 2GOZ
 
-- 67
 
 ---
 
@@ -1276,7 +1268,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-- 68
 
 ---
 
@@ -1292,7 +1283,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-- 69
 
 ---
 
@@ -1304,7 +1294,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - Mokdad A , Leontis N B Bioinformatics 2006;22:2168-2170
 
-- 70
 
 ---
 
@@ -1322,7 +1311,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 ![](img/01_opening/rna_tetraloop_1zih_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1ZIH GCAA tetraloop, CC BY 4.0)</span>
 
-- 71
 
 <!--
 RNA backbone with dihedral angles labeled and divisions into suite, nucleotide (residue), and dinucleotide marked. The modular heminucleotide units are shown along the right edge, which receive letter or number designations in the new nomenclature.
@@ -1342,7 +1330,6 @@ RNA backbone with dihedral angles labeled and divisions into suite, nucleotide (
 ![](img/01_opening/s72_img63.webp)
 <span class="cite">Hsiao C et al., Nucleic Acids Research 2006;34:1481-1491 (OUP Open Access non-commercial)</span>
 
-- 72
 
 <!--
 Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of position of DevLS. Insertion positions are indicated in red text. Deletion positions are indicated in green text. The positions of deleted residues are marked by underscores. Number of occurrences is indicated in black, with line widths proportional to frequency. There are eight groups (boxed). The residue number of the first residue and the sequence is given for each tetraloop. The consensus sequence for the s-Tl and d2-Tl tetraloops are indicated by a sequence Logo representation (53). Entries 196, 671, 873 were described by Huang (46). These were not detected by our methods and are outliers in conformation and molecular interactions.
@@ -1357,8 +1344,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 ![](img/01_opening/s73_img64.png)
 <span class="cite">Wikimedia Commons File:Phospholipids_aqueous_solution_structures.svg by LadyofHats (Public Domain</span>
 
-
-- 73
 
 ---
 
@@ -1375,7 +1360,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 
 - glycogen
 
-- 74
 
 ---
 
@@ -1406,7 +1390,6 @@ Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of
 ![](img/01_opening/s75_img70.png)
 <span class="cite">Wikimedia Commons File:CAMP.svg by NEUROtiker (Public Domain simple 2D chemical formula)</span>
 
-- 75
 
 ---
 

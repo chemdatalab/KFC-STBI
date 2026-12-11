@@ -149,6 +149,8 @@ Karel Berka
 ## What can we learn from protein 3D structures? What do proteins look like
 
 
+<div class="cols">
+<div>
 
 - 12
 
@@ -165,12 +167,17 @@ Karel Berka
 - ATOM 11 C LEU A 2 24.415 30.889 42.708 1.00 26.34 C
 - . . .
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/s14_img07.webp)
+
+</div>
+</div>
 
 ---
 
 ## Visualization of proteins Most people are visual learners
-
 
 
 - 13
@@ -185,17 +192,9 @@ Karel Berka
 ## Visualization of proteins – physical models – history
 
 
-
 - 14
 
 - Era of physical models
-
-
-
-
-
-
-
 
 
 - 1958
@@ -279,14 +278,7 @@ Karel Berka
 ## Visualization of proteins – computer viewers – history
 
 
-
 - 15
-
-
-
-
-
-
 
 
 - 1960
@@ -571,14 +563,12 @@ Karel Berka
 ![](img/06_properties_challenges/s27_img57.webp)
 
 
-
 - **Cover feature:** Hutařová Vařeková I., Hutař J., Berka K. et al., 2DProts, *Nucleic Acids Res.* 49(D1):D385–D392 (2021), CC BY 4.0.
 
 
 ![](img/06_properties_challenges/s27_img59.webp)
 
 ![](img/06_properties_challenges/s27_img60.webp)
-
 
 
 - Ivana Hutařová
@@ -645,7 +635,6 @@ Karel Berka
 - Methods utilizing Voronoi diagrams and Delaunay triangulation: MOLE 1.4, MOLE 2.0, MolAxis, CASTp, CAVER 2.0
 - Slice and optimization methods (mainly for pores): HOLE, PoreWalker
 
-- 29
 
 ---
 
@@ -672,6 +661,9 @@ Karel Berka
 
 ## Hledání kapes
 
+<div class="cols">
+<div>
+
 - SAS a SES
   - solvent accessible surface
   - solvent excluded surface
@@ -685,8 +677,14 @@ Karel Berka
     - na gridu
     - místa s výhodnými interakčními energiemi k probe představující generický ligand (methan)
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/molecular_surface_sas_ses.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -715,11 +713,9 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 - Two compounds score −9.5 and −8.0 in the same docking run. What do you conclude?
 
 
-
 - A
 
 - The first binds about ten times more strongly.
-
 
 
 - B
@@ -727,11 +723,9 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 - Almost nothing — the difference is far below the error of scoring functions.
 
 
-
 - C
 
 - The first is active, the second is not.
-
 
 
 - D
@@ -750,17 +744,14 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 - What the other three answers mean
 
 
-
 - A
 
 - Docking scores are not calibrated free energies; that conversion does not hold.
 
 
-
 - C
 
 - Activity is measured; a score is a heuristic for triage, not a decision.
-
 
 
 - D
@@ -810,8 +801,6 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 - 35
 
 
-
-
 ![](img/06_properties_challenges/s40_img76.webp)
 
 - Jaroslav Koča
@@ -857,7 +846,6 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 - MolAxis – no new paper
 
 - 37
-
 
 
 ![](img/06_properties_challenges/s42_img82.webp)
@@ -907,7 +895,7 @@ Visualization of ligand binding sites predicted by P2Rank for structure 1FBL. Pr
 
 ![](img/06_properties_challenges/s44_img89.webp)
 
-- - Paloncýová M, Navrátilová V, Berka K, Laio A, Otyepka M: Role of Enzyme Flexibility in Ligand Access and Egress to Active Site – Bias-Exchange Metadynamics Study of 1,3,7-Trimethyluric Acid in Cytochrome P450 3A4 J. Chem. Theory Comput., 12(4), 2101–2109, 2016. - Pravda L, Berka K, Svobodová Vařeková R, Sehnal D, Banáš P, Laskowski RA, Koča J, Otyepka M: Anatomy of enzyme channels. BMC Bioinf., 15(1), 379, 2014.
+  - Paloncýová M, Navrátilová V, Berka K, Laio A, Otyepka M: Role of Enzyme Flexibility in Ligand Access and Egress to Active Site – Bias-Exchange Metadynamics Study of 1,3,7-Trimethyluric Acid in Cytochrome P450 3A4 J. Chem. Theory Comput., 12(4), 2101–2109, 2016. - Pravda L, Berka K, Svobodová Vařeková R, Sehnal D, Banáš P, Laskowski RA, Koča J, Otyepka M: Anatomy of enzyme channels. BMC Bioinf., 15(1), 379, 2014.
 
 - Pathways have important function of gate-keeping
 
@@ -989,11 +977,9 @@ Importance of other research outputs, apart from publications & data
 - You dock into a rigid receptor. What is the most serious systematic error of that approximation?
 
 
-
 - A
 
 - Solvent effects are lost.
-
 
 
 - B
@@ -1001,11 +987,9 @@ Importance of other research outputs, apart from publications & data
 - The site really adapts on binding, so a ligand that would fit a rearranged pocket is rejected.
 
 
-
 - C
 
 - A rigid receptor gives uniformly lower scores.
-
 
 
 - D
@@ -1024,17 +1008,14 @@ Importance of other research outputs, apart from publications & data
 - What the other three answers mean
 
 
-
 - A
 
 - Desolvation is approximated separately — a different problem.
 
 
-
 - C
 
 - The effect is selective, not a uniform shift.
-
 
 
 - D
@@ -1098,7 +1079,6 @@ Importance of other research outputs, apart from publications & data
 - Respiratory complex I
 
 
-
 - CLOSED
 - STATE
 
@@ -1139,7 +1119,8 @@ Importance of other research outputs, apart from publications & data
 
 ## What can we learn from protein 3D structures? Properties, computed from the 3D structure
 
-![](img/06_properties_challenges/s55_img107.webp)
+<div class="cols">
+<div>
 
 - 48
 
@@ -1152,6 +1133,14 @@ Importance of other research outputs, apart from publications & data
 - ATOM 6 CG MET A 1 37.568 5.696 14.525 -0.465 1.700
 - ATOM 7 SD MET A 1 36.028 6.614 14.274 0.147 1.800
 - . . .
+
+</div>
+<div>
+
+![](img/06_properties_challenges/s55_img107.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1215,7 +1204,6 @@ Importance of other research outputs, apart from publications & data
   - Quantum mechanical
   - Empirical
 
-- 51
 
 ---
 
@@ -1249,7 +1237,6 @@ Importance of other research outputs, apart from publications & data
 - Tomáš Raček
 
 
-
 - Ondřej Schindler
 
 ---
@@ -1263,7 +1250,6 @@ Importance of other research outputs, apart from publications & data
 ![](img/06_properties_challenges/s61_img116.webp)
 
 ![](img/06_properties_challenges/s61_img117.webp)
-
 
 
 - A
@@ -1291,7 +1277,6 @@ Importance of other research outputs, apart from publications & data
 
 - Trans-membrane part
 
-- 55
 
 ---
 
@@ -1318,7 +1303,6 @@ Importance of other research outputs, apart from publications & data
 - Schindler O., Berka K., Cantara A., Křenek A., Tichý D., Raček T., Svobodová R, 2023. αCharges: Partial atomic charges for AlphaFold structures in high quality. Nucleic acids research, 51(W1), W11–W16.
 
 - 56
-
 
 
 - Tomáš Raček
@@ -1405,8 +1389,10 @@ Importance of other research outputs, apart from publications & data
 
 ## Predicted protein 3D structures: Challenges and opportunities Finding of similar proteins
 
-- 64
+<div class="cols">
+<div>
 
+- 64
 
 
 - 64
@@ -1415,7 +1401,13 @@ Importance of other research outputs, apart from publications & data
 
 - Similar proteins
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/s71_img127.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1435,8 +1427,6 @@ Importance of other research outputs, apart from publications & data
 - 65
 
 
-
-
 - Matej Antol
 
 - Jana Porubská
@@ -1454,12 +1444,15 @@ Importance of other research outputs, apart from publications & data
 - Inserce
 - Delece
 - Substituce
-- – synologous
-- - missense
+- synologous
+  - missense
 
 ---
 
 ## Hledání mutability
+
+<div class="cols">
+<div>
 
 - Hotspot Wizard
   - hledání aktivních míst pro případné enzymové inženýrství
@@ -1467,8 +1460,14 @@ Importance of other research outputs, apart from publications & data
 
 - http://loschmidt.chemi.muni.cz/hotspotwizard
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/hotspot_wizard_pipeline.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -1579,15 +1578,24 @@ Importance of other research outputs, apart from publications & data
 
 ## Analýza pohybů
 
+<div class="cols">
+<div>
+
 - MolMovDB
   - Flexibility and Geometric Analysis
 - PMG
   - Protein Movie Generator
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/adenylate_kinase_open_4ake_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (4AKE open conformation, CC BY 4.0)</span>
 
 ![](img/06_properties_challenges/s82_img152.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1595,7 +1603,6 @@ Importance of other research outputs, apart from publications & data
 
 - DisprotCentral MobiDB PED3: Protein Ensemble Database
 - ELM
-
 
 
 ![](img/06_properties_challenges/s83_img153.png)
@@ -1655,6 +1662,9 @@ Figure 1. DisProt sample entry, human p53 protein (DP00086). Several experiments
 
 ## Membránové proteiny
 
+<div class="cols">
+<div>
+
 - Buněčná membrána
   - lipidická dvojvrstva + proteiny
 - Buněčná stěna
@@ -1677,8 +1687,14 @@ Figure 1. DisProt sample entry, human p53 protein (DP00086). Several experiments
 - Lily-pad effect
   - interakce s jádrem membrány – častější aromatické residua – Tyr, Trp
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/s87_img158.png)
 <span class="cite">Wikimedia Commons File:Membrane_proteins.png by Eunice Laurent (CC BY-SA 4.0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -1790,11 +1806,9 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - Each group gets one weighting of the scoring function, finds the best pose it can, and writes the score and the pose on the board. Then we compare.
 
 
-
 - 1
 
 - van der Waals only
-
 
 
 - 2
@@ -1802,11 +1816,9 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - vdW + hydrogen bonds
 
 
-
 - 3
 
 - All terms, default weights
-
 
 
 - 4
@@ -1833,11 +1845,9 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - A predicted complex gives ipTM = 0.34 but ipSAE = 0.81. What is the most likely explanation?
 
 
-
 - A
 
 - One of the two calculations is wrong.
-
 
 
 - B
@@ -1845,11 +1855,9 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - The interface is well predicted, but ipTM is diluted by disordered regions that have nothing to do with it.
 
 
-
 - C
 
 - The complex does not form; both scores are low.
-
 
 
 - D
@@ -1868,17 +1876,14 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - What the other three answers mean
 
 
-
 - A
 
 - Both are computed correctly from the same PAE matrix; they differ in what they average over.
 
 
-
 - C
 
 - 0.81 is not low — and do not compare ipSAE against thresholds you learned for ipTM.
-
 
 
 - D
@@ -1967,9 +1972,9 @@ Figure 1. (A) ASAH_HUMAN (Q9NR71) Left to right: The structure was sliced into p
 - 3. Minimum/maximum loopsize
 - 4. Sort by position or score
 - + Shows all stems not just lowest energy
-- - Energetics are very crude
-- - No bulges or bubbles
-- - Complex optimization problem
+  - Energetics are very crude
+  - No bulges or bubbles
+  - Complex optimization problem
 
 ```text
 STEMLOOP search (window = 18 nt, min stem = 5 bp, loop = 4-8 nt)
@@ -2036,11 +2041,11 @@ STEMLOOP search (window = 18 nt, min stem = 5 bp, loop = 4-8 nt)
 - is a set of base pairs.
 - A base pair between nucleotides ri and rj (i<j) is denoted by i.j.
 - A few constraints are imposed.
-  - Two base pairs, i.j and i'.j' are either identical, or else ii’, and j j’. Thus base
+  - Two base pairs, i.j and i'.j' are either identical, or else i≠i’, and j ≠j’. Thus base
   - triples are deliberately excluded from the definition of secondary structure.
   - Sharp U-turns are prohibited. A U-turn, called a hairpin loop, must contain
   - at least 3 bases.
-  - Pseudoknots are prohibited. That is, if i.j and i’,j’ S , then, assuming i < i',
+  - Pseudoknots are prohibited. That is, if i.j and i’,j’∈ S , then, assuming i < i',
   - either i < i' < j' < j or i < j < i' < j'.
 
 - mfold
@@ -2048,6 +2053,9 @@ STEMLOOP search (window = 18 nt, min stem = 5 bp, loop = 4-8 nt)
 - http://mfold.rna.albany.edu/?q=mfold/RNA-Folding-Form
 
 ---
+
+<div class="cols">
+<div>
 
 - EXAMPLE 1
 - The energy dot plot is an integral part of the folding prediction.
@@ -2063,18 +2071,33 @@ STEMLOOP search (window = 18 nt, min stem = 5 bp, loop = 4-8 nt)
 - within 0.3 kcal/mole of the optimal
 - folding free energy of -9.8 kcal/mole
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/rna_energy_dotplot.png)
 <span class="cite">Own synthetic RNA dotplot (CC BY 4.0)</span>
 
+</div>
+</div>
+
 ---
+
+<div class="cols">
+<div>
 
 - The 2 predicted foldings for the ``Example 1'' sequence.
 - The optimal folding with DG = -9.8kcal/mole.
 - (b) The suboptimal fold (DG = -9.5kcal/mole) found
 - after refolding with `W'=0.
 
+</div>
+<div>
+
 ![](img/06_properties_challenges/rna_mfe_vs_suboptimal.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
 

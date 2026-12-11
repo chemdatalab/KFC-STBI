@@ -20,6 +20,9 @@ Karel Berka
 
 ## How to get Structure of Macromolecules
 
+<div class="cols">
+<div>
+
 - RTG
   - xyz coordinates
   - inner electron shells
@@ -41,10 +44,15 @@ Karel Berka
     - and others…
       - FRET - distances
 
+</div>
+<div>
+
 ![](img/04_structure_determination/bdna_1bna_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1BNA, CC BY 4.0)</span>
 
-- 2
+</div>
+</div>
+
 
 ---
 
@@ -71,7 +79,6 @@ Karel Berka
 - electron
 - density
 
-- 3
 
 ---
 
@@ -94,30 +101,34 @@ Karel Berka
 - 3. map of electron density
 - 4. model fit
 
-- 4
 
 ---
 
 ## Why X-Ray?
 
 - Elmag radiation interacts with objects of similar size with their wavelength (λ)
-- - visible light: λ = 350-700 nm and this is limit of optical microscopy
-- - RTG: CuKα: λ = 1,54 Å.
+  - visible light: λ = 350-700 nm and this is limit of optical microscopy
+  - RTG: CuKα: λ = 1,54 Å.
 - Synchrotron: λ = 0,5 Å – 2,5 Å.
 - atom-atom distances: C-C = 1,54 Å,
 - C=C = 1,23 Å
 - 1 Å (Ångström) = 0.1 nm C-N = 1,45 Å
 - 1 Å = 10-10 m N-(H)…..O = 2,8 Å
 
-- 5
 
 ---
 
 ## Why Crystals?
 
+<div class="cols">
+<div>
+
 - X-ray diffraction on electrons (Bragg’s law)
 - One molecule=> small signal
 - To increase signal-to-noise ration -> multiplication of signal => crystals of molecules in identical orientation
+
+</div>
+<div>
 
 ![](img/04_structure_determination/crystal_lattice_hierarchy.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
@@ -125,7 +136,9 @@ Karel Berka
 ![](img/04_structure_determination/protein_crystal_lysozyme_cc0.jpg)
 <span class="cite">Wikimedia Commons: File:Lysozyme_crystals.jpg (CC0)</span>
 
-- 6
+</div>
+</div>
+
 
 ---
 
@@ -141,11 +154,13 @@ Karel Berka
 
 - Experiment – hanging drop
 
-- 7
 
 ---
 
 ## Crystal lattice
+
+<div class="cols">
+<div>
 
 - Crystal have translation symetry from definition.
   - if ρ(r) – electron density in crystal point r => translational vectors a, b, c :
@@ -157,14 +172,22 @@ Karel Berka
 - α, β, γ – angles between unit cell vectors
 - Right-hand coordination system
 
+</div>
+<div>
+
 ![](img/04_structure_determination/crystallographic_unit_cell.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 8
+</div>
+</div>
+
 
 ---
 
 ## Symmetry Operations
+
+<div class="cols">
+<div>
 
 - translation (unit cell repetition)
 - E – identity (C1)
@@ -176,8 +199,14 @@ Karel Berka
 
 - 9
 
+</div>
+<div>
+
 ![](img/04_structure_determination/crystallographic_symmetry_ops.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -190,15 +219,14 @@ Karel Berka
 
 - unit cell
 
-- 10
 
 ---
 
 ## Typical Point Groups of Symmetry of Protein Crystals
 
 
-![](img/04_structure_determination/chiral_point_groups.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - **Dihedral groups (`222`, `322`, `422`, `622`):** perpendicular 2-fold axes relate dimers/tetramers without mirror inversion.
 
@@ -206,7 +234,15 @@ Karel Berka
 
 - **Icosahedral chiral group (`532`):** 60 identical subunits forming spherical viral capsids (`T=1`, `T=3`, `T=7`).
 
-- 11
+</div>
+<div>
+
+![](img/04_structure_determination/chiral_point_groups.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -247,7 +283,6 @@ $$
 - Diffracted radiation - sets of planes,
 - parallel planes get boost in signal
 
-- 13
 
 ---
 
@@ -265,7 +300,6 @@ $$
 - Rosalind Franklin & Raymond Gosling
 - Nature 171 (1953)
 
-- 14
 
 ---
 
@@ -277,7 +311,6 @@ $$
 
 - Goal: use amplitudes and phases of thousands of diffractions Fhkl to calculate electron density map ρ(x,y,z)
 
-- 15
 
 ---
 
@@ -292,7 +325,6 @@ $$
 
 - **Layer lines (`L = 0, 1, 2…`):** intersections of reciprocal lattice planes with the Ewald sphere determine crystal orientation and unit cell spacing.
 
-- 16
 
 ---
 
@@ -314,9 +346,6 @@ $$
 <span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
 
 
-
-- 17
-
 ---
 
 ## Reconstruction of Object
@@ -335,9 +364,6 @@ $$
 ![](img/04_structure_determination/fft_magnitude_spectrum.png)
 <span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
 
-
-
-- 18
 
 ---
 
@@ -372,7 +398,6 @@ $$
   - Použijeme vícečetnou nebo jednoduchou anomální difrakci (Multiple nebo Single Anomolous Diffraction). MAD
 - there is an app for that… SOLVE, SHELL-X, Phaser…
 
-- 20
 
 ---
 
@@ -393,7 +418,6 @@ $$
 
 - **Electron density refinement:** model coordinates are fitted iteratively into $2F_o - F_c$ (total density) and inspected with difference $F_o - F_c$ peaks.
 
-- 21
 
 ---
 
@@ -402,11 +426,9 @@ $$
 - A structure has 3.2 Å resolution. What follows for your work with it?
 
 
-
 - A
 
 - Individual atoms are resolved in the map; coordinates are accurate to tenths of an Å.
-
 
 
 - B
@@ -414,11 +436,9 @@ $$
 - Backbone and overall fold are usually reliable; side-chain orientations are largely modelled.
 
 
-
 - C
 
 - The structure is poor and should not be used.
-
 
 
 - D
@@ -437,17 +457,14 @@ $$
 - What the other three answers mean
 
 
-
 - A
 
 - Atoms separate only below about 1.2 Å. At 3.2 Å the backbone is fitted into the density as a whole.
 
 
-
 - C
 
 - Resolution is not a grade. For "what is the fold" or "where is the domain", 3.2 Å is plenty.
-
 
 
 - D
@@ -482,7 +499,6 @@ $$
 
 - 0.95 Å map of elastase
 
-- 22
 
 ---
 
@@ -495,7 +511,6 @@ $$
 ![](img/04_structure_determination/tropomyosin_1c1g_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1C1G tropomyosin coiled-coil, CC BY 4.0)</span>
 
-- 23
 
 ---
 
@@ -510,7 +525,6 @@ $$
 
 - R = 2.6 Å
 
-- 24
 
 ---
 
@@ -524,11 +538,13 @@ $$
 - R = 1.2 Å
 - H-vazby (fialová) mezi N a O atomy.
 
-- 25
 
 ---
 
 ## Validace
+
+<div class="cols">
+<div>
 
 - Rfree (Brünger, 1992)
   - test set (~5-10%) of reflekcí vynecháno z určování struktury
@@ -539,10 +555,15 @@ $$
 - Bad contacts
   - stérické problémy ve struktuře
 
+</div>
+<div>
+
 ![](img/04_structure_determination/ramachandran_favored_plot.png)
 <span class="cite">Own Ramachandran distribution plot (CC BY 4.0)</span>
 
-- 26
+</div>
+</div>
+
 
 ---
 
@@ -573,11 +594,9 @@ $$
 - Residues 45–58 are missing from the file although UniProt has them. What happened?
 
 
-
 - A
 
 - The authors forgot to include them.
-
 
 
 - B
@@ -585,11 +604,9 @@ $$
 - That part is disordered — the density was not interpretable, so it could not be modelled.
 
 
-
 - C
 
 - Those residues were cleaved off and are physically absent from the crystal.
-
 
 
 - D
@@ -608,17 +625,14 @@ $$
 - What the other three answers mean
 
 
-
 - A
 
 - Very rare; depositions are validated.
 
 
-
 - C
 
 - Possible, but you cannot tell the two apart without further data — which makes this the weaker answer.
-
 
 
 - D
@@ -648,11 +662,9 @@ $$
 - The structure was measured at 100 K. How does that limit your conclusions about conformation?
 
 
-
 - A
 
 - It does not; cooling does not change the structure.
-
 
 
 - B
@@ -660,11 +672,9 @@ $$
 - You see a conformation selected by freezing; alternatives populated at physiological temperature may be absent.
 
 
-
 - C
 
 - It means the structure is useless for docking.
-
 
 
 - D
@@ -683,17 +693,14 @@ $$
 - What the other three answers mean
 
 
-
 - A
 
 - Cryocooling selects and traps a subset of conformations; rotamer distributions differ measurably from room-temperature data.
 
 
-
 - C
 
 - It is usable — it is simply one conformation out of an ensemble.
-
 
 
 - D
@@ -727,7 +734,6 @@ $$
 
 ## And now something completely different…
 
-- 29
 
 ---
 
@@ -737,6 +743,9 @@ $$
 
 ## Nukleární magnetická rezonance NMR
 
+<div class="cols">
+<div>
+
 - NMR spektroskopie využívá magnetických vlastností jader atomů.
 - Absorpční(emisní) spektroskopie, podobně jako IČ nebo UV. Detekuje absorbci radiofrekvenčního záření jádry atomů v molekule.
 - Radiofrekvenční energie (ΔE přechodů jaderného spinu):
@@ -745,9 +754,14 @@ $$
 - Nastavením frekvence elektromagnetického záření (ν, nebo ω) na rezonanční podmínku dojde k indukci přechodů mezi hladinami jaderného spinu
 - (tzn. můžeme měřit NMR spektrum!).
 
+</div>
+<div>
+
 ![](img/04_structure_determination/s40_img48.webp)
 
-- 31
+</div>
+</div>
+
 
 ---
 
@@ -765,7 +779,6 @@ $$
 \frac{N_{\alpha}}{N_{\beta}} = e^{\Delta E / k_B T} \approx 1 + \frac{\gamma \hbar B_0}{k_B T} \quad (\text{tiny excess population } \sim 10^{-5}\text{ at } 300\text{ K})
 $$
 
-- 32
 
 ---
 
@@ -780,11 +793,13 @@ $$
 - 1H I = 1/2 2(1/2) + 1 = 2 m = ±1/2
 - 14N I = 1 2(1) + 1 = 3 m = -1, 0, 1
 
-- 33
 
 ---
 
 ## NMR-aktivní jádra v proteinech
+
+<div class="cols">
+<div>
 
 - Přirozená:
 - 1H, spin ½
@@ -794,10 +809,15 @@ $$
 - 13C, spin ½
 - 15N, spin ½
 
+</div>
+<div>
+
 ![](img/04_structure_determination/phosphotyrosine_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-- 34
+</div>
+</div>
+
 
 ---
 
@@ -815,7 +835,6 @@ $$
 
 - **Thermal equilibrium in $B_0 > 0$:** spins align slightly in excess with the external magnetic field ($N_\alpha > N_\beta$), producing net longitudinal magnetization $M_z$.
 
-- 35
 
 ---
 
@@ -832,7 +851,6 @@ $$
 
 - **Larmor precession:** individual magnetic moments precess around $B_0$ at frequency $\omega_0 = \gamma B_0$.
 
-- 36
 
 ---
 
@@ -844,7 +862,6 @@ $$
 
 - ΔE = ħωo
 
-- 37
 
 ---
 
@@ -865,36 +882,47 @@ $$
 - **Thermal equilibrium in $B_0 > 0$:** spins align slightly in excess with the external magnetic field ($N_\alpha > N_\beta$), producing net longitudinal magnetization $M_z$.
 
 
-
-
-
-- 38
-
 ---
 
 ## Chemický posun
+
+<div class="cols">
+<div>
 
 - Různá jádra mají různé rezonanční frekvence
 - Magnetické pole, ve kterém se jádro nachází není rovno vnějšímu magnetickému poli.
   - Elektrony v okolí jádra (chemické okolí) stíní vnější pole – výsledné efektivní magnetické pole Beff je tvořeno vnějším polem B0 a polem lokálním Bloc.
 - Beff = B0 – Bloc = B0(1-σ), kde σ je konstanta magnetického stínění
 
+</div>
+<div>
+
 ![](img/04_structure_determination/s48_img59.webp)
 
-- 39
+</div>
+</div>
+
 
 ---
 
 ## NMR – řešení struktury makromolekul
 
+<div class="cols">
+<div>
+
 - Pozorujeme protony (1H)
   - (! x-ray difrakce, kde elektronová hustota atomů s vyšším počtem elektronů (C, N, O)!)
 - Protein je v roztoku.
 
+</div>
+<div>
+
 ![](img/04_structure_determination/ubiquitin_1d3z_nmr_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1D3Z NMR ubiquitin, CC BY 4.0)</span>
 
-- 40
+</div>
+</div>
+
 
 ---
 
@@ -908,7 +936,6 @@ $$
 
 - **Unlabeled protein ($^1$H-only):** severe spectral overlap above ~10 kDa limits homonuclear 2D NMR.
 
-- 41
 
 ---
 
@@ -918,7 +945,6 @@ $$
 
 - **Isotope labeling ($^{13}$C / $^{15}$N):** triple-resonance experiments (`HNCA`, `HNCACB`) resolve proteins up to ~35–50 kDa.
 
-- 42
 
 ---
 
@@ -933,7 +959,6 @@ $$
 - J-spřáhnutí (skrze vazby)
 - Dipolární spřáhnutí (skrze prostor)
 
-- 43
 
 ---
 
@@ -946,7 +971,6 @@ $$
 
 - FT
 
-- 44
 
 ---
 
@@ -957,7 +981,6 @@ $$
 
 ![](img/04_structure_determination/s54_img68.webp)
 
-- 45
 
 ---
 
@@ -970,8 +993,6 @@ $$
 ![](img/04_structure_determination/s55_img70.webp)
 
 
-- 46
-
 ---
 
 ## Určování struktury pomocí NMR
@@ -979,13 +1000,13 @@ $$
 
 ![](img/04_structure_determination/s56_img72.webp)
 
-- 47
 
 ---
 
 ## Určení struktury pomocí NMR
 
-![](img/04_structure_determination/s57_img73.webp)
+<div class="cols">
+<div>
 
 - Přiřazení sekvence (určení vedlejších řetězců)
   - COSY
@@ -998,7 +1019,14 @@ $$
 - Terciární struktura (do modelu)
   - NOE intenzity (neodpovídající COSY pro vedlejší řetězce)
 
-- 48
+</div>
+<div>
+
+![](img/04_structure_determination/s57_img73.webp)
+
+</div>
+</div>
+
 
 ---
 
@@ -1035,11 +1063,13 @@ $$
   - termodynamics and kinetics of structural rearangements
   - disordered regions
 
-- 49
 
 ---
 
 ## Kvalita struktury NMR
+
+<div class="cols">
+<div>
 
 - Výsledkem NMR experimentu
 - = Zisk celé sady struktur, které splňují podmínky
@@ -1048,10 +1078,15 @@ $$
   - Ekvivalent Rfree – vynechá se část dat při určování struktury a pak se to přes ně kontroluje
   - není standardizováno!
 
+</div>
+<div>
+
 ![](img/04_structure_determination/zinc_finger_1znf_nmr_ensemble_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1ZNF NMR ensemble, CC BY 4.0)</span>
 
-- 50
+</div>
+</div>
+
 
 ---
 
@@ -1069,7 +1104,6 @@ $$
   - elektrony 200 kV~ λ=0.0025nm => R=0.02nm (teoretický limit)
   - R=1 nm (TEM), méně cryo-HRTEM
 
-- 52
 
 ---
 
@@ -1081,7 +1115,6 @@ $$
 ![](img/04_structure_determination/cryoem_tem_pipeline.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-- 53
 
 ---
 
@@ -1098,7 +1131,6 @@ $$
 
 - **Secondary electrons (SE, SEM):** low-energy inelastic surface electrons provide high-depth-of-field topographic imaging.
 
-- 54
 
 ---
 
@@ -1108,7 +1140,6 @@ $$
 
 - programy: Chimera, Modeller, IMP
 
-- 55
 
 ---
 
@@ -1146,7 +1177,6 @@ $$
 - e.g.Platelet integrin αIIbβ3
 - ~230 kDa, Adair & Yeager, PNAS 2002
 
-- 56
 
 ---
 
@@ -1163,7 +1193,6 @@ $$
 
 - **2D Class Averaging → 3D Reconstruction:** noisy individual projections are aligned by orientation, averaged to boost SNR, and back-projected into a 3D map.
 
-- 58
 
 ---
 
@@ -1196,34 +1225,49 @@ $$
 
 - Jablonskiho diagram
 
-- 63
 
 ---
 
 ## Fluorescence
 
-![](img/04_structure_determination/jablonski_fret_diagram.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Zvýšení polarity rozpouštědla většinou
 - způsobuje červený posun fluorescence.
 
 - Z Jablonskiho diagramu vyplývá, že energie emitovaného záření (fluorescence) je typicky nižší než energie absorbovaného záření. (G.G.Stokes,1852,U.of Cambridge)
 
-- 64
+</div>
+<div>
+
+![](img/04_structure_determination/jablonski_fret_diagram.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
 ## Fluorescence (Förster) Resonance Energy Transfer (FRET)
+
+<div class="cols">
+<div>
 
 - Vzdálenosti - r
 - Když se tyto dva fluorofory dostanou blízko k sobě, tak po excitaci dojde k FRET
 - R0 je vzdálenost mezi D a A při které je přenos energie 50% (polovina energie se přenese z D na A).
 - R0 je typicky mezi 20-90Å
 
+</div>
+<div>
+
 ![](img/04_structure_determination/s74_img89.webp)
 
-- 65
+</div>
+</div>
+
 
 ---
 
@@ -1237,7 +1281,6 @@ $$
 - BODIPY FL BODIPY FL 57
 - Fluorescein QSY 7,QSY 9 dyes 61
 
-- 66
 
 ---
 
@@ -1342,7 +1385,6 @@ PDB
 - compare with experimentally solved structures in PDB
 
 
-
 ![](img/04_structure_determination/janet_thornton_plos.jpg)
 <span class="cite">Wikimedia Commons: File:Plos_thornton.jpg (CC BY 3.0)</span>
 
@@ -1435,8 +1477,6 @@ PDB
 ## WHERE to generate models?
 
 
-- 75
-
 ---
 
 ## ColabFold
@@ -1444,7 +1484,6 @@ PDB
 - On Google Colab
 - codes from Github
 - Many methods
-
 
 
 - 76
@@ -1485,13 +1524,22 @@ PDB
 
 ## Foldify
 
+<div class="cols">
+<div>
+
 - On metacentrum
 
 - 78
 
 - https://foldify.cloud.e-infra.cz
 
+</div>
+<div>
+
 ![](img/04_structure_determination/s87_img120.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1520,9 +1568,6 @@ PDB
 ## Galaxy implementation
 
 
-
-
-
 - 80
 
 ![](img/04_structure_determination/s89_img125.webp)
@@ -1539,7 +1584,6 @@ PDB
 - Chai-1
 - Boltz-1
 - Boltz-2 (with affinities)
-
 
 
 - 81
@@ -1560,7 +1604,6 @@ PDB
 - PIN8_ARATH
 
 
-
 - 82
 
 | Ligand / Assay State (`PIN8_ARATH`) | Experimental Affinity | Boltz-2 Predicted Score | Check |
@@ -1572,8 +1615,6 @@ PDB
 
 ## Alphafoldology Hacks
 
-
-- 83
 
 ---
 
@@ -1686,15 +1727,14 @@ PDB
 - **Boltz-1 geometry pitfall (W. Dehaen benchmark):** diffusion co-folding can occasionally distort strained rings or stereochemistry without restraint checks.
 
 
-
-
-
-
 - **Cross-method comparison:** compare Boltz-1, Boltz-2, Chai-1, and classical docking poses against experimental crystal structures.
 
 ---
 
 ## FoldIt
+
+<div class="cols">
+<div>
 
 - 92
 
@@ -1703,9 +1743,15 @@ PDB
 
 - **Foldit (`fold.it`):** interactive citizen-science protein folding and binder-design game developed at the Univ. of Washington.
 
+</div>
+<div>
+
 ![](img/04_structure_determination/s101_img147.webp)
 
 ![](img/04_structure_determination/s101_img148.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1743,7 +1789,6 @@ PDB
 - control:
   - Ramachandran plot, Rfree (Xray, NMR), crystal contacts, steric contacts, annotation
 
-- 95
 
 ---
 
@@ -1767,7 +1812,6 @@ PDB
 | 2012 Robert J. Lefkowitz, Brian K. Kobilka (Chemistry) GPCR (3sn6, 3uon, 4daj, 4dkl) |  |
 | 2020 Emmanuelle Charpentier a Jennifer Doudna (Chemistry) CRISPR-Cas9 (4cmp, 4cmq) |  |
 
-- 96
 
 ---
 
@@ -1785,8 +1829,8 @@ PDB
 
 ## Nobel Prize in Chemistry 2012
 
-![](img/04_structure_determination/gpcr_gs_3sn6_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (3SN6 β₂AR–Gs complex, CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Brian K. Kobilka
 - Robert J. Lefkowitz
@@ -1796,7 +1840,15 @@ PDB
 
 - **Brian K. Kobilka (Stanford Univ.):** 2012 Nobel Prize in Chemistry for solving the crystal structure of the active $\beta_2$-adrenergic receptor–$G_s$ complex (`PDB: 3SN6`).
 
-- 98
+</div>
+<div>
+
+![](img/04_structure_determination/gpcr_gs_3sn6_pdbe.png)
+<span class="cite">EMBL-EBI PDBe (3SN6 β₂AR–Gs complex, CC BY 4.0)</span>
+
+</div>
+</div>
+
 
 ---
 
@@ -1814,7 +1866,6 @@ PDB
 
 - R.A. Laskowski – Structural quality assurance
 
-- 99
 
 ---
 
@@ -1825,11 +1876,9 @@ PDB
 - Each group opens one entry, reads the validation report and reports back: resolution, R/R-free, worst percentile, missing residues, and what the structure may be used for.
 
 
-
 - 1
 
 - 1AKE closed, with AP5A
-
 
 
 - 2
@@ -1837,11 +1886,9 @@ PDB
 - 4AKE open, apo
 
 
-
 - 3
 
 - 3PTB trypsin + benzamidine
-
 
 
 - 4
@@ -1866,7 +1913,6 @@ PDB
 
 - R.A. Laskowski – Structural quality assurance
 
-- 100
 
 ---
 

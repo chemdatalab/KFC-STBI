@@ -33,13 +33,11 @@ Karel Berka
 - mmCIF is the archive format; PDB format is legacy
 
 
-
 - 1
 
 - PDBx/mmCIF has been mandatory for crystallographic depositions since 2019
 
 - Everything deposited today is mmCIF first; the PDB-format file is a derived convenience.
-
 
 
 - 2
@@ -49,13 +47,11 @@ Karel Berka
 - Beyond 62 chains or 99 999 atoms the legacy format simply cannot hold the entry.
 
 
-
 - 3
 
 - The 80-column PDB format is frozen
 
 - It is not being extended — new annotation only ever appears in mmCIF categories.
-
 
 
 - 4
@@ -146,11 +142,9 @@ Karel Berka
 - Residue numbering in your PDB file does not match UniProt. What do you do?
 
 
-
 - A
 
 - Treat it as a deposition error and renumber by hand.
-
 
 
 - B
@@ -158,11 +152,9 @@ Karel Berka
 - Use the SIFTS mapping
 
 
-
 - C
 
 - Align the sequences yourself and shift the numbers.
-
 
 
 - D
@@ -181,17 +173,14 @@ Karel Berka
 - What the other three answers mean
 
 
-
 - A
 
 - It is not an error: crystallographic numbering follows the construct, not the canonical sequence.
 
 
-
 - C
 
 - Works as a stopgap, but it is a manual step that SIFTS does more carefully, including tags and mutations.
-
 
 
 - D
@@ -269,6 +258,9 @@ Karel Berka
 
 ## Protein DataBank (PDB)
 
+<div class="cols">
+<div>
+
 - Hlavní a klíčová databáze pro řešení molekulárně biologických otázek
 - Protein Databank
   - PDB od roku 1972 Brookhaven National Laboratory (BNL)
@@ -277,8 +269,14 @@ Karel Berka
   - for Structural Bioinformatics (RCSB)
   - http://www.rcsb.org/
 
+</div>
+<div>
+
 ![](img/03_databases/protein_dna_2wty_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (2WTY, CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -385,13 +383,11 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Five things to read on any entry page
 
 
-
 - 1
 
 - Method, resolution, R/R-free
 
 - Decides what the structure can be used for — before anything else.
-
 
 
 - 2
@@ -401,7 +397,6 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - What the biological unit is, and how it differs from the asymmetric unit.
 
 
-
 - 3
 
 - Ligands and their CCD codes
@@ -409,13 +404,11 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Which are biological and which came from the crystallisation drop.
 
 
-
 - 4
 
 - The validation report
 
 - Percentiles against the whole archive and against similar resolution.
-
 
 
 - 5
@@ -431,7 +424,6 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 ## Quality of data in PDB – why validate?
 
 ---
-
 
 
 ---
@@ -573,11 +565,9 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Why pull data through the API rather than by clicking, when the result is the same?
 
 
-
 - A
 
 - The API data are more accurate.
-
 
 
 - B
@@ -585,11 +575,9 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Because the query can be repeated, documented and run over hundreds of entries.
 
 
-
 - C
 
 - Because web pages do not show everything.
-
 
 
 - D
@@ -608,17 +596,14 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - What the other three answers mean
 
 
-
 - A
 
 - Same archive, same data.
 
 
-
 - C
 
 - They show almost everything — the problem is that the selection is manual and unrepeatable.
-
 
 
 - D
@@ -717,11 +702,9 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Each group answers one question from the exercise on the board, and has to say which resource it used and why that one.
 
 
-
 - 1
 
 - 2HI4 — what does PDBe add over RCSB?
-
 
 
 - 2
@@ -729,11 +712,9 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Zeatin — how many structures contain it?
 
 
-
 - 3
 
 - 1stm — what is the quaternary structure?
-
 
 
 - 4
@@ -749,13 +730,11 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Now try it — everyone on their own screen
 
 
-
 - 1
 
 - Routing cards together, 10 min
 
 - Six situations on screen; vote first, then I click. Pointing, not typing.
-
 
 
 - 2
@@ -765,7 +744,6 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Name one thing each interface gives you that the other does not.
 
 
-
 - 3
 
 - Query 2 — CYP3A4 in PDBe-KB, 8 min
@@ -773,13 +751,11 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - How many structures, what do they cover, which ligands are real?
 
 
-
 - 4
 
 - Query 3 — the same protein in AlphaFold DB, 8 min
 
 - What is in the model that is not in the crystal — and the other way round?
-
 
 
 - 5
@@ -809,7 +785,6 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - Two sessions in the computer room. Everything you need you have seen today — the lab is where you use it on real entries.
 
 
-
 - A
 
 - One entry, two interfaces
@@ -817,13 +792,11 @@ The X-ray series is derived: all released entries in that year minus 3DEM and NM
 - 2HI4 in RCSB vs PDBe · zeatin · neighbours of 3T4T · assembly of 1stm · EMDB
 
 
-
 - B
 
 - One protein, many structures
 
 - CYP3A4 in PDBe-KB · the same protein in AlphaFold DB and ESM Atlas · CATH vs SCOP
-
 
 
 - C
@@ -893,13 +866,11 @@ These structures have been obtained through a number of experimental techniques,
 - 45
 
 
-
 ![](img/03_databases/arabinose_binding_2ara_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (2ARA, CC BY 4.0)</span>
 
 
 - β-strands
-
 
 
 - α-helices
@@ -908,9 +879,6 @@ These structures have been obtained through a number of experimental techniques,
 
 - sugar-binding
 - domains
-
-
-
 
 
 - loops
@@ -931,8 +899,8 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
 
 ## Základní vyhledávání
 
-![](img/03_databases/rcsb_homepage_search_2026.webp)
-<span class="cite">RCSB PDB homepage & search bar (rcsb.org, CC0)</span>
+<div class="cols">
+<div>
 
 - Peter W. Rose, Wolfgang F. Bluhm, et al. The RCSB Protein Data Bank: site functionality and bioinformatics use cases Nature Interaction Database doi:10.1038/pid.2011.1
 
@@ -945,9 +913,21 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
   - “Sequence”
   - “Ligand”
 
+</div>
+<div>
+
+![](img/03_databases/rcsb_homepage_search_2026.webp)
+<span class="cite">RCSB PDB homepage & search bar (rcsb.org, CC0)</span>
+
+</div>
+</div>
+
 ---
 
 ## Results Browser
+
+<div class="cols">
+<div>
 
 - Nahoře:
   - unreleased entries,
@@ -968,8 +948,14 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
 
 - Peter W. Rose, Wolfgang F. Bluhm, et al. The RCSB Protein Data Bank: site functionality and bioinformatics use cases Nature Interaction Database doi:10.1038/pid.2011.1
 
+</div>
+<div>
+
 ![](img/03_databases/rcsb_search_results_2026.webp)
 <span class="cite">RCSB PDB query & results interface (rcsb.org, CC0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -985,6 +971,9 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
 
 ## Structure Summary
 
+<div class="cols">
+<div>
+
 - Tabs – další odkazy na:
   - Sequence (+ secondary-structure annotations);
   - Annotations (external data from SCOP, CATH, GO, Pfam, Structural Biology Knowledgebase);
@@ -996,12 +985,21 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
   - Geometry (bond lengths and angles, Ramachandran plot);
   - Links (hyperlinks to external resources with data related to the specific PDB entry).
 
+</div>
+<div>
+
 ![](img/03_databases/rcsb_2cpk_summary_2026.webp)
 <span class="cite">RCSB PDB structure summary 2CPK (rcsb.org, CC0)</span>
+
+</div>
+</div>
 
 ---
 
 ## Advanced search
+
+<div class="cols">
+<div>
 
 - Vyhledávání dle:
   - text search
@@ -1015,8 +1013,14 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
 - Result count
 - Kombinování kritérií
 
+</div>
+<div>
+
 ![](img/03_databases/rcsb_advanced_search_2026.webp)
 <span class="cite">RCSB PDB Advanced Search builder (rcsb.org, CC0)</span>
+
+</div>
+</div>
 
 ---
 
@@ -1051,15 +1055,10 @@ Let’s go back to the lefthand menu and continue to explore a couple more of th
 - 53
 
 
-
-
-
-
 - Authors, Release Date,
 - Classification, Experiment, Compound & Citation
 
 - Click ID, structure, or title to access structure summary page
-
 
 
 - **Polymer & Nucleic Acid Entities (`2WTY`):** Transcription factor MafB homodimer bound to double-stranded DNA (Macromolecules & Small Molecules sections on `rcsb.org/structure/2WTY`).
@@ -1173,8 +1172,8 @@ Cookies are used to store your preferences and they will remain for any structur
 
 ## Sequence Report
 
-![](img/03_databases/rcsb_2arc_sequence_2026.webp)
-<span class="cite">RCSB PDB Sequence / 1D–3D alignment view 2ARC (rcsb.org, CC0)</span>
+<div class="cols">
+<div>
 
 - Copyright OpenHelix. No use or reproduction without express written consent
 
@@ -1201,9 +1200,18 @@ Cookies are used to store your preferences and they will remain for any structur
 
 - References below
 
+</div>
+<div>
+
+![](img/03_databases/rcsb_2arc_sequence_2026.webp)
+<span class="cite">RCSB PDB Sequence / 1D–3D alignment view 2ARC (rcsb.org, CC0)</span>
+
+</div>
+</div>
+
 <!--
 Here are the tabs that are across the top of the structure summary page that allow you to access more specific results. We have been previously examining the summary, but now are looking at the first of the detailed report tabs, the Sequence and Structure Details section. This section does a lot more than simply give you the sequence of the protein.  It has a beautiful graphic showing you where the secondary structures are with respect to the sequence, and you can also utilize this “More annotations” menu to choose domain assignments or secondary structure annotations.
- 
+
 At the bottom of the page there is a preferences section that allows you to specify how you would like to view the graphic in terms of three dimensional and page parameters. Once you have made your selections you simply click on “Submit” and the sequence will be shown according to your preferences. You will also find references in the lower section that is not shown in this cropped screenshot.
 -->
 
@@ -1211,13 +1219,12 @@ At the bottom of the page there is a preferences section that allows you to spec
 
 ## Annotations Report
 
-![](img/03_databases/rcsb_2arc_annotations_2026.webp)
-<span class="cite">RCSB PDB Annotations tab 2ARC (rcsb.org, CC0)</span>
+<div class="cols">
+<div>
 
 - Copyright OpenHelix. No use or reproduction without express written consent
 
 - 56
-
 
 
 - Database links
@@ -1234,11 +1241,16 @@ At the bottom of the page there is a preferences section that allows you to spec
 - SBKB
 
 
-
-
-
-
 - **Browse Annotations:** navigate directly from an entry to `CATH`, `SCOP2`, `EC`, and `GO` functional/structural trees on `rcsb.org`.
+
+</div>
+<div>
+
+![](img/03_databases/rcsb_2arc_annotations_2026.webp)
+<span class="cite">RCSB PDB Annotations tab 2ARC (rcsb.org, CC0)</span>
+
+</div>
+</div>
 
 
 <!--
@@ -1263,7 +1275,6 @@ This is another page that can be customized using the arrows or Hide buttons. No
 - Copyright OpenHelix. No use or reproduction without express written consent
 
 - 57
-
 
 
 - **Handling PDB Redundancy:** cluster chains before statistical or ML benchmarking so over-represented proteins do not bias results.
@@ -1310,8 +1321,8 @@ Here in the lower section of this page, under the Gene Details section, is the n
 
 ## Methods Report
 
-![](img/03_databases/rcsb_2arc_experiment_2026.webp)
-<span class="cite">RCSB PDB Experiment tab 2ARC (rcsb.org, CC0)</span>
+<div class="cols">
+<div>
 
 - Copyright OpenHelix. No use or reproduction without express written consent
 
@@ -1324,6 +1335,15 @@ Here in the lower section of this page, under the Gene Details section, is the n
 - Sections depend on methodology
 
 - *Space group notation (Hermann–Mauguin):* specifies crystal lattice centering and symmetry elements (e.g., `P 21 21 21` = primitive orthorhombic with three 2₁ screw axes).
+
+</div>
+<div>
+
+![](img/03_databases/rcsb_2arc_experiment_2026.webp)
+<span class="cite">RCSB PDB Experiment tab 2ARC (rcsb.org, CC0)</span>
+
+</div>
+</div>
 
 
 <!--
@@ -1358,11 +1378,11 @@ The top section reviews the crystallization conditions and methods, information 
 
 <!--
 Let’s now return to the homepage to take a quick look at educational resources available from the RCSB PDB. 
- 
+
 The “Understanding PDB Data” link will take you to an extensive page of information topics, as you can see here. The table of contents shows the subjects covered. It is a beautifully illustrated and clearly written document that provides information helpful to both beginners and advanced researchers. 
- 
+
 Selecting the Educational Resources link brings you to a large page highlighting a variety of resources including a Kiosk Viewer that displays animations of PDB structures, Posters, tutorials, details about molecular animation, classroom activities and lessons, upcoming events and more.
- 
+
 Next we will take a look at the Molecule of the Month feature by clicking here.
 -->
 
@@ -1370,8 +1390,8 @@ Next we will take a look at the Molecule of the Month feature by clicking here.
 
 ## Molecule of the Month
 
-![](img/03_databases/rcsb_motm_categories_2026.webp)
-<span class="cite">RCSB PDB-101 Molecule of the Month (CC BY 4.0)</span>
+<div class="cols">
+<div>
 
 - Copyright OpenHelix. No use or reproduction without express written consent
 
@@ -1388,6 +1408,15 @@ Next we will take a look at the Molecule of the Month feature by clicking here.
 
 
 - **Example MotM Feature:** *Oct and Sox Transcription Factors* (`pdb101.rcsb.org/motm/123`, CC BY 4.0) linking structure to stem-cell pluripotency.
+
+</div>
+<div>
+
+![](img/03_databases/rcsb_motm_categories_2026.webp)
+<span class="cite">RCSB PDB-101 Molecule of the Month (CC BY 4.0)</span>
+
+</div>
+</div>
 
 <!--
 The Molecule of the Month resource uses text, images and interactive Jmol displays to teach users about many different types of structures and their biological significance. 
@@ -1410,7 +1439,6 @@ Molecules are grouped into the broad categories seen here. Alternatively, if you
 - Structure Summary pages provide detailed results
 
 
-
 ![](img/03_databases/rcsb_2arc_exercise_seq_2026.webp)
 <span class="cite">RCSB PDB Sequence view 2ARC (rcsb.org, CC0)</span>
 
@@ -1422,8 +1450,8 @@ Molecules are grouped into the broad categories seen here. Alternatively, if you
 
 <!--
 The structure summary page is the homepage for each structure in RCSB PDB. It contains an extensive amount of information, and also gives you access to many other detailed results pages. You find information on sequence details, methodology and many other features of the structure, as well. 
- 
+
 RCSB PDB also provides you with many tools to view and manipulate the structures you want to learn more about. You can examine the biological assemblies, as well as the asymmetric units, with many different viewers. Here’s an image of AraC. So, at the click of a mouse, you can access vast amounts of information about the structure you are interested in.
- 
+
 Thank you for taking the time to view this tutorial!
 -->

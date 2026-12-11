@@ -12,7 +12,6 @@ math: katex
 
 KFC/STBI Structural Bioinformatics
 
-1
 
 Structure Alignment and Prediction
 Karel Berka
@@ -39,7 +38,6 @@ Karel Berka
     - AlphaFold
     - RosettaFoldAA
 
-- 2
 
 ---
 
@@ -48,7 +46,6 @@ Karel Berka
 ---
 
 - 4
-
 
 
 - Are Those Structures Similar?
@@ -68,26 +65,6 @@ Karel Berka
 - 5
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 - Structural Alignment
 
 - To find the best pairing between two structures
@@ -98,7 +75,6 @@ Karel Berka
 ---
 
 - 6
-
 
 
 - Structural Alignment
@@ -117,7 +93,6 @@ Karel Berka
 - 7
 
 
-
 - Structural alignment
 
 - Warning:
@@ -128,7 +103,6 @@ Karel Berka
 ---
 
 - 8
-
 
 
 - Why to use structural alignment?
@@ -170,11 +144,9 @@ Karel Berka
 - Two proteins share 22 % sequence identity over their whole length. What does that tell you about their structures?
 
 
-
 - A
 
 - They will almost certainly be similar — above 20 % is enough.
-
 
 
 - B
@@ -182,11 +154,9 @@ Karel Berka
 - You are in the grey zone — the similarity may or may not be real; a more sensitive method is needed.
 
 
-
 - C
 
 - They are certainly different.
-
 
 
 - D
@@ -205,17 +175,14 @@ Karel Berka
 - What the other three answers mean
 
 
-
 - A
 
 - That holds reliably only above roughly 30 %; 22 % is the twilight zone.
 
 
-
 - C
 
 - Many well-documented homologies sit below 20 % identity.
-
 
 
 - D
@@ -267,6 +234,9 @@ Karel Berka
 
 ## CE (Combinatorial Extension)
 
+<div class="cols">
+<div>
+
 - 11
 
 - pairs of protein segments by 8 AA
@@ -282,8 +252,14 @@ Karel Berka
   - μ is the mean of the population;
   - σ is the standard deviation of the population.
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s16_img02.png)
 <span class="cite">Simple mathematical formula expression (non-copyrightable / Wikipedia PD SVG render)</span>
+
+</div>
+</div>
 
 ---
 
@@ -392,7 +368,6 @@ Karel Berka
 
 - Critical Assessment of protein Structure Prediction
 
-- 19
 
 ---
 
@@ -455,11 +430,9 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - Why does TM-score divide by d₀ = 1.24·∛(L−15) − 1.8, a quantity that depends on chain length?
 
 
-
 - A
 
 - To keep the score between 0 and 1.
-
 
 
 - B
@@ -467,11 +440,9 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - So that two random structures score the same regardless of length — otherwise longer proteins would look more similar.
 
 
-
 - C
 
 - Because longer proteins are solved at higher resolution.
-
 
 
 - D
@@ -490,17 +461,14 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - What the other three answers mean
 
 
-
 - A
 
 - The function 1/(1+(d/d₀)²) already does that.
 
 
-
 - C
 
 - Chain length and resolution are unrelated.
-
 
 
 - D
@@ -547,13 +515,22 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 
 ---
 
+<div class="cols">
+<div>
+
 - **Worst CASP14 cases (`GDT_TS ~ 45`):** multi-domain relative orientation uncertainty when inter-domain contacts are sparse or flexible.
 
 - GDT_TS = 44.6
 
 - The worst prediction of AlphaFold 2 in CASP 14
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s33_img32.webp)
+
+</div>
+</div>
 
 ---
 
@@ -592,7 +569,6 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
   - AlphaFold
   - Xfolds…
 
-- 28
 
 ---
 
@@ -673,6 +649,9 @@ karel.berka@upol.cz
 
 ## When to use Homology modelling?
 
+<div class="cols">
+<div>
+
 - 33
 
 - if there is enough similarity between target and template sequences
@@ -680,12 +659,21 @@ karel.berka@upol.cz
   - at least
 - 30% IDENTITY
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/homology_twilight_zone_rmsd.png)
 <span class="cite">Own schematic based on Chothia & Lesk (EMBO J 1986)</span>
+
+</div>
+</div>
 
 ---
 
 ## Threading
+
+<div class="cols">
+<div>
 
 - 34
 
@@ -694,7 +682,13 @@ karel.berka@upol.cz
 - I-Tasser
   - http://zhanglab.ccmb.med.umich.edu/I-TASSER
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s41_img42.png)
+
+</div>
+</div>
 
 ---
 
@@ -706,9 +700,6 @@ karel.berka@upol.cz
 
 ![](img/05_comparison_prediction/statistical_potential_scheme.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
-
-
-
 
 
 - **Orientation- & Distance-Dependent Potentials (DOPE / DFIRE):** score radial and angular distributions of atom pairs observed in high-resolution PDB structures.
@@ -724,7 +715,7 @@ karel.berka@upol.cz
 - Boltzmann formula
   - wij – free energy
   - ρij(r) – density of contacts between aminoacids i and j at distance r
-  - ρ - reference density at separation
+  - ρ* - reference density at separation
 - Phenomenological potential1
 - [1] Miyazawa, S. & Jernigan, R.L. PROTEINS,1999, (36)357–369
 
@@ -755,24 +746,36 @@ $$
 
 ## I-TASSER
 
+<div class="cols">
+<div>
+
 - 38
 
 - Best automated server for prediction of 3D structure
 - http://zhanglab.ccmb.med.umich.edu/I-TASSER/
+
+</div>
+<div>
 
 ![](img/05_comparison_prediction/threading_plm_ares_methods.svg)
 <span class="cite">Own schematic comparing I-TASSER, RGN2 & ARES (CC BY 4.0)</span>
 
 ![](img/05_comparison_prediction/s45_img48.png)
 
+</div>
+</div>
+
 ---
 
 ## I-TASSER
 
+<div class="cols">
+<div>
+
 - 39
 
 - LOMETS
-  - – metaserver pro 8 methods of prediction for tertiary structure of fragments
+  - metaserver pro 8 methods of prediction for tertiary structure of fragments
 - use of fragments from identified templates
   - replica-exchange Monte Carlo simulations
   - threading of not homologous regions (loops)
@@ -781,11 +784,20 @@ $$
 - again LOMETS on individual clusters
 - TM-align - sequence-order independent protein structure alignment
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s46_img49.png)
+
+</div>
+</div>
 
 ---
 
 ## energy terms
+
+<div class="cols">
+<div>
 
 - 40
 
@@ -802,7 +814,13 @@ $$
 - CB.comm: C-beta positions
 - sidechain.comm: Sidechain center positions
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s47_img50.png)
+
+</div>
+</div>
 
 ---
 
@@ -819,6 +837,9 @@ $$
 
 ## Ab initio modeling
 
+<div class="cols">
+<div>
+
 - 42
 
 - ab initio = without template
@@ -828,7 +849,13 @@ $$
 - ab initio and comparative models of protein domains
 - The least precise, but the only one which can be use when no template is known
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s49_img51.webp)
+
+</div>
+</div>
 
 ---
 
@@ -915,7 +942,6 @@ $$
 - predict protein–protein docking and design new proteins with the help of
 - ~60 000 active computers over 210 teraFLOPS on average as of July 29, 2016
 
-- 47
 
 ---
 
@@ -945,9 +971,11 @@ $$
 
 - under the hood
 
-- 49
 
 ---
+
+<div class="cols">
+<div>
 
 > *Nature News (30 Nov 2020):* "'It will change everything': DeepMind's AI makes gigantic leap in solving protein structures."
 
@@ -957,7 +985,13 @@ $$
 
 > *Český tisk (prosinec 2020):* "Průlom v biologii: AI určila 3D struktury proteinů s přesností blízkou experimentu."
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s57_img67.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1016,6 +1050,9 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
 
 ## Training
 
+<div class="cols">
+<div>
+
 - PDB database + PDB70 clusters
 - training db:
 - 40% identity clusters, crop to 258 residues, batches by 128 per Tensor processing unit (TPU)
@@ -1030,7 +1067,13 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
 
 - https://www.nature.com/articles/s41586-021-03819-2
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s60_img72.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1098,20 +1141,27 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ## Timings
 
+<div class="cols">
+<div>
+
 - one GPU minute per model with 384 residues
 - => allows proteome-scale studies
 - 1500 residues trimer (SARS-CoV2 S protein) - about a day on ELIXIR CZ Metacentrum pipeline
 
 - 57
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s64_img79.webp)
+
+</div>
+</div>
 
 ---
 
 ## AlphaFoldDB
 
-
-- 58
 
 ---
 
@@ -1120,11 +1170,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Both domains of a predicted complex have pLDDT ≈ 93, but the PAE between them is 24 Å. What may you claim?
 
 
-
 - A
 
 - The whole model is reliable, including the relative position of the domains.
-
 
 
 - B
@@ -1132,11 +1180,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Each domain is reliable on its own; their relative orientation in the model is essentially arbitrary.
 
 
-
 - C
 
 - The model is unreliable overall and not worth using.
-
 
 
 - D
@@ -1155,17 +1201,14 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - What the other three answers mean
 
 
-
 - A
 
 - High pLDDT is local — inside each domain. It says nothing about how they sit relative to one another.
 
 
-
 - C
 
 - The individual domains are usable — for finding a binding site, or for molecular replacement.
-
 
 
 - D
@@ -1235,8 +1278,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 ## Usages
 
 
-- 64
-
 ---
 
 ## AlphaFold in Google Colab
@@ -1260,6 +1301,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ---
 
+<div class="cols">
+<div>
+
 - Alphafold on ELIXIR CZ
 
 - Alphafold needs good GPU/TPU to run -> not many people have it on their PC
@@ -1269,7 +1313,13 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
   - https://wiki.metacentrum.cz/wiki/AlphaFold
 - speed is dependent on size of predicted protein but can be in order of tens of minutes
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s75_img93.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1332,6 +1382,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ---
 
+<div class="cols">
+<div>
+
 - 71
 
 - Single-sequence protein structure prediction using language models from deep learning
@@ -1340,7 +1393,13 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 - https://www.youtube.com/watch?v=eobc7cMMpeY&feature=youtu.be
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s80_img105.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1373,22 +1432,32 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 ## MrParse: Finding homologues in the PDB and the EBI AlphaFold database for Molecular Replacement and more
 
 
+<div class="cols">
+<div>
+
 - 74
 
 - Adam J. Simpkin, Jens M. H. Thomas, Ronan M. Keegan, Daniel J. Rigden
 - doi: https://doi.org/10.1101/2021.09.02.458604
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s83_img109.webp)
 <span class="cite">Open-source MrParse / CCP4 web tool output screenshot</span>
+
+</div>
+</div>
 
 ---
 
 ## ALPHAFOLD Limitations
 
 
-- 75
-
 ---
+
+<div class="cols">
+<div>
 
 - Are structural biologists and bioinformaticians on the job market?
 
@@ -1400,7 +1469,13 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Alphafold is not good with orphan sequences
 - Alphafold does not tell much about folding process
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s85_img110.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1420,6 +1495,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ---
 
+<div class="cols">
+<div>
+
 - Summary
 
 - Alphafold2 made a huge leap in prediction accuracy
@@ -1429,7 +1507,13 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Alphafold has inspired many tools already – ESMfold, OpenFold, ColabFold, …
 - Alphafold limits are yet to be fully described
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s87_img113.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1448,11 +1532,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Groups superpose 1AKE and 4AKE in PyMOL and report RMSD with the residue set they used. Every group uses a different command or selection.
 
 
-
 - 1
 
 - align (default, with outlier rejection)
-
 
 
 - 2
@@ -1460,11 +1542,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - align, cycles=0 (no rejection)
 
 
-
 - 3
 
 - super (structure-based)
-
 
 
 - 4
@@ -1480,7 +1560,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - CASP - Critical Assessment of techniques for protein Structure Prediction - runs every two years - http://www.predictioncenter.org/casp13 - large QA for whole protein modelling field - establishes the criteria and ranks prediction teams, programs and servers - last round not yet published - special Proteins 2019 issue
 - CAMEO - Continuous Automated Model EvaluatiOn - runs every week - https://www.cameo3d.org/ - tests 3D structure prediction, Quality of Model Estimation, Contact Prediction - 3D - based on IDDT (Local Distance Difference Test - model vz exp. 0-100(best) - QE - predicted IDDT>60
 
-- 80
 
 ---
 
@@ -1534,13 +1613,22 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ## CAPRI
 
+<div class="cols">
+<div>
+
 - Critical Assessment of Prediction of Interactions
 - http://www.ebi.ac.uk/msd-srv/capri/
 
 - 83
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s93_img117.webp)
 <span class="cite">Official CAPRI / EMBL-EBI open portal screenshot</span>
+
+</div>
+</div>
 
 ---
 
@@ -1558,6 +1646,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 ---
 
+<div class="cols">
+<div>
+
 - Summary
 
 - Alphafold2 made a huge leap in prediction accuracy
@@ -1567,7 +1658,13 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Alphafold has inspired many tools already
 - Alphafold limits are yet to be fully described
 
+</div>
+<div>
+
 ![](img/05_comparison_prediction/s95_img119.webp)
+
+</div>
+</div>
 
 ---
 
@@ -1607,7 +1704,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 
 - AlphaFold
 
-- 90
 
 ---
 
