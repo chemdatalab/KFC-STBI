@@ -45,11 +45,22 @@ Karel Berka · UP Olomouc · Interactive deck: [07_STBI_complexes_ZS2026.html](.
 
 *2 · Therapeutic Case Study — Zhang et al., Cell Rep 2021 (PDB `7KI0`: semaglutide); Sun et al., PNAS 2022 (PDB `7RGP`: tirzepatide)*
 
+<div class="cols-wide">
+<div>
+
 Interactive 6-scene **MolViewSpec** 3D story (`6LN2`, `6X18`, `7KI0`, `7FIM`, `6XOX`): [Open interactive GLP-1 story](../applets/07_STBI_complexes_ZS2026.html)
 
 - **Two-domain switch:** C-term anchors ECD; N-term enters 7TM core → TM6 opens for Gs → cAMP (PDB `7KI0`, `7RGP`).
 - **Semaglutide (`7KI0`):** `Aib8` stops DPP-4 proteolysis; `C18` fatty acid tether at `Lys26` binds serum albumin ($t_{1/2} \approx 1\text{ week}$).
 - **Tirzepatide (`7RGP`):** interface edits tune dual/triple agonism (GLP-1R + GIPR).
+
+</div>
+<div>
+
+![h:410](img/07_complexes/glp1_receptor_switch.svg)
+
+</div>
+</div>
 
 ---
 

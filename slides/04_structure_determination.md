@@ -5,7 +5,6 @@ lang: en
 paginate: true
 math: katex
 ---
-
 <!-- _class: lead -->
 
 # 04 · How Structures Are Determined
@@ -17,10 +16,9 @@ experimentally
 Karel Berka
 
 ---
-
 ## How to get Structure of Macromolecules
 
-<div class="cols">
+<div class="cols-wide">
 <div>
 
 - RTG
@@ -32,78 +30,63 @@ Karel Berka
   - electron shell
   - low resolution
   - large complexes
-
 - NMR
   - torsion angles and distances
   - dynamical information available
   - MD model
-    - MS
-      - distances
-      - molecular weights
-      - solvent accesibility
-    - and others…
-      - FRET - distances
+    - MS — distances, molecular weights, solvent accessibility
+    - Others — FRET (distances)
 
 </div>
 <div>
 
-![](img/04_structure_determination/bdna_1bna_pdbe.png)
+![h:340](img/04_structure_determination/bdna_1bna_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1BNA, CC BY 4.0)</span>
 
 </div>
 </div>
 
+<style scoped>section { font-size: 19px; line-height: 1.28; }</style>
 
 ---
-
 ## X-ray crystallography
 
+<div class="cols">
+<div>
 
 - cloning
-
 - protein
 - expression
-
 - protein
 - purification
-
 - crystallisation
 
+</div>
+<div>
+
 - RTG diffraction
-
 - structure elucidation
-
 - phase problem
-
 - map of
 - electron
 - density
 
+</div>
+</div>
 
 ---
-
 ## X-ray crystallography
 
-
-![](img/04_structure_determination/lysozyme_crystals_commons.jpg)
-<span class="cite">Wikimedia Commons: File:Lysozyme_crystals.jpg (CC0)</span>
-
-![](img/04_structure_determination/xray_diffraction_simulated.png)
-<span class="cite">Own simulated crystal diffraction pattern (CC BY 4.0)</span>
-
-![](img/04_structure_determination/electron_density_resolution_series.png)
-<span class="cite">Own synthetic electron density map series (CC BY 4.0)</span>
-
 - 1. protein crystals
-
 - 2. diffraction experiment
-
 - 3. map of electron density
 - 4. model fit
 
+![h:210](img/04_structure_determination/lysozyme_crystals_commons.jpg) ![h:210](img/04_structure_determination/xray_diffraction_simulated.png) ![h:210](img/04_structure_determination/electron_density_resolution_series.png)
+
+<span class="cite">Wikimedia Commons: File:Lysozyme_crystals.jpg (CC0) · Own simulated crystal diffraction pattern (CC BY 4.0) · Own synthetic electron density map series (CC BY 4.0)</span>
 
 ---
-
 ## Why X-Ray?
 
 - Elmag radiation interacts with objects of similar size with their wavelength (λ)
@@ -115,9 +98,7 @@ Karel Berka
 - 1 Å (Ångström) = 0.1 nm C-N = 1,45 Å
 - 1 Å = 10-10 m N-(H)…..O = 2,8 Å
 
-
 ---
-
 ## Why Crystals?
 
 <div class="cols">
@@ -139,24 +120,27 @@ Karel Berka
 </div>
 </div>
 
-
 ---
-
 ## Crystallisation
 
-- Energetical diagram of crystallisation
+<div class="cols-wide">
+<div>
 
+- Energetical diagram of crystallisation
 - Airlie J McCoy, Protein Crystallography course
 - http://www-structmed.cimr.cam.ac.uk/Course/Crystals/intro.html
-
-![](img/04_structure_determination/hanging_drop_crystallization.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - Experiment – hanging drop
 
+</div>
+<div>
+
+![h:380](img/04_structure_determination/hanging_drop_crystallization.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Crystal lattice
 
 <div class="cols">
@@ -181,9 +165,7 @@ Karel Berka
 </div>
 </div>
 
-
 ---
-
 ## Symmetry Operations
 
 <div class="cols">
@@ -209,7 +191,6 @@ Karel Berka
 </div>
 
 ---
-
 ## Assymetric unit and unit cell
 
 - Assymetric unit = smallest unit from which we can obtain unit cell with operations of symmetry
@@ -219,9 +200,7 @@ Karel Berka
 
 - unit cell
 
-
 ---
-
 ## Typical Point Groups of Symmetry of Protein Crystals
 
 
@@ -243,38 +222,27 @@ Karel Berka
 </div>
 </div>
 
-
 ---
-
 ## Crystal Contacts
 
 - Protein crystals contain a lot of solvent
 - Molecular contacts within crystal do not have usually (well not always) effect on protein structure
-
-![](img/04_structure_determination/glycolate_oxidase_1po5_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1PO5 assembly, CC BY 4.0)</span>
-
 - Packing of glycolate oxidase (schematically)
-
-- 12
-
-![](img/04_structure_determination/s14_img16.webp)
-
 - PDBID:1po5
 
----
+![h:270](img/04_structure_determination/glycolate_oxidase_1po5_pdbe.png) ![h:270](img/04_structure_determination/s14_img16.webp)
 
+<span class="cite">EMBL-EBI PDBe (1PO5 assembly, CC BY 4.0)</span>
+
+---
 ## Diffraction Principle
+
+<div class="cols-wide">
+<div>
 
 - Bragg’s law
 - n.λ= 2d.sinθ
 - (W. H. Bragg & W. L. Bragg, 1912)
-
-![](img/04_structure_determination/bragg_law_ewald_sphere.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
-![](img/04_structure_determination/protein_crystal_lysozyme_cc0.jpg)
-<span class="cite">Wikimedia Commons: File:Lysozyme_crystals.jpg (CC0)</span>
 
 $$
 n\lambda = 2 d_{hkl} \sin\theta \quad \text{(constructive interference when path difference equals integer wavelengths)}
@@ -283,26 +251,26 @@ $$
 - Diffracted radiation - sets of planes,
 - parallel planes get boost in signal
 
+</div>
+<div>
+
+![h:220](img/04_structure_determination/bragg_law_ewald_sphere.svg) ![h:220](img/04_structure_determination/protein_crystal_lysozyme_cc0.jpg)
+<span class="cite">Own schematic (CC BY 4.0) · Wikimedia Commons: File:Lysozyme_crystals.jpg (CC0)</span>
+
+</div>
+</div>
 
 ---
-
 ## X-ray Diffraction
-
-![](img/04_structure_determination/xray_diffraction_experiment.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
-![](img/04_structure_determination/protein_bragg_diffraction.png)
-<span class="cite">Own simulated crystal diffraction pattern (CC BY 4.0)</span>
-
-![](img/04_structure_determination/bdna_helical_diffraction_xpattern.png)
-<span class="cite">Own simulated helical fiber X-pattern illustrating Photo 51 (CC BY 4.0)</span>
 
 - Rosalind Franklin & Raymond Gosling
 - Nature 171 (1953)
 
+![h:250](img/04_structure_determination/xray_diffraction_experiment.svg) ![h:250](img/04_structure_determination/protein_bragg_diffraction.png) ![h:250](img/04_structure_determination/bdna_helical_diffraction_xpattern.png)
+
+<span class="cite">Own schematic (CC BY 4.0) · Own simulated crystal diffraction pattern (CC BY 4.0) · Own simulated helical fiber X-pattern illustrating Photo 51 (CC BY 4.0)</span>
 
 ---
-
 ## Calculation of Electron Density Map
 
 $$
@@ -311,9 +279,7 @@ $$
 
 - Goal: use amplitudes and phases of thousands of diffractions Fhkl to calculate electron density map ρ(x,y,z)
 
-
 ---
-
 ## Phase Problem
 
 - Amplitudes and phases Fhkl are encoded in diffracted ray beams
@@ -325,48 +291,27 @@ $$
 
 - **Layer lines (`L = 0, 1, 2…`):** intersections of reciprocal lattice planes with the Ewald sphere determine crystal orientation and unit cell spacing.
 
-
 ---
-
 ## Phase Problem Explained with Cats
 
 - Diffraction data with phase information
 - Real diffraction data
 
-![](img/04_structure_determination/fft_real_space_object.png)
-<span class="cite">Own NumPy 2D FFT phase-problem demo (CC BY 4.0)</span>
+![h:200](img/04_structure_determination/fft_real_space_object.png) ![h:200](img/04_structure_determination/fft_real_space_object.png)
 
-![](img/04_structure_determination/fft_real_space_object.png)
-<span class="cite">Own NumPy 2D FFT phase-problem demo (CC BY 4.0)</span>
+![h:200](img/04_structure_determination/fft_magnitude_spectrum.png) ![h:200](img/04_structure_determination/fft_magnitude_spectrum.png)
 
-![](img/04_structure_determination/fft_magnitude_spectrum.png)
-<span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
-
-![](img/04_structure_determination/fft_magnitude_spectrum.png)
-<span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
-
+<span class="cite">Own NumPy 2D FFT phase-problem demo (CC BY 4.0) · Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
 
 ---
-
 ## Reconstruction of Object
 
-- FT
-- easy
-- FT
-- hard
+- Fourier transform: **easy** (forward &amp; inverse when both amplitudes $|F|$ and phases $\alpha$ are known; losing phases makes inverse reconstruction **hard**)
 
-![](img/04_structure_determination/fft_real_space_object.png)
-<span class="cite">Own NumPy 2D FFT phase-problem demo (CC BY 4.0)</span>
-
-![](img/04_structure_determination/fft_magnitude_spectrum.png)
-<span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
-
-![](img/04_structure_determination/fft_magnitude_spectrum.png)
-<span class="cite">Own NumPy 2D FFT magnitude spectrum (CC BY 4.0)</span>
-
+![h:260](img/04_structure_determination/fft_real_space_object.png) ![h:260](img/04_structure_determination/fft_magnitude_spectrum.png)
+<span class="cite">Own NumPy 2D FFT object &amp; diffraction magnitude spectrum (CC BY 4.0)</span>
 
 ---
-
 ## Phase Problem
 
 - F1, Φ1 F2, Φ2
@@ -382,7 +327,6 @@ $$
 - John C. Kendrew
 
 ---
-
 ## How to Solve Phase Problem
 
 - Direct methods
@@ -398,10 +342,11 @@ $$
   - Použijeme vícečetnou nebo jednoduchou anomální difrakci (Multiple nebo Single Anomolous Diffraction). MAD
 - there is an app for that… SOLVE, SHELL-X, Phaser…
 
-
 ---
-
 ## First Electron Density Map
+
+<div class="cols-wide">
+<div>
 
 - Phase and Amplitudes => Fourrier transformation => electron density map
 - Fitting of model
@@ -409,18 +354,18 @@ $$
   - identification of secondary structural elements
   - use of sequential information
 - Programs: CNS, O, COOT, ARPwARP
-
-![](img/04_structure_determination/edensity_contour_comparison.png)
-<span class="cite">Own synthetic density contour comparison (CC BY 4.0)</span>
-
-![](img/04_structure_determination/myoglobin_1mbn_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1MBN, CC BY 4.0)</span>
-
 - **Electron density refinement:** model coordinates are fitted iteratively into $2F_o - F_c$ (total density) and inspected with difference $F_o - F_c$ peaks.
 
+</div>
+<div>
+
+![h:195](img/04_structure_determination/edensity_contour_comparison.png) ![h:195](img/04_structure_determination/myoglobin_1mbn_pdbe.png)
+<span class="cite">Own synthetic density contour comparison (CC BY 4.0) · EMBL-EBI PDBe (1MBN, CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 - ABCD 1
 
 - A structure has 3.2 Å resolution. What follows for your work with it?
@@ -446,7 +391,6 @@ $$
 - Hydrogen atoms are visible, so we know the hydrogen bonds.
 
 ---
-
 - ANSWER 1 · B
 
 
@@ -474,34 +418,32 @@ $$
 - Sources: wwPDB validation reports; Wlodawer et al., FEBS J 2008.
 
 ---
-
 ## Resolution (R)
+
+<div class="cols-wide">
+<div>
 
 - in Å,
 - Distance for distinguishing of two points. Details should be distinguishable at 0.7∙R.
 - better R – easier model building!
 - (more refflections – better signal-to-noise ratio)
-
-![](img/04_structure_determination/photosystem_ii_3wu2_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (3WU2 Photosystem II, CC BY 4.0)</span>
-
 - 3.5 Å map of photosystem II
-
-![](img/04_structure_determination/heme_myoglobin_1mbn_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1MBN ~2 Å myoglobin, CC BY 4.0)</span>
-
 - 2.3 Å map of photosynthetic reaction centre
-
-![](img/04_structure_determination/edensity_sidechain_resolution.png)
-<span class="cite">Own synthetic electron density resolution comparison (CC BY 4.0)</span>
-
 - **At 1.5–2.0 Å resolution:** aromatic rings (`His`, `Trp`, `Tyr`) show holes in density and carboxylate oxygens resolve H-bond geometry clearly.
-
 - 0.95 Å map of elastase
 
+</div>
+<div>
+
+![h:175](img/04_structure_determination/photosystem_ii_3wu2_pdbe.png) ![h:175](img/04_structure_determination/heme_myoglobin_1mbn_pdbe.png) ![h:175](img/04_structure_determination/edensity_sidechain_resolution.png)
+<span class="cite">EMBL-EBI PDBe (3WU2 Photosystem II, CC BY 4.0) · EMBL-EBI PDBe (1MBN ~2 Å myoglobin, CC BY 4.0) · Own synthetic electron density resolution comparison (CC BY 4.0)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 ## Low Resolution
 
 - Mapy s nízkým rozlišením ukazují pouze obecné vlastnosti jako je např. tvar molekuly a umístění elementů sekundární struktury.
@@ -511,9 +453,7 @@ $$
 ![](img/04_structure_determination/tropomyosin_1c1g_pdbe.png)
 <span class="cite">EMBL-EBI PDBe (1C1G tropomyosin coiled-coil, CC BY 4.0)</span>
 
-
 ---
-
 ## Klasické rozlišení proteinů
 
 - běžné rozlišení u proteinových struktur pod 2.5 Å
@@ -525,9 +465,7 @@ $$
 
 - R = 2.6 Å
 
-
 ---
-
 ## Vysoké rozlišení
 
 - Mapa elektronové hustoty s velmi vysokým rozlišením jasně ukazuje pozice jednotlivých atomů.
@@ -538,9 +476,7 @@ $$
 - R = 1.2 Å
 - H-vazby (fialová) mezi N a O atomy.
 
-
 ---
-
 ## Validace
 
 <div class="cols">
@@ -564,9 +500,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## kontrola kvality
 
 - Model quality is assessed with Knowledge-Based (KB) and Model-vs-Data (MvD) metrics
@@ -586,9 +520,7 @@ $$
   - 10. Distorted geometry plots
 - Rfree – cross-validace - 5-10 % dat vynecháno.
 
-
 ---
-
 - ABCD 2
 
 - Residues 45–58 are missing from the file although UniProt has them. What happened?
@@ -614,7 +546,6 @@ $$
 - A download error.
 
 ---
-
 - ANSWER 2 · B
 
 
@@ -642,21 +573,27 @@ $$
 - Sources: mmCIF category pdbx_unobs_or_zero_occ_residues; REMARK 465 in PDB format.
 
 ---
-
 ## ValidatorDB
+
+<div class="cols-wide">
+<div>
 
 - Ligandy
 - kontrola oproti DB
   - kompletnost
   - kontrola chirality
   - substituce
-
-![](img/04_structure_determination/s34_img47.webp)
-
 - Vařeková,R.S., Jaiswal,D., Sehnal,D., Ionescu,C.-M., Geidl,S., Pravda,L., Horský,V., Wimmerová,M. and Koča,J. (2014) MotiveValidator: interactive web-based validation of ligand and residue structure in biomolecular complexes. Nucleic Acids Research, 42(Web Server issue), W227–33.
 
----
+</div>
+<div>
 
+![h:380](img/04_structure_determination/s34_img47.webp)
+
+</div>
+</div>
+
+---
 - ABCD 3
 
 - The structure was measured at 100 K. How does that limit your conclusions about conformation?
@@ -682,7 +619,6 @@ $$
 - It means the B-factors are zero.
 
 ---
-
 - ANSWER 3 · B
 
 
@@ -710,7 +646,6 @@ $$
 - Sources: Fraser et al., PNAS 2011 (room-temperature crystallography).
 
 ---
-
 - APPLET
 
 - Which claim does the structure carry?
@@ -731,16 +666,12 @@ $$
 - Applet page: tab "Co ze struktury vyčteš" · offline copy: ZS2026-Claude/04-applets/STBI-applets.html
 
 ---
-
 ## And now something completely different…
 
-
 ---
-
 ## NMR aneb Nukleární magnetická rezonance
 
 ---
-
 ## Nukleární magnetická rezonance NMR
 
 <div class="cols">
@@ -762,26 +693,31 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## NMR
+
+<div class="cols-wide">
+<div>
 
 - Externí magnetické pole => energetický rozdíl mezi spinovými stavy jaderných magnetických momentů (m)
 - Rozdíl v populaci stavů je dán rozdílem energií
 - např. ΔE=3.8x10-5 kcal/mol pro 1H při 400 MHz (Bo=9.5T) Nα/Nβ= 1.000064
 - Rozdíly populací velmi malé
 
-![](img/04_structure_determination/nmr_zeeman_splitting.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 $$
 \frac{N_{\alpha}}{N_{\beta}} = e^{\Delta E / k_B T} \approx 1 + \frac{\gamma \hbar B_0}{k_B T} \quad (\text{tiny excess population } \sim 10^{-5}\text{ at } 300\text{ K})
 $$
 
+</div>
+<div>
+
+![h:380](img/04_structure_determination/nmr_zeeman_splitting.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Pravidla pro určení spinu izotopu
 
 - Nukleon.č.(A) Proton.č.(Z) I Detekce
@@ -793,9 +729,7 @@ $$
 - 1H I = 1/2 2(1/2) + 1 = 2 m = ±1/2
 - 14N I = 1 2(1) + 1 = 3 m = -1, 0, 1
 
-
 ---
-
 ## NMR-aktivní jádra v proteinech
 
 <div class="cols">
@@ -818,26 +752,29 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Orientace mag.spinů
+
+<div class="cols-wide">
+<div>
 
 - Bez externího magnetického pole
   - náhodné orientace
   - degenerace
-
 - S magnetickým polem
   - Makroskopická magnetizace (Mz)
-
-![](img/04_structure_determination/nmr_spins_zero_field.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - **Thermal equilibrium in $B_0 > 0$:** spins align slightly in excess with the external magnetic field ($N_\alpha > N_\beta$), producing net longitudinal magnetization $M_z$.
 
+</div>
+<div>
+
+![h:380](img/04_structure_determination/nmr_spins_zero_field.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Vliv magnetického pole
 
 - Energie μ v poli Bo
@@ -851,9 +788,7 @@ $$
 
 - **Larmor precession:** individual magnetic moments precess around $B_0$ at frequency $\omega_0 = \gamma B_0$.
 
-
 ---
-
 ## Rezonance
 
 - rezonanční podmínka: ΔE = hν = ħω = Boγħ
@@ -862,28 +797,18 @@ $$
 
 - ΔE = ħωo
 
-
 ---
-
 ## Excitace a podélná relaxace (Mz -> rovnováha)
 
 - nárůst
 - pokles
-
-![](img/04_structure_determination/nmr_t1_recovery.png)
-<span class="cite">Own plot (CC BY 4.0)</span>
-
-![](img/04_structure_determination/nmr_t1_decay.png)
-<span class="cite">Own plot (CC BY 4.0)</span>
-
-![](img/04_structure_determination/nmr_spins_zero_field.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - **Thermal equilibrium in $B_0 > 0$:** spins align slightly in excess with the external magnetic field ($N_\alpha > N_\beta$), producing net longitudinal magnetization $M_z$.
 
+![h:250](img/04_structure_determination/nmr_t1_recovery.png) ![h:250](img/04_structure_determination/nmr_t1_decay.png) ![h:250](img/04_structure_determination/nmr_spins_zero_field.svg)
+
+<span class="cite">Own plot (CC BY 4.0) · Own schematic (CC BY 4.0)</span>
 
 ---
-
 ## Chemický posun
 
 <div class="cols">
@@ -902,9 +827,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## NMR – řešení struktury makromolekul
 
 <div class="cols">
@@ -923,9 +846,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## NMR proteinů
 
 - Přiřazení pozorovaných 1H rezonancí individuálním aminokyselinám.
@@ -936,18 +857,14 @@ $$
 
 - **Unlabeled protein ($^1$H-only):** severe spectral overlap above ~10 kDa limits homonuclear 2D NMR.
 
-
 ---
-
 ## NMR interakce
 
 - 1H mezi sebou, ale také se značenými 13C a 15N
 
 - **Isotope labeling ($^{13}$C / $^{15}$N):** triple-resonance experiments (`HNCA`, `HNCACB`) resolve proteins up to ~35–50 kDa.
 
-
 ---
-
 ## Přenos magnetizace
 
 - **Spin correlation networks:** scalar $J$-couplings correlate bonded $^1$H–$^{15}$N–$^{13}$C backbone nuclei along the chain.
@@ -959,50 +876,32 @@ $$
 - J-spřáhnutí (skrze vazby)
 - Dipolární spřáhnutí (skrze prostor)
 
-
 ---
-
 ## Obecný 2D experiment
-
-
-![](img/04_structure_determination/s53_img65.webp)
-
-![](img/04_structure_determination/s53_img66.webp)
 
 - FT
 
+![h:320](img/04_structure_determination/s53_img65.webp) ![h:320](img/04_structure_determination/s53_img66.webp)
 
 ---
-
 ## COSY (Correlated Spectroscopy)
 
-![](img/04_structure_determination/s54_img67.webp)
-
-
-![](img/04_structure_determination/s54_img68.webp)
-
+![h:320](img/04_structure_determination/s54_img67.webp) ![h:320](img/04_structure_determination/s54_img68.webp)
 
 ---
-
 ## NOESY (Nuclear Overhauser Enhancement Spectroscopy)
 
 - Intenzita cross-píků odpovídá inter-jaderné vzdálenosti
 
-![](img/04_structure_determination/s55_img69.webp)
-
-![](img/04_structure_determination/s55_img70.webp)
-
+![h:320](img/04_structure_determination/s55_img69.webp) ![h:320](img/04_structure_determination/s55_img70.webp)
 
 ---
-
 ## Určování struktury pomocí NMR
 
 
 ![](img/04_structure_determination/s56_img72.webp)
 
-
 ---
-
 ## Určení struktury pomocí NMR
 
 <div class="cols">
@@ -1027,10 +926,11 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Získané parametry z NMR
+
+<div class="cols">
+<div>
 
 - Raw
   - Time-domain: 1D,2D,3D,4D spektrum
@@ -1049,6 +949,9 @@ $$
   - covalent structure
   - bond hybridizations
 
+</div>
+<div>
+
 - Derived data
   - secondary structure
   - interatomic distances
@@ -1063,9 +966,12 @@ $$
   - termodynamics and kinetics of structural rearangements
   - disordered regions
 
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 ## Kvalita struktury NMR
 
 <div class="cols">
@@ -1087,13 +993,10 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Cryo-EM
 
 ---
-
 ## Elektronový mikroskop – EM
 
 - magnetické
@@ -1104,9 +1007,7 @@ $$
   - elektrony 200 kV~ λ=0.0025nm => R=0.02nm (teoretický limit)
   - R=1 nm (TEM), méně cryo-HRTEM
 
-
 ---
-
 ## TEM
 
 - transmisní elektronový mikroskop
@@ -1115,9 +1016,7 @@ $$
 ![](img/04_structure_determination/cryoem_tem_pipeline.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
-
 ---
-
 ## SEM
 
 - skenovací elektronový mikroskop
@@ -1131,55 +1030,48 @@ $$
 
 - **Secondary electrons (SE, SEM):** low-energy inelastic surface electrons provide high-depth-of-field topographic imaging.
 
-
 ---
-
 ## Elektronová tomografie
 
 - **Cryo-Electron Tomography (cryo-ET):** tilting a cryo-specimen across $\pm 60^\circ$ and back-projecting yields 3D cellular ultrastructure without averaging identical particles.
 
 - programy: Chimera, Modeller, IMP
 
-
 ---
-
 ## Kryoelektronová tomografie 200kDa – 400 MDa
 
-![](img/04_structure_determination/ribosome_4v5d_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (4V5D 70S ribosome, CC BY 4.0)</span>
-
-![](img/04_structure_determination/capsid_3j3q_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (3J3Q HIV-1 capsid, CC BY 4.0)</span>
+<div class="cols-wide">
+<div>
 
 - Protein/RNA or DNA
 - complexes
 - e.g.Ribosome, ~2 MDa
-
 - Asymmetric monomeric
 - proteins
 - e.g.DNA-PKcs, 470 kDa
-
 - Icosahedral viruses
 - 60-fold symmetry
 - e.g.Adenovirus, ~150 MDa
-
-![](img/04_structure_determination/vatpase_6o7t_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (6O7T V-ATPase, CC BY 4.0)</span>
-
-![](img/04_structure_determination/betagal_5a1a_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (5A1A beta-galactosidase, CC BY 4.0)</span>
-
 - Detergent solubilized membrane proteins
-
 - e.g.Voltage-sensitive sodium channel
 - ~300 kDa, Sato et al., Nature 2001
-
 - e.g.Platelet integrin αIIbβ3
 - ~230 kDa, Adair & Yeager, PNAS 2002
 
+</div>
+<div>
+
+![h:165](img/04_structure_determination/ribosome_4v5d_pdbe.png) ![h:165](img/04_structure_determination/capsid_3j3q_pdbe.png)
+
+![h:165](img/04_structure_determination/vatpase_6o7t_pdbe.png) ![h:165](img/04_structure_determination/betagal_5a1a_pdbe.png)
+<span class="cite">EMBL-EBI PDBe (4V5D 70S ribosome, CC BY 4.0) · EMBL-EBI PDBe (3J3Q HIV-1 capsid, CC BY 4.0) · EMBL-EBI PDBe (6O7T V-ATPase, CC BY 4.0) · EMBL-EBI PDBe (5A1A beta-galactosidase, CC BY 4.0)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 ## Cryo EM
 
 
@@ -1187,47 +1079,36 @@ $$
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
 ---
-
 ## How to… EM
 
 
 - **2D Class Averaging → 3D Reconstruction:** noisy individual projections are aligned by orientation, averaged to boost SNR, and back-projected into a 3D map.
 
-
 ---
-
 - **2017 Nobel Prize in Chemistry (Cryo-EM):** awarded to *Jacques Dubochet* (vitrification), *Joachim Frank* (single-particle image processing), and *Richard Henderson* (atomic cryo-EM resolution).
 
 ---
-
 ## EMDB
 
 ---
-
 ## EMDB
 
 - V poslední době výrazné vylepšení rozlišení
 - teoretické limity jsou v řádu Å
 
-![](img/04_structure_determination/s70_img86.webp)
-<span class="cite">EMBL-EBI EMDB resource (CC BY 4.0)</span>
+![h:320](img/04_structure_determination/s70_img86.webp) ![h:320](img/04_structure_determination/betagal_cryoem_5a1a_pdbe.png)
 
-![](img/04_structure_determination/betagal_cryoem_5a1a_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (5A1A / EMD-2984, CC BY 4.0)</span>
+<span class="cite">EMBL-EBI EMDB resource (CC BY 4.0) · EMBL-EBI PDBe (5A1A / EMD-2984, CC BY 4.0)</span>
 
 ---
-
 ## Fluorescence
 
 ---
-
 ## Fluorescence
 
 - Jablonskiho diagram
 
-
 ---
-
 ## Fluorescence
 
 <div class="cols">
@@ -1247,9 +1128,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Fluorescence (Förster) Resonance Energy Transfer (FRET)
 
 <div class="cols">
@@ -1268,9 +1147,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Typical values Ro
 
 - Donor Acceptor Ro (Å)
@@ -1281,39 +1158,35 @@ $$
 - BODIPY FL BODIPY FL 57
 - Fluorescein QSY 7,QSY 9 dyes 61
 
-
 ---
-
 ## Protein structure prediction
 
 ---
+<div class="cols-wide">
+<div>
 
 - Solving 3D structures is still difficult...
-
-![](img/04_structure_determination/s77_img90.webp)
-
 - The gap between numbers of experimental structures and sequences is increasing over time
-
-![](img/04_structure_determination/s77_img91.webp)
-
-![](img/04_structure_determination/s77_img92.webp)
-<span class="cite">Epoch AI chart (epochai.org), published under CC BY 4.0 with attribution to Epoch AI</span>
-
 - https://epochai.org/blog/biological-sequence-models-in-the-context-of-the-ai-directives
-
 - PDB
 - protein structures
-
 - UniprotKB
 - protein sequences
-
 - MGNify metagenomics
-
 - 9,605
-
 - 13,786
-
 - Berka, Nov 2024
+
+</div>
+<div>
+
+![h:175](img/04_structure_determination/s77_img90.webp) ![h:175](img/04_structure_determination/s77_img91.webp) ![h:175](img/04_structure_determination/s77_img92.webp)
+<span class="cite">Epoch AI chart (epochai.org), published under CC BY 4.0 with attribution to Epoch AI</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 <!--
 Mgnify
@@ -1322,206 +1195,178 @@ PDB
 -->
 
 ---
-
 ## Sequence to predict 3D structure?
 
-![](img/04_structure_determination/s78_img93.webp)
-<span class="cite">Wikimedia Commons Ribonuclease A ribbon figure (cited 'wikipedia' on slide</span>
-
+<div class="cols-wide">
+<div>
 
 - but how to predict structure from sequence?
-
 - **Levinthal's Paradox (1969):** a 100-residue chain with 3 conformers per residue has $3^{100} \approx 5\times 10^{47}$ states — exhaustive random search cannot explain millisecond folding; folding follows funneled pathways.
-
 - Ribonuclease A
 - wikipedia
-
-![](img/04_structure_determination/s78_img95.webp)
-<span class="cite">Public Domain U.S. National Institutes of Health (NIH) 1969 portrait via Wikimedia Commons (File:Christian B. Anfinsen, NIH portrait, 1969.jpg)</span>
-
 - Levinthal paradox (1969)
 - 100 residues = 99 peptide bonds = 198 angles φ,ψ if each in 3 stable angles, => 3198 conformations.
 - Sequential sampling of all the possible conformations, => longer than the age of the universe
 - => folding pathways
-
 - Anfinsen Nobel prize in Chemistry (1972)
 - for describing the relationship between sequence and structure
 - "The native conformation is determined by the totality of interatomic interactions and hence by the amino acid sequence, in a given environment.”
-
-- 69
-
 - C.B. Anfinsen
-
 - C. Levinthal
 
-![](img/04_structure_determination/folding_energy_funnel_3d.png)
-<span class="cite">Own Matplotlib 3D funnel plot (CC BY 4.0)</span>
+</div>
+<div>
+
+![h:175](img/04_structure_determination/s78_img93.webp) ![h:175](img/04_structure_determination/s78_img95.webp) ![h:175](img/04_structure_determination/folding_energy_funnel_3d.png)
+<span class="cite">Wikimedia Commons Ribonuclease A ribbon figure (cited 'wikipedia' on slide · Public Domain U.S. National Institutes of Health (NIH) 1969 portrait via Wikimedia Commons (File:Christian B. Anfinsen, NIH portrait, 1969.j…</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
+<div class="cols-wide">
+<div>
 
 - Principles of prediction from sequence
-
-![](img/04_structure_determination/msa_coevolution_contacts.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
-![](img/04_structure_determination/homology_modeling_steps.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - https://www.unil.ch/pmf/en/home/menuinst/technologies/homology-modeling.html
-
-![](img/04_structure_determination/s79_img99.webp)
-
 - **John Moult (Univ. of Maryland):** co-founder and chair of **CASP** (*Critical Assessment of Protein Structure Prediction*, since 1994).
-
 - Template-based Covariance
-
 - JOHN MOULT
 - CO-FOUNDER AND CHAIR OF CASP, UNIVERSITY OF MARYLAND
-
 - NEED for VALIDATION
-
 - CASP - critical assessment of protein structure prediction
 - since 1994 biannually
 - compare with experimentally solved structures in PDB
-
-
-![](img/04_structure_determination/janet_thornton_plos.jpg)
-<span class="cite">Wikimedia Commons: File:Plos_thornton.jpg (CC BY 3.0)</span>
-
 - HELEN BERMAN PHILIP BOURNE
 - former PDB directors
-
 - **David Baker (Univ. of Washington / IPD):** creator of **Rosetta / RoseTTAFold** and pioneer of *de novo* computational protein design (2024 Nobel Prize in Chemistry).
-
-![](img/04_structure_determination/s79_img103.png)
-
 - http://spdbv.vital-it.ch/modeling_tut.html
 
----
+</div>
+<div>
 
-![](img/04_structure_determination/casp1_14_progress.png)
-<span class="cite">Own schematic summary of CASP Prediction Center trends (CC BY 4.0)</span>
+![h:165](img/04_structure_determination/msa_coevolution_contacts.svg) ![h:165](img/04_structure_determination/homology_modeling_steps.svg) ![h:165](img/04_structure_determination/s79_img99.webp)
+
+![h:165](img/04_structure_determination/janet_thornton_plos.jpg) ![h:165](img/04_structure_determination/s79_img103.png)
+<span class="cite">Own schematic (CC BY 4.0) · Wikimedia Commons: File:Plos_thornton.jpg (CC BY 3.0)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
+
+---
+<div class="cols-wide">
+<div>
 
 - CASP14(2020) - AlphaFold2 wins
-
 - https://predictioncenter.org/casp14/doc/presentations/2020_11_30_CASP14_Introduction_Moult.pdf
-
-![](img/04_structure_determination/s80_img105.webp)
-
-![](img/04_structure_determination/casp14_target_benchmark_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (7N1X, CC BY 4.0)</span>
-
 - GDT_TS = 96.5
-
 - **Remaining failures (~GDT_TS 45–60):** flexible multi-domain linkers, sparse MSAs, and context-dependent oligomeric states.
-
 - GDT_TS = 44.6
 
+</div>
+<div>
+
+![h:175](img/04_structure_determination/casp1_14_progress.png) ![h:175](img/04_structure_determination/s80_img105.webp) ![h:175](img/04_structure_determination/casp14_target_benchmark_pdbe.png)
+<span class="cite">Own schematic summary of CASP Prediction Center trends (CC BY 4.0) · EMBL-EBI PDBe (7N1X, CC BY 4.0)</span>
+
+</div>
+</div>
+
 ---
-
 - https://www.alphafold.ebi.ac.uk/
-
-- 72
-
-![](img/04_structure_determination/s81_img108.webp)
-
 - "This will be one of the most important datasets since the mapping of the Human Genome."
 - Professor Ewan Birney
 - EMBL Deputy Director General and EMBL-EBI Director
 
-![](img/04_structure_determination/s81_img109.webp)
+![h:270](img/04_structure_determination/s81_img108.webp) ![h:270](img/04_structure_determination/s81_img109.webp)
+
 <span class="cite">Official EMBL-EBI AlphaFold Protein Structure Database interface (CC BY 4.0)</span>
 
 ---
-
-- 73
-
-![](img/04_structure_determination/s82_img110.webp)
-<span class="cite">Official EMBL-EBI AlphaFold DB entry view (CC BY 4.0)</span>
-
-![](img/04_structure_determination/s82_img111.webp)
-
-![](img/04_structure_determination/s82_img112.webp)
-<span class="cite">Official EMBL-EBI AlphaFold DB PAE visualization (CC BY 4.0)</span>
-
 - Quality metrics
 - pLLDT – model confidence in that AA
 - PAE – predicted confidence of contact
 
+![h:250](img/04_structure_determination/s82_img110.webp) ![h:250](img/04_structure_determination/s82_img111.webp) ![h:250](img/04_structure_determination/s82_img112.webp)
+
+<span class="cite">Official EMBL-EBI AlphaFold DB entry view (CC BY 4.0) · Official EMBL-EBI AlphaFold DB PAE visualization (CC BY 4.0)</span>
+
 ---
-
-- 74
-
-![](img/04_structure_determination/s83_img113.webp)
-<span class="cite">Nature open-access article (DOI: 10.1038/s41586-021-03828-1) published under CC BY 4.0</span>
+<div class="cols-wide">
+<div>
 
 - How good are the predictions of human proteins?
-
 - pLDDT - per-residue estimate of its confidence on a scale from 0 - 100
 - model’s predicted score on the lDDT-Cα metric (local superposition-free score for comparing protein structures and models using distance difference tests).
-
 - pLDDT
 - quality metrics
 - measure of disorder
-
 - Tunyasuvunakool, K., Adler, J., Wu, Z. et al. Highly accurate protein structure prediction for the human proteome. Nature 596, 590–596 (2021). https://doi.org/10.1038/s41586-021-03828-1
-
-![](img/04_structure_determination/s83_img114.webp)
-
 - 9,605
-
 - 13,786
 
----
+</div>
+<div>
 
+![h:195](img/04_structure_determination/s83_img113.webp) ![h:195](img/04_structure_determination/s83_img114.webp)
+<span class="cite">Nature open-access article (DOI: 10.1038/s41586-021-03828-1) published under CC BY 4.0</span>
+
+</div>
+</div>
+
+---
 ## WHERE to generate models?
 
-
 ---
-
 ## ColabFold
+
+<div class="cols-wide">
+<div>
 
 - On Google Colab
 - codes from Github
 - Many methods
-
-
-- 76
-
-![](img/04_structure_determination/s85_img115.png)
-<span class="cite">Official ColabFold open-source project mascot/logo (github.com/sokrypton/ColabFold, MIT)</span>
-
-![](img/04_structure_determination/s85_img116.webp)
-<span class="cite">Open-source ColabFold GitHub repository file listing (MIT</span>
-
 - https://colab.research.google.com/github/sokrypton/ColabFold/
-
-![](img/04_structure_determination/s85_img117.webp)
-<span class="cite">Open-source ColabFold GitHub repository file listing (MIT)</span>
-
-![](img/04_structure_determination/s85_img118.webp)
-<span class="cite">Open-source ColabFold GitHub repository file listing (MIT)</span>
-
 - Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nat Methods 19, 679–682 (2022).
 
----
+</div>
+<div>
 
+![h:165](img/04_structure_determination/s85_img115.png) ![h:165](img/04_structure_determination/s85_img116.webp)
+
+![h:165](img/04_structure_determination/s85_img117.webp) ![h:165](img/04_structure_determination/s85_img118.webp)
+<span class="cite">Official ColabFold open-source project mascot/logo (github.com/sokrypton/ColabFold, MIT) · Open-source ColabFold GitHub repository file listing (MIT · Open-source ColabFold GitHub repository file listing (MIT)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
+
+---
 ## AlphaFold 3 - alphafoldserver.com
 
-- 77
-
-![](img/04_structure_determination/af_server_output_summary.svg)
-<span class="cite">Own schematic of AF3 Server inputs & PAE/pLDDT auditing (CC BY 4.0)</span>
+<div class="cols-wide">
+<div>
 
 - Abramson, J., Adler, J., Dunger, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w
-
 - AF3 enables limited modelling of proteins, ligands (list of), nucleic acids, ions
 - 20 jobs per day
-
 - CYP3A4+CYPOR+ +cofactors+FFAs
 
----
+</div>
+<div>
 
+![h:380](img/04_structure_determination/af_server_output_summary.svg)
+<span class="cite">Own schematic of AF3 Server inputs & PAE/pLDDT auditing (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## Foldify
 
 <div class="cols">
@@ -1542,8 +1387,10 @@ PDB
 </div>
 
 ---
-
 ## ChimeraX
+
+<div class="cols">
+<div>
 
 - On your own computer (with GPU)
 - AlphaFold
@@ -1551,33 +1398,26 @@ PDB
 - Boltz
   - Boltz-1, Boltz-2
 
-- 79
+</div>
+<div>
 
 - https://www.rbvi.ucsf.edu/chimerax/data/boltz-apr2025/boltz_help.html
-
 - **Prediction in ChimeraX:** `Tools → Structure Prediction → AlphaFold` or `ESMFold` (runs via ColabFold / ESM Atlas API).
-
 - **ChimeraX AlphaFold options:** fetch precomputed AlphaFold DB models or submit custom monomer/multimer predictions to Google Colab.
-
 - **ChimeraX ESMFold options:** fast single-sequence language-model prediction without MSAs directly from a sequence or UniProt ID.
-
 - Boltz Structure Prediction
 
----
+</div>
+</div>
 
+---
 ## Galaxy implementation
 
+![h:320](img/04_structure_determination/s89_img125.webp) ![h:320](img/04_structure_determination/s89_img126.webp)
 
-- 80
-
-![](img/04_structure_determination/s89_img125.webp)
-<span class="cite">Open-source Galaxy Europe platform UI (usegalaxy.eu, MIT/AFL</span>
-
-![](img/04_structure_determination/s89_img126.webp)
-<span class="cite">Open-source Galaxy Europe platform public tool-usage statistics</span>
+<span class="cite">Open-source Galaxy Europe platform UI (usegalaxy.eu, MIT/AFL · Open-source Galaxy Europe platform public tool-usage statistics</span>
 
 ---
-
 ## Rowan - rowansci.com
 
 - Co-folding
@@ -1585,19 +1425,11 @@ PDB
 - Boltz-1
 - Boltz-2 (with affinities)
 
+![h:210](img/04_structure_determination/cofold_workflow_audit.png) ![h:210](img/04_structure_determination/s90_img128.webp) ![h:210](img/04_structure_determination/pin8_dimer_7y9t_pdbe.png)
 
-- 81
-
-![](img/04_structure_determination/cofold_workflow_audit.png)
-<span class="cite">Own schematic + RDKit depiction (CC BY 4.0)</span>
-
-![](img/04_structure_determination/s90_img128.webp)
-
-![](img/04_structure_determination/pin8_dimer_7y9t_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (7Y9T PIN8 dimer, CC BY 4.0)</span>
+<span class="cite">Own schematic + RDKit depiction (CC BY 4.0) · EMBL-EBI PDBe (7Y9T PIN8 dimer, CC BY 4.0)</span>
 
 ---
-
 ## Boltz-2 predicted affinities
 
 
@@ -1612,12 +1444,9 @@ PDB
 | Decoy / non-binder control | Inactive | Separate affinity vs. physical pose | Always verify with PoseBusters / MD |
 
 ---
-
 ## Alphafoldology Hacks
 
-
 ---
-
 ## AlphaBridge: analysis of predicted macromolecular complexes
 
 - interactive platform where users can upload AlphaFold3 prediction files,
@@ -1632,30 +1461,19 @@ PDB
 - Álvarez-Salmoral D, et al. AlphaBridge: tools for the analysis of predicted macromolecular complexes. bioRxiv 2024.10.23.619601; doi: 10.1101/2024.10.23.619601
 
 ---
-
 ## Context matters – add ions if needed
-
-![](img/04_structure_determination/s94_img132.webp)
 
 - E.g. G-quadruplex
 - Without K+ ions With K+ ions – higher confidence
 
-- 85
-
-![](img/04_structure_determination/s94_img133.webp)
+![h:320](img/04_structure_determination/s94_img132.webp) ![h:320](img/04_structure_determination/s94_img133.webp)
 
 ---
-
-- 86
-
 - **Cofolding Membrane Context:** Adding explicit lipid molecules in AF3/Boltz shifts membrane-protein predictions (e.g., `CYP2E1`) compared with vacuum predictions — *K. Berka & F. J. Enguita*.
 
-![](img/04_structure_determination/s95_img135.webp)
-
-![](img/04_structure_determination/s95_img136.webp)
+![h:320](img/04_structure_determination/s95_img135.webp) ![h:320](img/04_structure_determination/s95_img136.webp)
 
 ---
-
 ## AF3 + lipids
 
 
@@ -1669,7 +1487,6 @@ PDB
 - **Lipids prevent domain collapse:** adding bilayer lipids during co-folding separates intracellular and extracellular domains realistically (Ovchinnikov lab observation).
 
 ---
-
 ## Linker inclusion for modelling of dimers -
 
 - BioEmu
@@ -1679,7 +1496,7 @@ PDB
 
 - 88
 
-- PIN8_ARATH
+- **`PIN8_ARATH` conformational ensemble** — conformational transitions of the plant auxin transporter dimer generated using a poly-Ser linker *(video animation included in the original PPTX lecture deck; omitted in static HTML/PDF export)*.
 
 - https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/BioEmu.ipynb
 
@@ -1687,21 +1504,17 @@ PDB
 - Sarah Lewis et al. Scalable emulation of protein equilibrium ensembles with generative deep learning. Science 389, eadv9817(2025). DOI:10.1126/science.adv9817
 
 ---
-
 ## Multiple ligands co-folding
 
 - Can point to what compound can bind – and hence rank pockets
 - But beware the stereochemistry of ligands
-
-- 89
-
-![](img/04_structure_determination/pin8_auxin_7y9t_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (7Y9T PIN8 auxin transporter, CC BY 4.0)</span>
-
 - Binding site
 
----
+![h:360](img/04_structure_determination/pin8_auxin_7y9t_pdbe.png)
 
+<span class="cite">EMBL-EBI PDBe (7Y9T PIN8 auxin transporter, CC BY 4.0)</span>
+
+---
 ## Beware of Ligand hallucinations!
 
 - https://github.com/dehaenw/LiH/tree/main
@@ -1711,26 +1524,26 @@ PDB
 ![](img/04_structure_determination/s99_img141.webp)
 
 ---
-
 ## Wim Dehaen’s ligand halucinations example
 
-
-- 91
-
-![](img/04_structure_determination/cofold_geometry_audit_chai.png)
-<span class="cite">Own RDKit + checklist diagram (CC BY 4.0)</span>
+<div class="cols-wide">
+<div>
 
 - **Boltz-2 pose check:** verify bond lengths, ring planarity, and stereocenters after diffusion co-folding.
-
 - https://github.com/dehaenw/LiH/tree/main
-
 - **Boltz-1 geometry pitfall (W. Dehaen benchmark):** diffusion co-folding can occasionally distort strained rings or stereochemistry without restraint checks.
-
-
 - **Cross-method comparison:** compare Boltz-1, Boltz-2, Chai-1, and classical docking poses against experimental crystal structures.
 
----
+</div>
+<div>
 
+![h:380](img/04_structure_determination/cofold_geometry_audit_chai.png)
+<span class="cite">Own RDKit + checklist diagram (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## FoldIt
 
 <div class="cols">
@@ -1754,14 +1567,12 @@ PDB
 </div>
 
 ---
-
 ## Which method is best?
 
 - X-Ray(with good resolution) NMR Models
   - AlphaFold – if it's not too big – is often in AlphaFoldDB Modeller – ideal if it is a good template Swiss-Model - Homology modeling on the server Ab initio (Robetta)
 
 ---
-
 ## Which method is best?
 
 - X-Ray(with good resolution) CryoEM (with large structures)
@@ -1769,7 +1580,6 @@ PDB
   - AlphaFold (-ology clones)– if it's not too big – is often in AlphaFoldDB Modeller – ideal if it is a good template Swiss-Model - Homology modeling on the server Ab initio (Robetta)
 
 ---
-
 ## Take home message
 
 - X-ray:
@@ -1789,9 +1599,7 @@ PDB
 - control:
   - Ramachandran plot, Rfree (Xray, NMR), crystal contacts, steric contacts, annotation
 
-
 ---
-
 ## Nobelovské porovnání metod
 
 | X-Ray | Others |
@@ -1812,9 +1620,7 @@ PDB
 | 2012 Robert J. Lefkowitz, Brian K. Kobilka (Chemistry) GPCR (3sn6, 3uon, 4daj, 4dkl) |  |
 | 2020 Emmanuelle Charpentier a Jennifer Doudna (Chemistry) CRISPR-Cas9 (4cmp, 4cmq) |  |
 
-
 ---
-
 ## PDB101 – Nobels
 
 
@@ -1826,7 +1632,6 @@ PDB
 - https://pdb101.rcsb.org/learn/other-resources/structural-biology-and-nobel-prizes
 
 ---
-
 ## Nobel Prize in Chemistry 2012
 
 <div class="cols">
@@ -1849,9 +1654,7 @@ PDB
 </div>
 </div>
 
-
 ---
-
 ## Validation methods – servers
 
 | Program | Reference | Protein/NA | URL |
@@ -1866,9 +1669,7 @@ PDB
 
 - R.A. Laskowski – Structural quality assurance
 
-
 ---
-
 - GROUP WORK AT THE BOARD
 
 - Audit four structures
@@ -1898,7 +1699,6 @@ PDB
 - Then all four groups answer one question: which of these would you pick as a docking target, and why?
 
 ---
-
 ## Validation methods – programs
 
 | Program | Reference | URL |
@@ -1913,9 +1713,7 @@ PDB
 
 - R.A. Laskowski – Structural quality assurance
 
-
 ---
-
 - EXIT TICKET
 
 - Name one claim about your structure that would survive without any additional experiment, and one that would not.

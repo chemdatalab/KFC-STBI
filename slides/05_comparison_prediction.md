@@ -5,7 +5,6 @@ lang: en
 paginate: true
 math: katex
 ---
-
 <!-- _class: lead -->
 
 # 05 · Structure Comparison & Prediction
@@ -17,10 +16,16 @@ Structure Alignment and Prediction
 Karel Berka
 
 ---
-
 ## Outline
 
+<div class="cols">
+<div>
+
 - Structural alignment
+
+</div>
+<div>
+
 - Structure prediction
   - Homology modelling
     - SwissMODEL, Modeller,
@@ -28,7 +33,6 @@ Karel Berka
     - I-TASSER
   - de novo modelling
     - Robbeta, Quark
-
   - molecular mechanics
     - protein folding
     - Folding@Home, FoldIt
@@ -38,30 +42,33 @@ Karel Berka
     - AlphaFold
     - RosettaFoldAA
 
+</div>
+</div>
 
 ---
-
 ## Structural Alignment
 
 ---
-
-- 4
-
+<div class="cols-wide">
+<div>
 
 - Are Those Structures Similar?
-
 - By eye
 - By algorithm:
   - Structural alignment
-
-![](img/05_comparison_prediction/s06_img01.png)
-
 - Structural alignment of thioredoxins
 - from humans (red) and Drosophila (yellow)
 - PDBID: 3TRX and 1XWC.
 
----
+</div>
+<div>
 
+![h:380](img/05_comparison_prediction/s06_img01.png)
+
+</div>
+</div>
+
+---
 - 5
 
 
@@ -73,7 +80,6 @@ Karel Berka
   - Quite oftenly it is possible to find only subset of dissimilar atoms – how to discern them?
 
 ---
-
 - 6
 
 
@@ -89,7 +95,6 @@ Karel Berka
 - There are no universal criteria
 
 ---
-
 - 7
 
 
@@ -101,7 +106,6 @@ Karel Berka
 - RMSD is just tool to analyse similarity
 
 ---
-
 - 8
 
 
@@ -117,7 +121,6 @@ Karel Berka
   - sequence similarities (Pfam)
 
 ---
-
 ## CATH vz Pfam
 
 - http://www.cathdb.info/
@@ -138,7 +141,6 @@ Karel Berka
 - R.D. Finn et al. The Pfam protein families database: towards a more sustainable future: , Nucleic Acids Research (2016) 44:D279-D285
 
 ---
-
 - ABCD 1
 
 - Two proteins share 22 % sequence identity over their whole length. What does that tell you about their structures?
@@ -164,7 +166,6 @@ Karel Berka
 - Only the length matters, not the identity.
 
 ---
-
 - ANSWER 1 · B
 
 
@@ -192,7 +193,6 @@ Karel Berka
 - Sources: Rost, Protein Eng 1999 (twilight zone).
 
 ---
-
 - APPLET
 
 - Alignment, superposition, confidence
@@ -213,7 +213,6 @@ Karel Berka
 - Applet page: tab "Sekvence a zarovnání / Predikce a AlphaFold" · offline copy: ZS2026-Claude/04-applets/STBI-applets.html
 
 ---
-
 - 10
 
 
@@ -231,7 +230,6 @@ Karel Berka
 - protein is not rigid - hinges can bend
 
 ---
-
 ## CE (Combinatorial Extension)
 
 <div class="cols">
@@ -262,82 +260,57 @@ Karel Berka
 </div>
 
 ---
-
 ## Structure Prediction
 
 ---
+- Knowing structure helps to understand the function *(Guo et al., 2019; Hayer-Hartl et al., 2015)*
 
-![](img/05_comparison_prediction/vatpase_6o7t_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (6O7T V-ATPase, CC BY 4.0)</span>
+![h:175](img/05_comparison_prediction/vatpase_6o7t_pdbe.png) ![h:175](img/05_comparison_prediction/s18_img04.webp)
 
-![](img/05_comparison_prediction/s18_img04.webp)
-<span class="cite">Cited as Wikipedia on slide 18 (Wikimedia Commons PyMOL render, PD/CC-BY-SA)</span>
+![h:175](img/05_comparison_prediction/groel_groes_1aon_pdbe.png) ![h:175](img/05_comparison_prediction/s18_img06.webp)
 
-- Guo et al., 2019
-
-![](img/05_comparison_prediction/groel_groes_1aon_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1AON GroEL–GroES, CC BY 4.0)</span>
-
-- Knowing structure helps to understand the function
-
-- Hayer-Hartl et al., 2015
-
-- wikipedia
-
-![](img/05_comparison_prediction/s18_img06.webp)
+<span class="cite">EMBL-EBI PDBe (6O7T V-ATPase, 1AON GroEL–GroES, CC BY 4.0) · Wikimedia Commons PyMOL renders (PD / CC BY-SA)</span>
 
 ---
-
-![](img/05_comparison_prediction/uniprot_vs_pdb_growth.png)
-<span class="cite">Own plot from public RCSB PDB & UniProt statistics (CC BY 4.0)</span>
-
 - Solving 3D structures is expensive...
-
 - https://bair.berkeley.edu/blog/2019/11/04/proteins/
-
-![](img/05_comparison_prediction/s19_img08.webp)
-
 - The gap between numbers of experimental structures and sequences is increasing over time
 
----
+![h:270](img/05_comparison_prediction/uniprot_vs_pdb_growth.png) ![h:270](img/05_comparison_prediction/s19_img08.webp)
 
-![](img/05_comparison_prediction/s20_img09.webp)
+<span class="cite">Own plot from public RCSB PDB & UniProt statistics (CC BY 4.0)</span>
+
+---
+<div class="cols-wide">
+<div>
 
 - z
-
 - Can we use sequence to predict 3D structure?
-
 - C.B. Anfinsen received Nobel prize in Chemistry (1972) for describing the relationship between sequence and structure
   - "The native conformation is determined by the totality of interatomic interactions and hence by the amino acid sequence, in a given environment.”
 - it shall be possible to give to predict structure from sequence
-
-![](img/05_comparison_prediction/s20_img10.webp)
-<span class="cite">Public Domain U.S. Federal Government NIH photograph (Wikimedia Commons: Christian B. Anfinsen, NIH portrait, 1969.jpg)</span>
-
-![](img/05_comparison_prediction/s20_img11.webp)
-
 - C.B. Anfinsen
-
 - ribonuclease
 
+</div>
+<div>
+
+![h:175](img/05_comparison_prediction/s20_img09.webp) ![h:175](img/05_comparison_prediction/s20_img10.webp) ![h:175](img/05_comparison_prediction/s20_img11.webp)
+<span class="cite">Public Domain U.S. Federal Government NIH photograph (Wikimedia Commons: Christian B. Anfinsen, NIH portrait, 1969.jpg)</span>
+
+</div>
+</div>
+
 ---
-
 - Principles of prediction from sequence
-
-![](img/05_comparison_prediction/msa_coevolution_contacts.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
-![](img/05_comparison_prediction/homology_modeling_workflow.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - https://www.unil.ch/pmf/en/home/menuinst/technologies/homology-modeling.html
-
 - **Recommended Textbook:** Petsko G. A., Ringe D.: *Protein Structure and Function*, New Science Press / Oxford University Press.
 
-![](img/05_comparison_prediction/s21_img15.webp)
+![h:250](img/05_comparison_prediction/msa_coevolution_contacts.svg) ![h:250](img/05_comparison_prediction/homology_modeling_workflow.svg) ![h:250](img/05_comparison_prediction/s21_img15.webp)
+
+<span class="cite">Own schematic (CC BY 4.0)</span>
 
 ---
-
 - Structure prediction = simulation of protein folding? Nope
 
 
@@ -346,7 +319,6 @@ Karel Berka
 ![](img/05_comparison_prediction/s22_img16.webp)
 
 ---
-
 - How to move the prediction field forward?
 
 - **CASP (`predictioncenter.org`):** biennial blind community-wide experiment testing protein structure prediction since 1994 (chaired by John Moult).
@@ -363,35 +335,32 @@ Karel Berka
 - John Moult - father of CASP
 
 ---
-
 ## CASP
 
 - Critical Assessment of protein Structure Prediction
 
-
 ---
-
 ## CASP
 
-- 20
+<div class="cols-wide">
+<div>
 
 - Critical Assessment of Techniques for Protein Structure Prediction
 - Comparison with prepublished x-ray data
 - no prior information for predictors (double-blind)
-
-![](img/05_comparison_prediction/s25_img19.webp)
-<span class="cite">Educational Richardson Lab / Wikipedia structural biology figure</span>
-
 - http://predictioncenter.org/casp9/index.cgi
 - Proteins: Structure, Function, and Bioinformatics Volume 77, Issue S9, Pages 1-228 (2009)
 
-![](img/05_comparison_prediction/s25_img20.png)
+</div>
+<div>
 
-![](img/05_comparison_prediction/casp1_12_accuracy_trends.png)
-<span class="cite">Own schematic summary of CASP Prediction Center trends (CC BY 4.0)</span>
+![h:175](img/05_comparison_prediction/s25_img19.webp) ![h:175](img/05_comparison_prediction/s25_img20.png) ![h:175](img/05_comparison_prediction/casp1_12_accuracy_trends.png)
+<span class="cite">Educational Richardson Lab / Wikipedia structural biology figure · Own schematic summary of CASP Prediction Center trends (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## CASP
 
 - 21
@@ -408,7 +377,6 @@ Karel Berka
 - high-accuracy template-based prediction (starting CASP7)
 
 ---
-
 $$
 \text{GDT\_TS} = \frac{P_1 + P_2 + P_4 + P_8}{4} \in [0, 100]
 $$
@@ -424,7 +392,6 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - The conventional GDT_TS total score in CASP is the average result of cutoffs at 1, 2, 4, and 8 Å falling within experimental position
 
 ---
-
 - ABCD 2
 
 - Why does TM-score divide by d₀ = 1.24·∛(L−15) − 1.8, a quantity that depends on chain length?
@@ -450,7 +417,6 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - For compatibility with RMSD.
 
 ---
-
 - ANSWER 2 · B
 
 
@@ -478,43 +444,30 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 - Sources: Zhang & Skolnick, Proteins 2004.
 
 ---
-
-![](img/05_comparison_prediction/casp13_alphafold1_trend.png)
-<span class="cite">Own schematic summary of CASP13 trends (CC BY 4.0)</span>
-
 - 2018: AlphaFold enters...
-
 - https://predictioncenter.org/casp14/doc/presentations/2020_11_30_CASP14_Introduction_Moult.pdf
 
-![](img/05_comparison_prediction/demis_hassabis_commons.jpg)
-<span class="cite">Wikimedia Commons: File:Demis_Hassabis_Royal_Society.jpg (CC BY-SA 4.0)</span>
+![h:250](img/05_comparison_prediction/casp13_alphafold1_trend.png) ![h:250](img/05_comparison_prediction/demis_hassabis_commons.jpg) ![h:250](img/05_comparison_prediction/s30_img26.webp)
 
-![](img/05_comparison_prediction/s30_img26.webp)
+<span class="cite">Own schematic summary of CASP13 trends (CC BY 4.0) · Wikimedia Commons: File:Demis_Hassabis_Royal_Society.jpg (CC BY-SA 4.0)</span>
 
 ---
+- 2020: AlphaFold2 wins
+- https://predictioncenter.org/casp14/doc/presentations/2020_11_30_CASP14_Introduction_Moult.pdf
 
-![](img/05_comparison_prediction/casp14_alphafold2_trend.png)
+![h:320](img/05_comparison_prediction/casp14_alphafold2_trend.png) ![h:320](img/05_comparison_prediction/s31_img28.webp)
+
 <span class="cite">Own schematic summary of CASP14 trends (CC BY 4.0)</span>
 
-- 2020: AlphaFold2 wins
-
-- https://predictioncenter.org/casp14/doc/presentations/2020_11_30_CASP14_Introduction_Moult.pdf
-
-![](img/05_comparison_prediction/s31_img28.webp)
-
 ---
-
-![](img/05_comparison_prediction/casp14_high_accuracy_7n1x_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (7N1X, CC BY 4.0)</span>
-
 - GDT_TS = 96.5
-
 - How does good prediction look like?
 
-![](img/05_comparison_prediction/s32_img30.webp)
+![h:320](img/05_comparison_prediction/casp14_high_accuracy_7n1x_pdbe.png) ![h:320](img/05_comparison_prediction/s32_img30.webp)
+
+<span class="cite">EMBL-EBI PDBe (7N1X, CC BY 4.0)</span>
 
 ---
-
 <div class="cols">
 <div>
 
@@ -533,22 +486,15 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
 </div>
 
 ---
-
-![](img/05_comparison_prediction/s34_img33.png)
-
-![](img/05_comparison_prediction/s34_img34.webp)
-<span class="cite">Official CASP14 Prediction Center open results page plot (predictioncenter.org/casp14)</span>
-
 - GDT_TS= 87
-
 - Side chain predictions– orf8 covid19
-
-![](img/05_comparison_prediction/s34_img35.webp)
-
 - so how it works?
 
----
+![h:250](img/05_comparison_prediction/s34_img33.png) ![h:250](img/05_comparison_prediction/s34_img34.webp) ![h:250](img/05_comparison_prediction/s34_img35.webp)
 
+<span class="cite">Official CASP14 Prediction Center open results page plot (predictioncenter.org/casp14)</span>
+
+---
 ## Prediction of Protein Tertiary Structure
 
 - Structure Prediction
@@ -569,9 +515,7 @@ where $P_d$ is the percentage of Cα atoms within $1, 2, 4, 8\text{ Å}$ after s
   - AlphaFold
   - Xfolds…
 
-
 ---
-
 ## Homology modelling
 
 - 29
@@ -593,7 +537,6 @@ karel.berka@upol.cz
 -->
 
 ---
-
 ## Typical protocol
 
 - 30
@@ -612,8 +555,10 @@ karel.berka@upol.cz
   - statistics – scoring function, z-score, probability of failure...
 
 ---
-
 ## SwissModel
+
+<div class="cols-wide">
+<div>
 
 - Model representation
   - visual
@@ -621,18 +566,18 @@ karel.berka@upol.cz
   - Sequence-based searches of the template library
   - Secondary structure and disorder prediction of the target protein.
   - Anolea mean force potential plot allows for quality assessment
-
-- 31
-
-![](img/05_comparison_prediction/s38_img38.png)
-
-![](img/05_comparison_prediction/swissmodel_homology_pipeline.svg)
-<span class="cite">Own schematic of template-based modeling (CC BY 4.0)</span>
-
 - Arnold et al. The SWISS-MODEL workspace: a web-based environment for protein structure homology modelling. Bioinformatics (2016) 22, 195–201. doi:10.1093/bioinformatics/bti770
 
----
+</div>
+<div>
 
+![h:220](img/05_comparison_prediction/s38_img38.png) ![h:220](img/05_comparison_prediction/swissmodel_homology_pipeline.svg)
+<span class="cite">Own schematic of template-based modeling (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## Modeller
 
 - 32
@@ -646,7 +591,6 @@ karel.berka@upol.cz
 - **Spatial Restraints:** Cα–Cα distances and dihedral angles transferred from aligned templates + stereochemical restraints.
 
 ---
-
 ## When to use Homology modelling?
 
 <div class="cols">
@@ -669,7 +613,6 @@ karel.berka@upol.cz
 </div>
 
 ---
-
 ## Threading
 
 <div class="cols">
@@ -691,7 +634,6 @@ karel.berka@upol.cz
 </div>
 
 ---
-
 ## threading function
 
 - 35
@@ -705,7 +647,6 @@ karel.berka@upol.cz
 - **Orientation- & Distance-Dependent Potentials (DOPE / DFIRE):** score radial and angular distributions of atom pairs observed in high-resolution PDB structures.
 
 ---
-
 ## threading function
 
 - 36
@@ -724,10 +665,10 @@ $$
 $$
 
 ---
-
 ## Protein threading
 
-- 37
+<div class="cols">
+<div>
 
 - DB of structural templates
   - from PDB, FSSP, SCOP, or CATH, after removing protein structures with high sequence similarities.
@@ -735,6 +676,10 @@ $$
   - measure the fitness between target sequences and templates based on the knowledge of the known relationships between the structures and the sequences.
   - A good scoring function should contain mutation potential, environment fitness potential, pairwise potential, secondary structure compatibilities, and gap penalties.
   - The quality of the energy function is closely related to the prediction accuracy, especially the alignment accuracy.
+
+</div>
+<div>
+
 - Threading alignment
   - Align the target sequence with each of the structure templates by optimizing the designed scoring function.
   - solving the optimal alignment problem derived from a scoring function considering pairwise contacts.
@@ -742,8 +687,10 @@ $$
   - statistically most probable alignment => threading prediction
   - construct a structure model for the target by placing the backbone atoms of the target sequence at their aligned backbone positions of the selected structural template.
 
----
+</div>
+</div>
 
+---
 ## I-TASSER
 
 <div class="cols">
@@ -766,7 +713,6 @@ $$
 </div>
 
 ---
-
 ## I-TASSER
 
 <div class="cols">
@@ -793,13 +739,10 @@ $$
 </div>
 
 ---
-
 ## energy terms
 
 <div class="cols">
 <div>
-
-- 40
 
 - contact_cut.comm: Residue contact cutoff parameters
 - contact_profile.comm: Side-chain contacts environment profile
@@ -817,13 +760,14 @@ $$
 </div>
 <div>
 
-![](img/05_comparison_prediction/s47_img50.png)
+![h:260](img/05_comparison_prediction/s47_img50.png)
 
 </div>
 </div>
+
+<style scoped>section { font-size: 18px; line-height: 1.28; }</style>
 
 ---
-
 ## When to use threading?
 
 - 41
@@ -834,7 +778,6 @@ $$
 - use as much as experimental evidence as possible – to discern which fold is true
 
 ---
-
 ## Ab initio modeling
 
 <div class="cols">
@@ -858,7 +801,6 @@ $$
 </div>
 
 ---
-
 ## Molecular mechanics
 
 - 43
@@ -869,27 +811,30 @@ $$
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
 ---
-
 ## Force-field
 
-- 44
-
-![](img/05_comparison_prediction/s51_img53.webp)
-<span class="cite">U.S. federal government NIH Center for Molecular Modeling tutorial (cmm.info.nih.gov/intro_simulation/node15.html, Public Domain)</span>
+<div class="cols-wide">
+<div>
 
 - **Bond stretch:** $E_{\text{bond}} = \sum k_b (r - r_0)^2$ (harmonic restraint around equilibrium bond length $r_0$).
-
 - **Angle bend:** $E_{\text{angle}} = \sum k_\theta (\theta - \theta_0)^2$ (harmonic restraint around equilibrium angle $\theta_0$).
-
 - **Dihedral torsion:** $E_{\text{torsion}} = \sum V_n [1 + \cos(n\phi - \gamma)]$ (periodic barrier governing rotamers).
-
 - **Non-bonded:** $E_{\text{nb}} = \sum_{i<j} \left[ 4\varepsilon\left((\sigma/r_{ij})^{12} - (\sigma/r_{ij})^6\right) + \frac{q_i q_j}{4\pi\varepsilon_0 r_{ij}} \right]$.
 
----
+</div>
+<div>
 
+![h:380](img/05_comparison_prediction/s51_img53.webp)
+<span class="cite">U.S. federal government NIH Center for Molecular Modeling tutorial (cmm.info.nih.gov/intro_simulation/node15.html, Public Domain)</span>
+
+</div>
+</div>
+
+---
 ## Conformations
 
-- 45
+<div class="cols-wide">
+<div>
 
 - Potential energy surface (PES)
   - barriers, minima
@@ -902,14 +847,18 @@ $$
     - simulated heating
     - metadynamics
     - Monte Carlo
-
-![](img/05_comparison_prediction/folding_funnel_3d_landscape.png)
-<span class="cite">Own Matplotlib 3D funnel plot (CC BY 4.0)</span>
-
 - **Funnel interpretation:** native contacts progressively lower free energy $E$ while restricting conformational entropy $S$, guiding folding along multiple parallel pathways.
 
----
+</div>
+<div>
 
+![h:380](img/05_comparison_prediction/folding_funnel_3d_landscape.png)
+<span class="cite">Own Matplotlib 3D funnel plot (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## Use of MM/MD
 
 - 46
@@ -922,19 +871,22 @@ $$
   - + model raffination
 
 ---
-
 ## Distributed computing projects
 
-- Folding@Home
+<div class="cols">
+<div>
 
+- Folding@Home
 - http://foldingathome.stanford.edu/
 - simulates protein folding, computational drug design, and other types of molecular dynamics
 - determine the mechanisms of protein folding
 - Pande Lab at Stanford U
 - 100 petaFLOPS on May 11, 2016
 
-- Rossetta@Home
+</div>
+<div>
 
+- Rossetta@Home
 - http://boinc.bakerlab.org/
 - protein structure prediction
 - on the Berkeley Open Infrastructure for Network Computing (BOINC)
@@ -942,10 +894,14 @@ $$
 - predict protein–protein docking and design new proteins with the help of
 - ~60 000 active computers over 210 teraFLOPS on average as of July 29, 2016
 
+</div>
+</div>
 
 ---
-
 ## Evolutionary Couplings
+
+<div class="cols-wide">
+<div>
 
 - EVcouplings
   - multiple alignment -> functional site
@@ -953,27 +909,25 @@ $$
   - Folds the protein when unknown structure
 - EVcomplex
   - Finds and joins partner sequences from the two MSAs
-
-- 48
-
-![](img/05_comparison_prediction/evcouplings_coevolution_3d.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
 - **EVfold / Direct Coupling Analysis:** distinguishes direct physical contacts from indirect transitive chains in deep MSAs.
-
 - **EVcomplex:** extends coevolutionary couplings across paired MSAs of two interacting proteins to predict complex interfaces.
-
 - http://evfold.org/
 
----
+</div>
+<div>
 
+![h:380](img/05_comparison_prediction/evcouplings_coevolution_3d.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## AlphaFold2
 
 - under the hood
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -994,22 +948,25 @@ $$
 </div>
 
 ---
-
 ## AlphaFold2
+
+<div class="cols-wide">
+<div>
 
 - Input: sequence
 - extended by MSA + structural templates
 - Evoformer and Structure model (w MD simulation)
 - plDDT - predicted local confidence prediction
-
-- 51
-
-![](img/05_comparison_prediction/s58_img68.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0</span>
-
 - https://www.nature.com/articles/s41586-021-03819-2
 
-![](img/05_comparison_prediction/s58_img69.webp)
+</div>
+<div>
+
+![h:220](img/05_comparison_prediction/s58_img68.webp) ![h:220](img/05_comparison_prediction/s58_img69.webp)
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0</span>
+
+</div>
+</div>
 
 <!--
 Fig. 1: AlphaFold produces highly accurate structures.
@@ -1021,8 +978,10 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
 -->
 
 ---
-
 ## MSA - multiple sequence alignment
+
+<div class="cols-wide">
+<div>
 
 - using standard tools - jackhammer, HHBlits
 - sequence DBs:
@@ -1036,18 +995,18 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
   - clustered MGnify
     - more than 260k genomes
 - needed at least 30 sequences per MSA otherwise quality deteriorated>
-
-- 52
-
-![](img/05_comparison_prediction/s59_img70.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
-
 - https://www.nature.com/articles/s41586-021-03819-2
 
-![](img/05_comparison_prediction/s59_img71.webp)
+</div>
+<div>
+
+![h:195](img/05_comparison_prediction/s59_img70.webp) ![h:195](img/05_comparison_prediction/s59_img71.webp)
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
+
+</div>
+</div>
 
 ---
-
 ## Training
 
 <div class="cols">
@@ -1062,41 +1021,43 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
 - then train again from scratch with mixture of PDB and UniRef30
 - => effective use of unlabelled sequence data
 - randomly mask or mutate individual residues from MSA using BERT (bidirectional encoder representations from Transformers => to predict masked elements within MSA
-
-- 53
-
 - https://www.nature.com/articles/s41586-021-03819-2
 
 </div>
 <div>
 
-![](img/05_comparison_prediction/s60_img72.webp)
+![h:266](img/05_comparison_prediction/s60_img72.webp)
 
 </div>
 </div>
 
 ---
-
 ## EvoFormer
+
+<div class="cols-wide">
+<div>
 
 - mixing MSA and pairs via updates
 - graph inference problem in 3D space
   - edges = residues in proximity
   - updates per each block (48 blocks) separately (AF1 updated all network at once)
 - using triangles (instead of just pairs)
-
-- 54
-
-![](img/05_comparison_prediction/s61_img73.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=3)</span>
-
 - https://www.nature.com/articles/s41586-021-03819-2
 
-![](img/05_comparison_prediction/s61_img74.webp)
+</div>
+<div>
+
+![h:220](img/05_comparison_prediction/s61_img73.webp) ![h:220](img/05_comparison_prediction/s61_img74.webp)
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=3)</span>
+
+</div>
+</div>
 
 ---
-
 ## Structure model
+
+<div class="cols-wide">
+<div>
 
 - prioritize backbone positions+orientations
   - residue gas - free floating rigid body rotations and translation
@@ -1107,38 +1068,33 @@ https://www.nature.com/articles/s41586-021-03819-2/figures/1
   - avoid loop closure problem)
 - sidechain final refinement:
   - OpenMM with Amber 99sb forcefield
-
-- 55
-
-![](img/05_comparison_prediction/s62_img75.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=3)</span>
-
 - https://www.nature.com/articles/s41586-021-03819-2
 
-![](img/05_comparison_prediction/s62_img76.webp)
+</div>
+<div>
+
+![h:220](img/05_comparison_prediction/s62_img75.webp) ![h:220](img/05_comparison_prediction/s62_img76.webp)
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=3)</span>
+
+</div>
+</div>
 
 ---
-
 ## Effect of cross-chain contacts.
 
 - prediction is worse for heterotropic contacts (large complexes where 3D structure is dictated by other chains in complex)
 - homotropics yields high-accuracy even when chains are intertwinned
-
-- 56
-
-![](img/05_comparison_prediction/s63_img77.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
-
 - PDB 6SKO
 
-![](img/05_comparison_prediction/s63_img78.webp)
+![h:270](img/05_comparison_prediction/s63_img77.webp) ![h:270](img/05_comparison_prediction/s63_img78.webp)
+
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
 
 <!--
 a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after our training data cut-off, restricting to proteins in which at most 25% of the long-range contacts are between different heteromer chains. We further consider two groups of proteins based on template coverage at 30% sequence identity: covering more than 60% of the chain (n = 6,743 protein chains) and covering less than 30% of the chain (n = 1,596 protein chains). MSA depth is computed by counting the number of non-gap residues for each position in the MSA (using the Neff weighting scheme; see Methods for details) and taking the median across residues. The curves are obtained through Gaussian kernel average smoothing (window size is 0.2 units in log10(Neff)); the shaded area is the 95% confidence interval estimated using bootstrap of 10,000 samples. b, An intertwined homotrimer (PDB 6SK0) is correctly predicted without input stoichiometry and only a weak template (blue is predicted and green is experimental).
 -->
 
 ---
-
 ## Timings
 
 <div class="cols">
@@ -1159,12 +1115,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## AlphaFoldDB
 
-
 ---
-
 - ABCD 3
 
 - Both domains of a predicted complex have pLDDT ≈ 93, but the PAE between them is 24 Å. What may you claim?
@@ -1190,7 +1143,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - High PAE means the domains are actually far apart.
 
 ---
-
 - ANSWER 3 · B
 
 
@@ -1218,89 +1170,56 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Sources: Jumper et al., Nature 2021; AlphaFold DB documentation.
 
 ---
-
 - https://www.alphafold.ebi.ac.uk/
 
-- 59
+![h:320](img/05_comparison_prediction/s68_img80.webp) ![h:320](img/05_comparison_prediction/s68_img81.webp)
 
-![](img/05_comparison_prediction/s68_img80.webp)
 <span class="cite">Official EMBL-EBI / AlphaFold DB open portal screenshot</span>
-
-![](img/05_comparison_prediction/s68_img81.webp)
 
 ---
-
-- 60
-
-![](img/05_comparison_prediction/s69_img82.webp)
-<span class="cite">Official EMBL-EBI / AlphaFold DB open portal screenshot</span>
-
 - Complete structures of 20 model organisms
 
-![](img/05_comparison_prediction/s69_img83.webp)
+![h:320](img/05_comparison_prediction/s69_img82.webp) ![h:320](img/05_comparison_prediction/s69_img83.webp)
 
----
-
-- 61
-
-![](img/05_comparison_prediction/s70_img84.webp)
 <span class="cite">Official EMBL-EBI / AlphaFold DB open portal screenshot</span>
 
-![](img/05_comparison_prediction/s70_img85.webp)
+---
+![h:320](img/05_comparison_prediction/s70_img84.webp) ![h:320](img/05_comparison_prediction/s70_img85.webp)
+
+<span class="cite">Official EMBL-EBI / AlphaFold DB open portal screenshot</span>
 
 ---
-
-- 62
-
-![](img/05_comparison_prediction/s71_img86.webp)
-<span class="cite">Official EMBL-EBI / AlphaFold DB open portal output graphic</span>
-
 - Alphafold tells you where is it right!
 
-![](img/05_comparison_prediction/s71_img87.webp)
+![h:320](img/05_comparison_prediction/s71_img86.webp) ![h:320](img/05_comparison_prediction/s71_img87.webp)
+
+<span class="cite">Official EMBL-EBI / AlphaFold DB open portal output graphic</span>
 
 ---
-
-- 63
-
-![](img/05_comparison_prediction/s72_img88.webp)
-<span class="cite">Tunyasuvunakool et al. 2021 Nature (10.1038/s41586-021-03828-1), verified Open Access under CC BY 4.0</span>
-
 - How good are the predictions of human proteins?
-
 - pLDDT - per-residue estimate of its confidence on a scale from 0 - 100
 - model’s predicted score on the lDDT-Cα metric (local superposition-free score for comparing protein structures and models using distance difference tests).
 
-![](img/05_comparison_prediction/s72_img89.webp)
+![h:270](img/05_comparison_prediction/s72_img88.webp) ![h:270](img/05_comparison_prediction/s72_img89.webp)
+
+<span class="cite">Tunyasuvunakool et al. 2021 Nature (10.1038/s41586-021-03828-1), verified Open Access under CC BY 4.0</span>
 
 ---
-
 ## Usages
 
-
 ---
-
 ## AlphaFold in Google Colab
 
-- 65
-
 - https://colab.research.google.com/github/sokrypton/ColabFold/
-
 - Github enabled JupyterNotebooks running in Google Colab environment
 - limitation in size
-
 - Mirdita M, Ovchinnikov S, Steinegger M. ColabFold - Making protein folding accessible to all. bioRxiv, 2021
 
-![](img/05_comparison_prediction/s74_img90.png)
-<span class="cite">Official ColabFold open-source project mascot/logo (github.com/sokrypton/ColabFold, MIT)</span>
+![h:210](img/05_comparison_prediction/s74_img90.png) ![h:210](img/05_comparison_prediction/s74_img91.webp) ![h:210](img/05_comparison_prediction/s74_img92.webp)
 
-![](img/05_comparison_prediction/s74_img91.webp)
-<span class="cite">Open-source ColabFold GitHub repository interface screenshot</span>
-
-![](img/05_comparison_prediction/s74_img92.webp)
+<span class="cite">Official ColabFold open-source project mascot/logo (github.com/sokrypton/ColabFold, MIT) · Open-source ColabFold GitHub repository interface screenshot</span>
 
 ---
-
 <div class="cols">
 <div>
 
@@ -1322,9 +1241,10 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
+<div class="cols-wide">
+<div>
 
 - Alphafold is just a start...
-
 - use Alphafold ideas for development of their own 3D structure predictions - RoseTTAfold
 - prediction of designed proteins
 - prediction of RNA structures
@@ -1333,31 +1253,28 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - interpretation of cryoEM
 - pLDDT can act as IDP predictor
 - ...
-
-![](img/05_comparison_prediction/s76_img94.webp)
-
-![](img/05_comparison_prediction/s76_img95.webp)
-<span class="cite">Official Europe PMC open-access literature portal screenshot</span>
-
 - as of 9.9.2021
 
----
+</div>
+<div>
 
+![h:220](img/05_comparison_prediction/s76_img94.webp) ![h:220](img/05_comparison_prediction/s76_img95.webp)
+<span class="cite">Official Europe PMC open-access literature portal screenshot</span>
+
+</div>
+</div>
+
+---
 ## Accurate prediction of protein structures and interactions using a three-track neural network
 
-- 68
-
 - **Publication:** Baek M. et al., *Science* 373(6557):871–876 (2021), `doi:10.1126/science.abj8754` (CC BY 4.0).
-
-![](img/05_comparison_prediction/s77_img97.webp)
-<span class="cite">Baek et al. 2021 Science (10.1126/science.abj8754), verified Open Access under CC BY 4.0</span>
-
 - https://www.science.org/doi/full/10.1126/science.abj8754
 
-![](img/05_comparison_prediction/s77_img98.webp)
+![h:320](img/05_comparison_prediction/s77_img97.webp) ![h:320](img/05_comparison_prediction/s77_img98.webp)
+
+<span class="cite">Baek et al. 2021 Science (10.1126/science.abj8754), verified Open Access under CC BY 4.0</span>
 
 ---
-
 - 69
 
 - **Early De Novo Design Check:** Moffat et al. (*bioRxiv* 2021) demonstrated AlphaFold2 sequence-inversion / design evaluation before ProteinMPNN & BindCraft.
@@ -1365,23 +1282,15 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 ![](img/05_comparison_prediction/s78_img100.webp)
 
 ---
-
 ## Geometric deep learning of RNA structure
-
-- 70
 
 - https://www.science.org/doi/10.1126/science.abe5650
 
-![](img/05_comparison_prediction/rna_structure_1zih_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1ZIH RNA stem-loop, CC BY 4.0)</span>
+![h:250](img/05_comparison_prediction/rna_structure_1zih_pdbe.png) ![h:250](img/05_comparison_prediction/ares_rna_scoring_pipeline.svg) ![h:250](img/05_comparison_prediction/s79_img103.webp)
 
-![](img/05_comparison_prediction/ares_rna_scoring_pipeline.svg)
-<span class="cite">Own schematic summarizing ARES, RGN2 & threading (CC BY 4.0)</span>
-
-![](img/05_comparison_prediction/s79_img103.webp)
+<span class="cite">EMBL-EBI PDBe (1ZIH RNA stem-loop, CC BY 4.0) · Own schematic summarizing ARES, RGN2 & threading (CC BY 4.0)</span>
 
 ---
-
 <div class="cols">
 <div>
 
@@ -1402,23 +1311,16 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## AlphaFold and Implications for Intrinsically Disordered Proteins
-
-
-- 72
-
-![](img/05_comparison_prediction/idp_ensemble_vs_static.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
-
-![](img/05_comparison_prediction/alphafold_ordered_vs_idp_note.png)
-<span class="cite">EMBL-EBI PDBe (1CRN well-ordered fold, CC BY 4.0) · Note: IDRs show low pLDDT ribbons in AlphaFold DB</span>
 
 - Ruff KM, Pappu RV ,AlphaFold and Implications for Intrinsically Disordered Proteins,
 - J Mol Biol. 2021, https://doi.org/10.1016/j.jmb.2021.167208.
 
----
+![h:320](img/05_comparison_prediction/idp_ensemble_vs_static.svg) ![h:320](img/05_comparison_prediction/alphafold_ordered_vs_idp_note.png)
 
+<span class="cite">Own schematic (CC BY 4.0) · EMBL-EBI PDBe (1CRN well-ordered fold, CC BY 4.0) · Note: IDRs show low pLDDT ribbons in AlphaFold DB</span>
+
+---
 ## AlphaFold in MobiDB
 
 
@@ -1428,7 +1330,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 <span class="cite">Official MobiDB open database portal screenshot (CC BY 4.0)</span>
 
 ---
-
 ## MrParse: Finding homologues in the PDB and the EBI AlphaFold database for Molecular Replacement and more
 
 
@@ -1450,12 +1351,9 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## ALPHAFOLD Limitations
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -1478,23 +1376,26 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
+<div class="cols-wide">
+<div>
 
 - Are the models good enough for drug design?
-
 - we do not know yet
 - average RMSD for Alphafold2 models is 1.3 Å
 - average RMSD of X-Ray structures is 0.3 - 0.5 Å
 - best Alphafold prediction has RMSD 0.6 Å
 - locally AlphaFold2 might be there
-
-![](img/05_comparison_prediction/s86_img111.png)
-
 - T1064
 
-![](img/05_comparison_prediction/s86_img112.webp)
+</div>
+<div>
+
+![h:220](img/05_comparison_prediction/s86_img111.png) ![h:220](img/05_comparison_prediction/s86_img112.webp)
+
+</div>
+</div>
 
 ---
-
 <div class="cols">
 <div>
 
@@ -1516,7 +1417,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## Quality Control
 
 - CAMEO, CASP
@@ -1524,7 +1424,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - CAFA
 
 ---
-
 - GROUP WORK AT THE BOARD
 
 - One protein, two conformations, six numbers
@@ -1554,20 +1453,18 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - Four numbers for one pair of structures. Which one goes into a paper — and what has to be written next to it?
 
 ---
-
 ## Quality control of protein models - CASP, CAMEO
 
 - CASP - Critical Assessment of techniques for protein Structure Prediction - runs every two years - http://www.predictioncenter.org/casp13 - large QA for whole protein modelling field - establishes the criteria and ranks prediction teams, programs and servers - last round not yet published - special Proteins 2019 issue
 - CAMEO - Continuous Automated Model EvaluatiOn - runs every week - https://www.cameo3d.org/ - tests 3D structure prediction, Quality of Model Estimation, Contact Prediction - 3D - based on IDDT (Local Distance Difference Test - model vz exp. 0-100(best) - QE - predicted IDDT>60
 
-
 ---
-
 ## CAMEO - best 3D and QE
 
-- 3D
+<div class="cols-wide">
+<div>
 
-- 81
+- 3D
 
 | Server | time | IDDT | IDDT-BS |
 | --- | --- | --- | --- |
@@ -1579,18 +1476,24 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 | ... |  |  |  |
 | Phyre2 | 2 h | 52.9 ± 21.6 | 65.12 |
 
-
-![](img/05_comparison_prediction/s91_img114.webp)
-<span class="cite">official open CAMEO portal (cameo3d.org)</span>
-
 - QE
-
 - ModFOLD7
 - QMEANDisCo
 
----
+</div>
+<div>
 
+![h:380](img/05_comparison_prediction/s91_img114.webp)
+<span class="cite">official open CAMEO portal (cameo3d.org)</span>
+
+</div>
+</div>
+
+---
 ## QMEAN4 (QMEAN6)
+
+<div class="cols-wide">
+<div>
 
 - composite scoring of aspects of QA of model
   - all-atoms -
@@ -1600,17 +1503,18 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
   - (ss_aggreement) -
   - (acc_agreement) -
 - Benchmarked to PDB reference set (cross validated) z-score - good models ~ -1, bad models < -4
-
-![](img/05_comparison_prediction/s92_img115.png)
-<span class="cite">Wikimedia Commons 'The Normal Distribution.svg', verified Public Domain</span>
-
-![](img/05_comparison_prediction/qmean_zscore_distribution.png)
-<span class="cite">Own schematic of QMEAN Z-score vs PDB reference (CC BY 4.0)</span>
-
 - Bioinformatics, 27(3) 2011, 343–350, https://doi.org/10.1093/bioinformatics/btq662
 
----
+</div>
+<div>
 
+![h:195](img/05_comparison_prediction/s92_img115.png) ![h:195](img/05_comparison_prediction/qmean_zscore_distribution.png)
+<span class="cite">Wikimedia Commons 'The Normal Distribution.svg', verified Public Domain · Own schematic of QMEAN Z-score vs PDB reference (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ## CAPRI
 
 <div class="cols">
@@ -1631,7 +1535,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## CAFA
 
 - **CAFA (`biofunctionprediction.org`):** Critical Assessment of Functional Annotation — blind community benchmark for Gene Ontology (`MF`, `BP`, `CC`) prediction.
@@ -1645,7 +1548,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - P. Radivojac et al A large-scale evaluation of computational protein function prediction. Nat Methods, 10(3):221–227, 2013.
 
 ---
-
 <div class="cols">
 <div>
 
@@ -1667,7 +1569,6 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 </div>
 
 ---
-
 ## Acknowledgement
 
 - Marian Novotný
@@ -1677,18 +1578,15 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 ![](img/05_comparison_prediction/s96_img120.png)
 
 ---
-
 ## And now something completely different...
 
 ---
-
 - 88
 
 ![](img/05_comparison_prediction/proteostasis_chaperone_limits.svg)
 <span class="cite">Own schematic summarizing context limits of folding models (CC BY 4.0)</span>
 
 ---
-
 ## FoldIt
 
 - 89
@@ -1699,14 +1597,11 @@ a, Backbone accuracy (lDDT-Cα) for the redundancy-reduced set of the PDB after 
 - **Foldit (`fold.it`):** interactive citizen-science game where players optimize Rosetta energy functions to fold and design proteins.
 
 ---
-
 ## Extra slides
 
 - AlphaFold
 
-
 ---
-
 ## Architectural details.
 
 
@@ -1724,24 +1619,14 @@ d, Structure module including Invariant point attention (IPA) module. The single
 -->
 
 ---
-
 ## Interpreting the neural network
 
-
-- 92
-
-![](img/05_comparison_prediction/s102_img124.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
-
-![](img/05_comparison_prediction/s102_img125.webp)
-
-![](img/05_comparison_prediction/s102_img126.webp)
-<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
-
 - https://www.nature.com/articles/s41586-021-03819-2
-
 - depth of neural network - it is usually quick, but for challenging targets it can be quite deep
 
+![h:250](img/05_comparison_prediction/s102_img124.webp) ![h:250](img/05_comparison_prediction/s102_img125.webp) ![h:250](img/05_comparison_prediction/s102_img126.webp)
+
+<span class="cite">Jumper et al. 2021 Nature (10.1038/s41586-021-03819-2), verified Open Access under CC BY 4.0 (occ=2)</span>
 
 <!--
 a, Ablation results on two target sets: the CASP14 set of domains (n = 87 protein domains) and the PDB test set of chains with template coverage of ≤30% at 30% identity (n = 2,261 protein chains). Domains are scored with GDT and chains are scored with lDDT-Cα. The ablations are reported as a difference compared with the average of the three baseline seeds. Means (points) and 95% bootstrap percentile intervals (error bars) are computed using bootstrap estimates of 10,000 samples. 
@@ -1749,7 +1634,6 @@ b, Domain GDT trajectory over 4 recycling iterations and 48 Evoformer blocks on 
 -->
 
 ---
-
 - EXIT TICKET
 
 - You predict a point mutant known to destabilise the protein. The model is unchanged and pLDDT stays high. Why?

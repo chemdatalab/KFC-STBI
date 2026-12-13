@@ -8,5 +8,5 @@
 <rect x="445" y="65" width="385" height="200" rx="10" fill="#FFF7ED" stroke="#ED7D31" stroke-width="2"/>
 <text x="637.5" y="149.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#ED7D31">Base-pair step parameters (6)</text>
 <text x="637.5" y="209.0" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">Shift · Slide · Rise (translation) · Tilt · Roll · Twist (rotation)</text>
-<text x="430" y="290" text-anchor="middle" font-size="14" fill="#44546A">Reference convention: Tsukuba standard frame (Lu & Olson, Nucleic Acids Res.)</text>
+<text x="430" y="290" text-anchor="middle" font-size="14" fill="#44546A">Reference convention: Tsukuba standard frame (Lu &amp; Olson, Nucleic Acids Res.)</text>
 </svg>

@@ -5,7 +5,6 @@ lang: en
 paginate: true
 math: katex
 ---
-
 <!-- _class: lead -->
 
 # 01 · What Is Structural Bioinformatics?
@@ -16,9 +15,7 @@ What is structural bioinformatics?
 Karel Berka
 Miroslav Krepl
 
-
 ---
-
 ## Requirements
 
 - Project:
@@ -31,9 +28,7 @@ Miroslav Krepl
 - Exam:
     - Project-like Questions – problem + discussion about its possible resolution from you side
 
-
 ---
-
 ## Content
 
 - Structural bioinformatics, Biomolecules, Structural hierarchy
@@ -45,9 +40,7 @@ Miroslav Krepl
 - Binding prediction – protein-ligand and protein-protein docking
 - Challenges of structural bioinformatics - membrane proteins, nucleic acids, protein-protein interactions prediction
 
-
 ---
-
 ## Bioinformatics
 
 - (Molecular) bio – informatics: bioinformatics is conceptualising biology in terms of molecules (in the sense of physical chemistry) and applying "informatics techniques" (derived from disciplines such as applied maths, computer science and statistics) to understand and organise the data and information associated with these molecules, on a large scale.
@@ -55,9 +48,7 @@ Miroslav Krepl
 
 - Oxford English Dictionary
 
-
 ---
-
 ## Structural bioinformatics
 
 - Use of structure
@@ -72,9 +63,7 @@ Miroslav Krepl
 - Simulations
   - What if…
 
-
 ---
-
 ## Problems of structural bioinformatics
 
 - Structural data are hard to work with:
@@ -86,9 +75,7 @@ Miroslav Krepl
   - Structural genomics prepare structures without annotation
   - Most structures are water soluble globular proteins (most drug targets are membrane proteins)
 
-
 ---
-
 ## Challenges
 
 - Target selection
@@ -101,9 +88,7 @@ Miroslav Krepl
 - Databases
 - Correlation of structural data with experimental data
 
-
 ---
-
 ## Example 1 : Prediction of protein structure
 
 
@@ -115,10 +100,11 @@ Miroslav Krepl
 - Function prediction
   - active sites, channels
 
-
 ---
-
 ## Example 2: Molecular graphics
+
+<div class="cols-wide">
+<div>
 
 - Simulations
   - Structure => Energy
@@ -126,18 +112,18 @@ Miroslav Krepl
 - Docking – binding
   - ligands
   - Protein-protein
-
-![](img/01_opening/s10_img02.png)
-
 - Helicase opening DNA
-
-![](img/01_opening/s10_img03.webp)
-
 - GOLD docking of compound to acetyltransferase
 
+</div>
+<div>
+
+![h:220](img/01_opening/s10_img02.png) ![h:220](img/01_opening/s10_img03.webp)
+
+</div>
+</div>
 
 ---
-
 - Coordinate systems
   - XYZ (cartesian)
   - Inner coordinates (bond lengths, bond angles, torsion angles)
@@ -147,9 +133,7 @@ Miroslav Krepl
 
 - Structure Description
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -169,11 +153,11 @@ Miroslav Krepl
 </div>
 </div>
 
-
 ---
+<div class="cols-wide">
+<div>
 
 - Bond Lengths
-
 - function of position of 2 atoms
 - Bond length is almost constant
 - Type of bond
@@ -184,9 +168,6 @@ Miroslav Krepl
 - Typical - 1.54 Å (C–C)
 - Longer – heteroatoms (sulphur, halogens, metal ions)
 
-![](img/01_opening/cc_bond_lengths_rdkit.png)
-<span class="cite">Own depiction (RDKit)</span>
-
 | Covalent Bond | Mean Length (pm) | Mean Bond Energy (kJ/mol) |
 | --- | ---: | ---: |
 | `C–C` / `C=C` / `C≡C` | 154 / 134 / 120 | 348 / 614 / 839 |
@@ -194,9 +175,18 @@ Miroslav Krepl
 | `C–O` / `C=O` | 143 / 120 | 358 / 799 |
 | `C–H` / `N–H` / `O–H` | 109 / 101 / 96 | 413 / 391 / 467 |
 
+</div>
+<div>
+
+![h:380](img/01_opening/cc_bond_lengths_rdkit.png)
+<span class="cite">Own depiction (RDKit)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 - For two points with coordinates (x1,y1,z1) and (x2,y2,z2)
 - Distance = sqrt [(x2-x1)2 + (y2-y1)2 + (z2-z1)2]
 - Some distances within protein backbone are constant even if not in direct bond:
@@ -204,9 +194,7 @@ Miroslav Krepl
 
 - Calculation of atom distance
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -226,9 +214,7 @@ Miroslav Krepl
 </div>
 </div>
 
-
 ---
-
 - A
 
 - B
@@ -250,9 +236,7 @@ Miroslav Krepl
 
 - Calculation of bonding angle
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -271,9 +255,7 @@ Miroslav Krepl
 </div>
 </div>
 
-
 ---
-
 - A
 
 - B
@@ -298,9 +280,7 @@ Miroslav Krepl
 
 - Dihedral Angle
 
-
 ---
-
 - Dihedral angle = Angle between vectors orthogonal to planes defined by vectors:
 - Plane 1 - Vectors BA and CB
 - Plane 2 - Vectors CB and DC
@@ -317,100 +297,44 @@ Miroslav Krepl
 
 - Calculation of dihedral angle
 
+---
+## Important dihedral angles in proteins
+
+<div class="cols-wide">
+<div>
+
+- **ω (`Cα–C–N–Cα`):** peptide bond torsion (~180° trans, rigid planar)
+- **φ (`C–N–Cα–C`):** backbone rotation around `N–Cα`
+- **ψ (`N–Cα–C–N`):** backbone rotation around `Cα–C`
+
+</div>
+<div>
+
+![h:360](img/01_opening/dihedral_angle_planes.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
+## Backbone Torsion Constraints (ω, φ, ψ)
 
-- Ca
+<div class="cols-wide">
+<div>
 
-- N
+- **ω (`C–N`)** is constant ≈ **180°** (partial double-bond character prevents free rotation)
+- **φ (`Cα–N`)** and **ψ (`C–Cα`)** can rotate, but steric clashes restrict them to allowed Ramachandran regions
 
-- C
+</div>
+<div>
 
-- O
+![h:360](img/01_opening/backbone_torsions_phi_psi.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
 
-- N
-
-- N
-
-- Ca
-
-- Ca
-
-- O
-
-- O
-
-- C
-
-- C
-
-
-- w
-
-- y
-
-- f
-
-- Ca
-
-- Ca
-
-- N - N
-
-- C - C
-
-- -
-
-- Important dihedral angles in proteins
-
-- omega
-
-- phi
-
-- psi
-
+</div>
+</div>
 
 ---
-
-- Ca
-
-- N
-
-- C
-
-- O
-
-- N
-
-- N
-
-- Ca
-
-- Ca
-
-- O
-
-- O
-
-- C
-
-- C
-
-
-- Important dihedral angles in proteins
-
-- Omega ω is constant = 180 (C-N do not rotate)
-- Phi Φ ,Psi Ψ intervals (Cα-N, C-Cα can rotate) restricted to certain areas due to following amino acids
-
-- w
-
-- y
-
-- f
-
-
----
-
 - Ramachandran plot
 
 - Typical values of dihedral angles define individual secondary structure elements:
@@ -419,16 +343,12 @@ Miroslav Krepl
   - Parallel β-sheet phi = - 119, psi = 113
   - Antiparallel β-sheet phi = - 139, psi = 135
 
-
 ---
-
 ![](img/01_opening/s23_img09.png)
 
 - Ramachandran plot
 
-
 ---
-
 - APPLET
 
 - From two angles to a backbone
@@ -449,7 +369,6 @@ Miroslav Krepl
 - Applet page: tab "Struktury a PDB" · offline copy: ZS2026-Claude/04-applets/STBI-applets.html
 
 ---
-
 - Other Coordinate Systems
 
 - Cartesian coordinates are orthogonal (x,y,z)
@@ -459,18 +378,14 @@ Miroslav Krepl
 - If some part of structure can be defined by “rigid” structural element -> solid objects =>
 - Object-based coordinates
 
-
 ---
-
 - 3 peptide units = 12 atoms = 36 coordinates OR 6 dihedral angles
 - 3 sidechains = 12 atoms = 36 souřadnic OR 5 dihedral angles
 - 72 cartesians versus 11 inner
 
 - Advantages of Inner Coordinates
 
-
 ---
-
 - Disadvantages of Inner Coordinates
 
 - Some calculations are more difficult
@@ -479,9 +394,7 @@ Miroslav Krepl
 - Hard comparison of independent objects (two molecules)
 - Nonlinear relationships between coordinates => problem for optimizations and simulations
 
-
 ---
-
 - Object-based coordinates
 
 - Use of larger objects – secondary structure, subset of atoms…
@@ -490,9 +403,7 @@ Miroslav Krepl
 
 - T,R
 
-
 ---
-
 - Structure Comparison
 
 - For comparison of two structures A and B we need:
@@ -503,9 +414,7 @@ Miroslav Krepl
 - 3. Comparison criteria
 - RMSD, energy
 
-
 ---
-
 - RMSD =
 
 
@@ -524,16 +433,12 @@ Miroslav Krepl
 - If are structures identical -> RMSD = 0
 - With more differences between structures -> RMSD increses
 
-
 ---
-
 - Structure Comparison
 
 - To find minimal RMSD
 
-
 ---
-
 - Calculation of RMSD
 
 - translate and rotate one structure with respect to the other to minimize the RMSD
@@ -544,9 +449,7 @@ Miroslav Krepl
 - Matrix Singularity-based methods
 - (Arun, Huang, Blostein)
 
-
 ---
-
 - Arun algorithm
 
 - Matrices of pi’ = R.pi + T + Ni
@@ -558,9 +461,7 @@ Miroslav Krepl
 - 2) Singular value decomposition of matrix to obtain rotation
 - Arun algorithm is optimal, universal and not iterative
 
-
 ---
-
 - Advantages and Disadvantages of RMSD
 
 - Good behavior, identical structures RMSD = 0
@@ -573,9 +474,7 @@ Miroslav Krepl
 - RMSD of larger protein is larger even if the structure is almost identical
 - RMSD of 3 Å for 100 residue protein is really bad, for 1000 residue protein it is sensible.
 
-
 ---
-
 - ABCD 3
 
 - You superpose two conformations on domain A only: domain A fits to 0.4 Å, domain B is off by 9 Å. Which number goes in the report?
@@ -601,7 +500,6 @@ Miroslav Krepl
 - Neither; only the global RMSD counts.
 
 ---
-
 - ANSWER 3 · C
 
 
@@ -629,7 +527,6 @@ Miroslav Krepl
 - Sources: Kabsch, Acta Cryst A 1976; Arun et al., IEEE PAMI 1987.
 
 ---
-
 ## Other measures
 
 - global distance test (GDT)
@@ -648,7 +545,6 @@ $$
 $$
 
 ---
-
 - ABCD 2
 
 - Two structures give RMSD 4.5 Å over all residues, but TM-score 0.72. What follows?
@@ -674,7 +570,6 @@ $$
 - The two numbers contradict each other.
 
 ---
-
 - ANSWER 2 · B
 
 
@@ -702,7 +597,6 @@ $$
 - Sources: Zhang & Skolnick, Proteins 2004 (TM-score).
 
 ---
-
 ## Biomolecules
 
 <div class="cols">
@@ -725,9 +619,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ![](img/01_opening/structural_hierarchy.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
@@ -741,8 +633,10 @@ $$
 -->
 
 ---
-
 ## Proteins
+
+<div class="cols-wide">
+<div>
 
 - Amino acids
 - Backbone and Sidechains
@@ -754,23 +648,27 @@ $$
   - Domain Fold
 - Quarternary structure
   - Multichain organization
-
-![](img/01_opening/s42_img14.png)
-<span class="cite">Wikimedia Commons File:ProteinStructures.png (CC BY-SA 3.0)</span>
-
 - http://cs.wikipedia.org/wiki/Soubor:ProteinStructures.png
 
+</div>
+<div>
+
+![h:380](img/01_opening/s42_img14.png)
+<span class="cite">Wikimedia Commons File:ProteinStructures.png (CC BY-SA 3.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Amino acids
 
 
 ![](img/01_opening/amino_acids_20_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
-
 ---
+<div class="cols-wide">
+<div>
 
 - Primary Structure of Protein
 
@@ -783,14 +681,16 @@ $$
 
 - Alberts, Molecular Biology of the Cell, 5th Ed.
 
-![](img/01_opening/s44_img17.webp)
+</div>
+<div>
 
-![](img/01_opening/polypeptide_repeat_rdkit.png)
+![h:220](img/01_opening/s44_img17.webp) ![h:220](img/01_opening/polypeptide_repeat_rdkit.png)
 <span class="cite">Own depiction (RDKit)</span>
 
+</div>
+</div>
 
 ---
-
 <div class="cols">
 <div>
 
@@ -806,42 +706,57 @@ $$
 </div>
 <div>
 
-![](img/01_opening/backbone_torsions_phi_psi.svg)
+![h:360](img/01_opening/backbone_torsions_phi_psi.svg)
 <span class="cite">Own schematic (CC BY 4.0)</span>
 
 </div>
 </div>
 
-
 ---
 
+## α-Helix Geometry
+
+<div class="cols-wide">
+<div>
+
+- **Right-handed spiral:** `3.6 residues / turn`, helical pitch `5.4 Å` (`1.5 Å` rise/residue)
+- **Backbone H-bonds:** `C=O(i) ··· H–N(i+4)` aligned parallel to the helix axis
+- **Side chains (`R`):** project outward every `~100°`, avoiding steric clashes inside the core
+
+</div>
+<div>
+
+![h:390](img/01_opening/alpha_helix_geometry.svg)
+<span class="cite">Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 ![](img/01_opening/s46_img20.png)
 
 - Ramachandran plot
 
+---
+## PROCHECK summary for `1aaq`
+
+```text
+Ramachandran Plot statistics           No. of residues   %-tage
+-------------------------------------- --------------- --------
+Most favoured regions [A,B,L]                    146    92.4%
+Additional allowed regions [a,b,l,p]              12     7.6%
+Generously allowed regions [~a,~b,~l,~p]           0     0.0%
+Disallowed regions [XX]                            0     0.0%
+-------------------------------------- --------------- --------
+Non-glycine and non-proline residues             158   100.0%
+End-residues (excl. Gly and Pro)                   2
+Glycine residues                                  26
+Proline residues                                  12
+-------------------------------------- ---------------
+Total number of residues                         198
+```
 
 ---
-
-- PROCHECK summary for 1aaq
-
-- PROCHECK statistics
-- Ramachandran Plot statistics
-- No. of residues %-tage
-- ------ ------
-- Most favoured regions [A,B,L] 146 92.4% Additional allowed regions [a,b,l,p] 12 7.6%
-- Generously allowed regions [~a,~b,~l,~p] 0 0.0%
-- Disallowed regions [XX] 0 0.0%
-- ---- ------
-- Non-glycine and non-proline residues 158 100.0%
-- End-residues (excl. Gly and Pro) 2
-- Glycine residues 26
-- Proline residues 12
-- ----
-- Total number of residues 198
-
-
----
-
 - Tertiary Structure
 
 ![](img/01_opening/s48_img21.webp)
@@ -854,9 +769,7 @@ $$
 - Necessary for FUNCTION
 - domains
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -892,24 +805,28 @@ $$
 -->
 
 ---
-
 ## TED.CATH
+
+<div class="cols-wide">
+<div>
 
 - Analysis of 200 M structures from AFDB
 - 370 M domains!
 - 6375 superfamilies (PDB) + 7427 novel folds (AFDB)
 - https://ted.cathdb.info/
-
-- 50
-
-![](img/01_opening/s50_img24.webp)
-<span class="cite">Lau A M et al., Science 2024;386:eadq4946 (DOI:10.1126/science.adq4946, CC BY 4.0)</span>
-
 - Andy M. Lau et al., Exploring structural diversity across the protein universe with The Encyclopedia of Domains. Science 386,eadq4946(2024).
 - DOI:10.1126/science.adq4946
 
----
+</div>
+<div>
 
+![h:380](img/01_opening/s50_img24.webp)
+<span class="cite">Lau A M et al., Science 2024;386:eadq4946 (DOI:10.1126/science.adq4946, CC BY 4.0)</span>
+
+</div>
+</div>
+
+---
 <div class="cols">
 <div>
 
@@ -941,9 +858,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 ## Nucleic Acids (NA)
 
 <div class="cols">
@@ -969,9 +884,7 @@ $$
 </div>
 </div>
 
-
 ---
-
 - DNA – DeoxyriboNucleic Acid
 
 - bases, deoxyribose sugar, phosphate – nucleotide
@@ -984,9 +897,7 @@ $$
 
 - http://www.umass.edu/molvis/tutorials/dna/, http://ich.vscht.cz/~svozil/teaching.html
 
-
 ---
-
 <div class="cols">
 <div>
 
@@ -1013,100 +924,100 @@ $$
 </div>
 </div>
 
+---
+## Nucleotide
+
+<div class="cols-wide">
+<div>
+
+- Nucleosides are interconnected by a 3'→5' phosphodiester bond
+- Nucleoside monophosphate = nucleotide (sugar + base + phosphate)
+- Backbone torsion angles α, β, γ, δ, ε, ζ + glycosidic angle χ
+
+</div>
+<div>
+
+![h:390](img/01_opening/nucleoside_torsions_own.webp)
+<span class="cite">Own VMD render (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
-- Nucleotide
-
-- nucleosides are interconnected by phospohodiester bond
-- nucleotide monophosphate
-
-
----
-
-![](img/01_opening/s56_img29.png)
-<span class="cite">Wikimedia Commons File:AT_DNA_base_pair.svg by Isilanes (Public Domain)</span>
-
-![](img/01_opening/s56_img30.png)
-<span class="cite">Wikimedia Commons File:GC_DNA_base_pair.svg by Isilanes (Public Domain)</span>
+<div class="cols-wide">
+<div>
 
 - Bases complement each other.
 - Chargaffs’ rules
 - amount of G = C
 - amount of A = T
-
 - Watson-Crick pairing
 
-![](img/01_opening/dna_major_minor_groove.svg)
-<span class="cite">Own schematic (CC BY 4.0)</span>
+</div>
+<div>
 
+![h:175](img/01_opening/s56_img29.png) ![h:175](img/01_opening/s56_img30.png) ![h:175](img/01_opening/dna_major_minor_groove.svg)
+<span class="cite">Wikimedia Commons File:AT_DNA_base_pair.svg by Isilanes (Public Domain) · Wikimedia Commons File:GC_DNA_base_pair.svg by Isilanes (Public Domain) · Own schematic (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Párování
 
 
 ![](img/01_opening/dna_helical_parameters_3dna.svg)
 <span class="cite">Own schematic based on Lu & Olson (CC BY 4.0)</span>
 
-
 ---
-
 - DNA backbone
-
-![](img/01_opening/s58_img33.webp)
-
 - 5’ – end
-
 - 3’ – end
 
-![](img/01_opening/s58_img34.png)
-
-
----
-
-- Base at sugar dihedrals
-
-![](img/01_opening/s59_img35.webp)
-
-
-![](img/01_opening/s59_img36.png)
-
+![h:270](img/01_opening/s58_img33.webp) ![h:270](img/01_opening/s58_img34.png)
 
 ---
-
-- Sugar conformation
-
-![](img/01_opening/s60_img37.png)
-
-![](img/01_opening/s60_img38.png)
-
-![](img/01_opening/s60_img39.png)
-
-![](img/01_opening/s60_img40.png)
-
-- orientation with respect to C5’
-- same side – endo
-- opposite side – exo
-
-
----
+## Base at sugar dihedrals (χ)
 
 <div class="cols">
 <div>
 
-- Maderia M et al. Nucl. Acids Res. 2007;35:1978-1991
-
-- © 2007 The Author(s)‏
-
-- Pseudorotational cycle for furanose ring puckers.
+![h:240](img/01_opening/s59_img35.webp) ![h:240](img/01_opening/s59_img36.png)
+<span class="cite">Glycosidic torsion χ definition &amp; steric preference</span>
 
 </div>
 <div>
 
-![](img/01_opening/s61_img41.webp)
+![h:240](img/01_opening/glycosidic_anti_own.webp) ![h:240](img/01_opening/glycosidic_syn_own.webp)
+<span class="cite">**Anti** (left) vs. **Syn** (right) — Own VMD renders (CC BY 4.0)</span>
 
-![](img/01_opening/s61_img42.webp)
+</div>
+</div>
+
+---
+- Sugar conformation
+- orientation with respect to C5’
+- same side – endo
+- opposite side – exo
+
+![h:200](img/01_opening/s60_img37.png) ![h:200](img/01_opening/s60_img38.png)
+
+![h:200](img/01_opening/s60_img39.png) ![h:200](img/01_opening/s60_img40.png)
+
+---
+<div class="cols">
+<div>
+
+- Maderia M et al. Nucl. Acids Res. 2007;35:1978-1991
+- Pseudorotational cycle for furanose ring puckers
+
+![h:310](img/01_opening/sugar_pucker_prosit_polar.png)
+<span class="cite">Altona &amp; Sundaralingam (1972); CSD/NIH PROSIT distribution</span>
+
+</div>
+<div>
+
+![h:260](img/01_opening/s61_img41.webp) ![h:260](img/01_opening/s61_img42.webp)
 <span class="cite">Maderia M et al., Nucleic Acids Research 2007;35:1978-1991 (OUP Open Access, CC BY-NC 2.0 UK)</span>
 
 </div>
@@ -1118,7 +1029,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 -->
 
 ---
-
 <div class="cols">
 <div>
 
@@ -1146,38 +1056,32 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 </div>
 </div>
 
-
 ---
-
-![](img/01_opening/s63_img44.webp)
-<span class="cite">Wikimedia Commons File:A-DNA,_B-DNA_and_Z-DNA.png (cropped B-DNA) by Richard Wheeler / Zephyris (CC BY-SA 3.0)</span>
-
-![](img/01_opening/s63_img45.webp)
-<span class="cite">Wikimedia Commons File:A-DNA,_B-DNA_and_Z-DNA.png (cropped A-DNA) by Richard Wheeler / Zephyris (CC BY-SA 3.0)</span>
-
-![](img/01_opening/s63_img46.webp)
-<span class="cite">Wikimedia Commons File:A-DNA,_B-DNA_and_Z-DNA.png (cropped Z-DNA) by Richard Wheeler / Zephyris (CC BY-SA 3.0)</span>
+<div class="cols-wide">
+<div>
 
 - B-DNA
-
 - A-DNA
-
 - Z-DNA
-
-![](img/01_opening/s63_img47.webp)
-<span class="cite">Wikimedia Commons File:A-B-Z-DNA_Top_View.png by Thorwald (Public Domain)</span>
-
 - B
-
 - A
-
 - Z
-
 - Types of DNA
 
+</div>
+<div>
+
+![h:165](img/01_opening/s63_img44.webp) ![h:165](img/01_opening/s63_img45.webp)
+
+![h:165](img/01_opening/s63_img46.webp) ![h:165](img/01_opening/s63_img47.webp)
+<span class="cite">Wikimedia Commons File:A-DNA,_B-DNA_and_Z-DNA.png (cropped B-DNA) by Richard Wheeler / Zephyris (CC BY-SA 3.0) · Wikimedia Commons File:A-DNA,_B-DNA_and_Z-DNA.png (cropped A-DNA) by Richard Wheeler / Zephyris (CC BY-S…</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 - Biological role of different DNAs
 
 - B-DNA
@@ -1197,7 +1101,6 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 -->
 
 ---
-
 - Different sets of DNA
 
 - nuclear DNA
@@ -1213,54 +1116,44 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
   - circular and fairly large (120 – 160 kbp), with only 120 genes
   - inheritance is either maternal, or paternal
 
-
 ---
-
 ## RNA - ribonucleic acid
 
-![](img/01_opening/s66_img48.png)
-
 - hammerhead ribozyme 2GOZ
-
-![](img/01_opening/s66_img49.webp)
-<span class="cite">Wikimedia Commons File:RNA_chemical_structure.GIF by Narayanese (CC BY-SA 3.0)</span>
-
-![](img/01_opening/s66_img50.webp)
-<span class="cite">Wikimedia Commons File:Ciliate_telomerase_RNA.JPG by Narayanese derived from Rfam (Public Domain)</span>
-
 - primární struktura
-
 - sekundární struktura
-
 - terciární struktura
 
+![h:210](img/01_opening/s66_img48.png) ![h:210](img/01_opening/s66_img49.webp) ![h:210](img/01_opening/s66_img50.webp)
+
+<span class="cite">Wikimedia Commons File:RNA_chemical_structure.GIF by Narayanese (CC BY-SA 3.0) · Wikimedia Commons File:Ciliate_telomerase_RNA.JPG by Narayanese derived from Rfam (Public Domain)</span>
 
 ---
-
 ## RNA
 
-![](img/01_opening/s67_img51.webp)
-<span class="cite">Wikipedia 'List of RNAs' (CC BY-SA 3.0/4.0)</span>
+<div class="cols-wide">
+<div>
 
 - http://en.wikipedia.org/wiki/List_of_RNAs
-
-![](img/01_opening/s67_img52.png)
-
 - pre-mRNA hairpin
-
-![](img/01_opening/s67_img53.png)
-<span class="cite">Wikimedia Commons File:50S-subunit_of_the_ribosome_3CC2.png by Yikrazuul (CC BY-SA 3.0)</span>
-
 - 50S-ribozome
-
-![](img/01_opening/s67_img54.png)
-
 - hammerhead ribozyme
 - 2GOZ
 
+</div>
+<div>
+
+![h:165](img/01_opening/s67_img51.webp) ![h:165](img/01_opening/s67_img52.png)
+
+![h:165](img/01_opening/s67_img53.png) ![h:165](img/01_opening/s67_img54.png)
+<span class="cite">Wikipedia 'List of RNAs' (CC BY-SA 3.0/4.0) · Wikimedia Commons File:50S-subunit_of_the_ribosome_3CC2.png by Yikrazuul (CC BY-SA 3.0)</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 ## RNA
 
 ![](img/01_opening/rna_leontis_westhof_edges.svg)
@@ -1268,9 +1161,7 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-
 ---
-
 ## RNA sekundární struktura
 
 
@@ -1283,9 +1174,7 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - N. B. Leontis, E. Westhof, RNA (2001), 7:499-512
 
-
 ---
-
 ## RNA Representations
 
 
@@ -1294,105 +1183,102 @@ Pseudorotational cycle for nucleoside furanose ring puckers. Ring puckers for st
 
 - Mokdad A , Leontis N B Bioinformatics 2006;22:2168-2170
 
-
 ---
-
-![](img/01_opening/s71_img58.webp)
-
-![](img/01_opening/rna_backbone_suites.svg)
-<span class="cite">Own schematic after Richardson et al. (CC BY 4.0)</span>
-
 - Richardson J S et al. RNA 2008;14:465-481
-
 - Copyright © 2008 RNA Society
-
 - RNA Backbone
 
-![](img/01_opening/rna_tetraloop_1zih_pdbe.png)
-<span class="cite">EMBL-EBI PDBe (1ZIH GCAA tetraloop, CC BY 4.0)</span>
+![h:250](img/01_opening/s71_img58.webp) ![h:250](img/01_opening/rna_backbone_suites.svg) ![h:250](img/01_opening/rna_tetraloop_1zih_pdbe.png)
 
+<span class="cite">Own schematic after Richardson et al. (CC BY 4.0) · EMBL-EBI PDBe (1ZIH GCAA tetraloop, CC BY 4.0)</span>
 
 <!--
 RNA backbone with dihedral angles labeled and divisions into suite, nucleotide (residue), and dinucleotide marked. The modular heminucleotide units are shown along the right edge, which receive letter or number designations in the new nomenclature.
 -->
 
 ---
-
-![](img/01_opening/s72_img61.webp)
-
-![](img/01_opening/s72_img62.webp)
-<span class="cite">Hsiao C et al., Nucleic Acids Research 2006;34:1481-1491 (OUP Open Access non-commercial)</span>
-
 - Hsiao C et al. Nucl. Acids Res. 2006;34:1481-1491
-
 - RNA Tetraloop Family Tree.
 
-![](img/01_opening/s72_img63.webp)
-<span class="cite">Hsiao C et al., Nucleic Acids Research 2006;34:1481-1491 (OUP Open Access non-commercial)</span>
+![h:250](img/01_opening/s72_img61.webp) ![h:250](img/01_opening/s72_img62.webp) ![h:250](img/01_opening/s72_img63.webp)
 
+<span class="cite">Hsiao C et al., Nucleic Acids Research 2006;34:1481-1491 (OUP Open Access non-commercial)</span>
 
 <!--
 Tetraloop Family Tree. Forty three tetraloops of 1JJ2 are distributed by type of position of DevLS. Insertion positions are indicated in red text. Deletion positions are indicated in green text. The positions of deleted residues are marked by underscores. Number of occurrences is indicated in black, with line widths proportional to frequency. There are eight groups (boxed). The residue number of the first residue and the sequence is given for each tetraloop. The consensus sequence for the s-Tl and d2-Tl tetraloops are indicated by a sequence Logo representation (53). Entries 196, 671, 873 were described by Huang (46). These were not detected by our methods and are outliers in conformation and molecular interactions.
 -->
 
 ---
+## Lipids &amp; Main Phospholipids
 
-## Lipids
+<div class="cols">
+<div>
 
 - M. Paloncyová, Lipid membranes report, 2010
+- Amphipathic headgroup + acyl/sphingosine chains self-assemble into bilayers
 
-![](img/01_opening/s73_img64.png)
-<span class="cite">Wikimedia Commons File:Phospholipids_aqueous_solution_structures.svg by LadyofHats (Public Domain</span>
+![h:290](img/01_opening/s73_img64.png)
+<span class="cite">Wikimedia Commons File:Phospholipids_aqueous_solution_structures.svg by LadyofHats (Public Domain)</span>
 
+</div>
+<div>
+
+![h:370](img/01_opening/main_phospholipids_rdkit.png)
+<span class="cite">Own RDKit depiction (CC BY 4.0)</span>
+
+</div>
+</div>
 
 ---
-
 ## Polysaccharides
+
+<div class="cols-wide">
+<div>
 
 - role:
   - Energy storage
   - Molecular recognition
 - Harder to read in sequences than NA or proteins
 - Quite often on extracellular proteins
-
-![](img/01_opening/s74_img65.png)
-<span class="cite">Wikimedia Commons File:Glycogen_structure.svg by Mikael Häggström (Public Domain)</span>
-
 - glycogen
 
+</div>
+<div>
+
+![h:380](img/01_opening/s74_img65.png)
+<span class="cite">Wikimedia Commons File:Glycogen_structure.svg by Mikael Häggström (Public Domain)</span>
+
+</div>
+</div>
 
 ---
-
 ## Small molecules
+
+<div class="cols-wide">
+<div>
 
 - NTP
   - Cell energy transporter (ATP)
   - Basic stones for NA
 - Messengers, Agonists, antagonists
   - (cAMP, xenobiotics)
-
-![](img/01_opening/s75_img66.png)
-<span class="cite">Wikimedia Commons File:ATP_chemical_structure.png by cacycle (GFDL / Public Domain simple 2D chemical formula)</span>
-
-![](img/01_opening/s75_img67.webp)
-<span class="cite">Wikimedia Commons File:Caffeine.svg / Coffein_-_Caffeine.svg (Public Domain simple 2D chemical formula)</span>
-
 - caffeine
-
-![](img/01_opening/s75_img68.png)
-<span class="cite">Wikimedia Commons File:Adenosine-triphosphate-3D-balls.png by Benjah-bmm27 (CC0 Public Domain)</span>
-
-![](img/01_opening/s75_img69.webp)
-<span class="cite">Wikimedia Commons File:(S)-Ibuprofen.svg by NEUROtiker (Public Domain simple 2D chemical formula)</span>
-
 - ibuprofen
 
-![](img/01_opening/s75_img70.png)
-<span class="cite">Wikimedia Commons File:CAMP.svg by NEUROtiker (Public Domain simple 2D chemical formula)</span>
+</div>
+<div>
 
+![h:165](img/01_opening/s75_img66.png) ![h:165](img/01_opening/s75_img67.webp) ![h:165](img/01_opening/s75_img68.png)
+
+![h:165](img/01_opening/s75_img69.webp) ![h:165](img/01_opening/s75_img70.png)
+<span class="cite">Wikimedia Commons File:ATP_chemical_structure.png by cacycle (GFDL / Public Domain simple 2D chemical formula) · Wikimedia Commons File:Caffeine.svg / Coffein_-_Caffeine.svg (Public Domain simple 2D chemical formula) …</span>
+
+</div>
+</div>
+
+<style scoped>section { font-size: 18.5px; line-height: 1.28; }</style>
 
 ---
-
 - EXIT TICKET
 
 - Why can RMSD never be reported without saying which residues were superposed?

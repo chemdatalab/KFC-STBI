@@ -15,5 +15,5 @@
 <text x="737.5" y="99.9" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#2E7D32">Non-bonded (vdW + q)</text>
 <text x="737.5" y="128.39999999999998" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#44546A">LJ 12-6 + Coulomb</text>
 <text x="430" y="215" text-anchor="middle" font-size="17" font-weight="bold" fill="#44546A">E_total = E_bonds + E_angles + E_torsions + E_vdW + E_elec</text>
-<text x="430" y="255" text-anchor="middle" font-size="14" fill="#44546A">Covalent geometry stays near equilibrium while torsions & non-bonded contacts shape 3D folds</text>
+<text x="430" y="255" text-anchor="middle" font-size="14" fill="#44546A">Covalent geometry stays near equilibrium while torsions &amp; non-bonded contacts shape 3D folds</text>
 </svg>
